@@ -1,0 +1,17 @@
+{
+  "name": "cp_opposite",
+  "selection_seed": 1201,
+  "training_seed": 1201,
+  "selection_sha256": "f4d5dec9ad4e74685802bb853e2200e3952212b4a7e0deabfce842f9c946253f",
+  "checkpoint_sha256": "e5430d35cff7aabbd0df3ac3c6175bdc1c6e596694d046092e6c7f86b7a7295b",
+  "data_sha256": "c203a5ba4cb7895009a773e9af002d3b60b7b23a517894d858c1b78e1f7b6f84",
+  "n": 2000,
+  "max_length": 64,
+  "device": "mps",
+  "accuracy": 0.812,
+  "macro_f1": 0.8118824265165728,
+  "seconds": 10.265657186508179,
+  "clean_n": 1997,
+  "clean_accuracy": 0.8117175763645468,
+  "clean_macro_f1": 0.8116132269556927
+}
