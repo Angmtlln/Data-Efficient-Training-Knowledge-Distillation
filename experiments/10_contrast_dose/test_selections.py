@@ -32,6 +32,22 @@ class SavedSelections(unittest.TestCase):
         self.assertEqual(set(pairs[:62]), prior)
         self.assertTrue(all(self.labels[p] != self.labels[c] for p, c in pairs))
 
+    def test_validation_tree_examples(self):
+        import pandas as pd
+        report = json.loads((self.out / 'validation_tree_overlap.json').read_text())
+        trees = pd.read_parquet(old.HERE / 'inputs/sst_train.parquet')['ptb_tree']
+        selected = json.loads((self.out / 'selections' / '0__s1103.json').read_text())
+        for ex in report['examples']:
+            self.assertIn(ex['pool_index'], selected['indices'])
+            self.assertEqual(self.dataset['pool'][ex['pool_index']]['sentence'], ex['root_text'])
+            self.assertEqual(self.dataset['val'][ex['val_index']]['sentence'], ex['val_text'])
+            root, nodes = old.parse_tree(trees[ex['tree_id']])
+            self.assertEqual(old.norm(' '.join(root[1])), old.norm(ex['root_text']))
+            self.assertEqual(int(root[0] > 2), ex['root_label'])
+            self.assertTrue(any(label != 2 and int(label > 2) == ex['val_label'] and
+                                old.norm(' '.join(words)) == old.norm(ex['val_text'])
+                                for label, words in nodes[:-1]))
+
     def test_nested_matched_selections(self):
         parents = {p for p, _ in self.pairs}
         for seed in old.SEEDS:

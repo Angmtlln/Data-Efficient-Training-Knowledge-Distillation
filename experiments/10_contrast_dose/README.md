@@ -5,6 +5,9 @@
 ```bash
 python experiments/10_contrast_dose/prepare.py
 python experiments/10_contrast_dose/pair_audit.py
+python experiments/10_contrast_dose/audit_validation.py
+python experiments/10_contrast_dose/audit_tree_validation.py
+python experiments/10_contrast_dose/audit_tree_validation.py --study polarity  # аудит прошлой серии
 python -m unittest discover -s experiments/10_contrast_dose -p 'test_*.py' -v
 python experiments/10_contrast_dose/external.py audit --sst-test /путь/к/stsa.binary.test --imdb-source /путь/к/imdb-test
 python experiments/10_contrast_dose/pair_evaluate.py audit

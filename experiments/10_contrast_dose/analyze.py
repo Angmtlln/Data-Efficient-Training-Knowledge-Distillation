@@ -37,6 +37,7 @@ def main():
     lines = ['# Количество контрастных подфраз', '',
              'Пять связанных seed; проценты — среднее ± выборочное SD, F1 — macro-F1. Протокол зафиксирован до обучения: `experiments/10_contrast_dose/PROTOCOL.md`.', '']
     summary = {}
+    run_metadata = []
     for dataset, title in datasets:
         values = {n: [] for n in (0, 62, 111)}
         reference = None
@@ -48,6 +49,12 @@ def main():
                 selection = json.loads((OUT / 'selections' / f'{n}__s{seed}.json').read_text())
                 if info['selection_sha256'] != selection['sha256']:
                     raise ValueError('Run selection mismatch')
+                if dataset == 'glue':
+                    if (info['name'] != f'dose_{n}' or info['selection_seed'] != seed or
+                            info['training_seed'] != seed or info['pilot'] or info['split'] != 'test'):
+                        raise ValueError('Unexpected training configuration')
+                    run_metadata.append({key: info[key] for key in ('name','selection_seed','training_seed','seconds',
+                                         'device','torch','transformers','model_revision','best_metric')})
                 if reference is None:
                     reference = (ids, labels)
                 elif (ids, labels) != reference:
@@ -66,6 +73,9 @@ def main():
             d = [100 * (x['accuracy'] - y['accuracy']) for x,y in zip(values[a], values[b])]
             lines.append(f'- {a} − {b}: ' + ' / '.join(f'{x:+.2f}' for x in d) + f'; среднее {stats.mean(d):+.2f}.')
         lines.append('')
+    signatures = {tuple(r[k] for k in ('device','torch','transformers','model_revision')) for r in run_metadata}
+    summary['run_metadata'] = run_metadata
+    summary['environment_signature_count'] = len(signatures)
     audit = json.loads((OUT / 'selection_audit.json').read_text())['runs']
     lines += ['## Состав и ограничения', '',
               'Сравниваются ровно 6 534 примера; все 111 родителей оставлены в каждом варианте, состав классов совпадает в пределах seed. 62 пары вложены в 111, причём все пять seed используют одни и те же пары.', '',
@@ -73,10 +83,20 @@ def main():
     for n in (0,62,111):
         rows = [r for r in audit if r['count'] == n]
         lines.append(f"| {n} | {stats.mean(r['words_mean'] for r in rows):.2f} | {stats.mean(r['tokens_per_epoch'] for r in rows):,.0f} |")
+    lines += ['', f"Для {len(run_metadata)} обучений число различных сочетаний device / PyTorch / Transformers / версии модели: {len(signatures)}. Время запуска, включая обучение и проверку, от {min(r['seconds'] for r in run_metadata)/60:.1f} до {max(r['seconds'] for r in run_metadata)/60:.1f} минуты; эти времена зависят от нагрузки устройства."]
     pairs = json.loads((OUT / 'pair_audit.json').read_text())
     first, extra = pairs['first_62'], pairs['additional_49']
     collisions = pairs['selection_conflicting_word_groups']
     lines += [f"В 15 выборках число групп с противоположными метками и одинаковыми словами без пунктуации: от {min(collisions.values())} до {max(collisions.values())}. Это не исключает другие проблемы меток."]
+    overlap_audit = json.loads((OUT / 'validation_overlap.json').read_text())
+    val_audit = overlap_audit['runs']
+    counts = [r['shared_8gram_count'] for r in val_audit]
+    glue_audit = overlap_audit['glue_validation']
+    lines += [f"У GLUE validation относительно объединения обучающих выборок {len(glue_audit['exact_indices'])} точных совпадений и {len(glue_audit['shared_8gram_indices'])} из {glue_audit['n']} предложений с общей 8-граммой; другие формы пересечений не исключены."]
+    lines += [f"С внутренней val, по которой выбирается эпоха, общую 8-грамму имеют {min(counts)}–{max(counts)} из 2 000 фраз; точных совпадений нет. Это признак возможной связи фраз, но не доказательство общего дерева. Подробнее: `validation_overlap.json`."]
+    tree_audit = json.loads((OUT / 'validation_tree_overlap.json').read_text())['runs']
+    tree_counts = [r['val_unique_source_and_selected_root'] for r in tree_audit]
+    lines += [f"Строгое сопоставление с оригинальными деревьями обнаружило {min(tree_counts)}–{max(tree_counts)} из 2 000 фраз внутренней val как узлы того же дерева, что и полное предложение в обучении. Неоднозначные совпадения исключены. Эта внутренняя val используется при выборе эпохи; GLUE validation — нет. Подробности в `validation_tree_overlap.json`."]
     overlap = pairs['root_overlap_across_seeds']
     lines += [f"В разных seed базовые наборы сильно пересекаются: в среднем {overlap['mean']:.1f} общих строк из 6 534; seed одновременно меняет обучение и небольшую часть фона."]
     lines += ['', f"У первых 62 и следующих 49 подфраз средняя длина составляет {first['child_mean_words']:.1f} и {extra['child_mean_words']:.1f} слова; родители имеют отрицательную / положительную метку соответственно {first['parent_class_counts']['0']} / {first['parent_class_counts']['1']} и {extra['parent_class_counts']['0']} / {extra['parent_class_counts']['1']}. Эти отличия не позволяют считать 111−62 эффектом только количества.", '', 'Токены до padding не равны FLOPs. Вместе с числом меняется и состав добавленных примеров. '
