@@ -15,6 +15,7 @@ python experiments/11_pair_diagnostic/analyze.py
 python experiments/11_pair_diagnostic/exploratory_filter.py
 python experiments/11_pair_diagnostic/bootstrap.py
 python experiments/11_pair_diagnostic/stratify.py
+python experiments/11_pair_diagnostic/plot.py
 python experiments/11_pair_diagnostic/prepare_review.py
 ```
 

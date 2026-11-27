@@ -11,7 +11,8 @@ sys.path.insert(0, str(REPO / 'experiments/09_contrast_polarity'))
 import prepare as old
 
 lines = ['# Диагностика пар предложений и подфраз', '',
-         'Пять парных seed; проценты — среднее ± выборочное SD. Описание выборки и ограничения: `experiments/11_pair_diagnostic/PROTOCOL.md`.', '']
+         'Пять парных seed; проценты — среднее ± выборочное SD. Описание выборки и ограничения: `experiments/11_pair_diagnostic/PROTOCOL.md`.', '',
+         '![Сравнение подфраз на исходном и дополнительном срезах](contrast_accuracy.png)', '']
 summary = {}
 for split in ('dev', 'test'):
     values = {}
