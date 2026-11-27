@@ -1,0 +1,67 @@
+{
+  "runs": [
+    {
+      "seed": 1103,
+      "sha256": "0c5d83e7f78327b73fbe4a6926cb0d4ef58ecb45523c5b09a4b394e4799cc67b",
+      "candidate_counts": {
+        "0": 1316,
+        "1": 1609
+      },
+      "unique_trees": 357,
+      "max_rows_per_tree": 20,
+      "occupied_trees": 6543,
+      "validation_mean_words": 8.675,
+      "validation_mean_tokens": 13.83,
+      "previous_val_mean_words": 9.424,
+      "previous_val_mean_tokens": 14.6165,
+      "class_counts": {
+        "0": 884,
+        "1": 1116
+      },
+      "train_val_exact": 0,
+      "train_val_shared_8gram": 0
+    },
+    {
+      "seed": 1201,
+      "sha256": "a165e3acb26d0c628c4abf6a4fc9e729036d8b9383149db34d9986affd8baba5",
+      "candidate_counts": {
+        "0": 1279,
+        "1": 1823
+      },
+      "unique_trees": 358,
+      "max_rows_per_tree": 19,
+      "occupied_trees": 6543,
+      "validation_mean_words": 8.8525,
+      "validation_mean_tokens": 13.9195,
+      "previous_val_mean_words": 9.424,
+      "previous_val_mean_tokens": 14.6165,
+      "class_counts": {
+        "0": 884,
+        "1": 1116
+      },
+      "train_val_exact": 0,
+      "train_val_shared_8gram": 0
+    },
+    {
+      "seed": 1301,
+      "sha256": "2b64d4e68dee6c74343c43582a8c392c9f9c91ab657d964634e201fd190409d0",
+      "candidate_counts": {
+        "0": 1289,
+        "1": 1764
+      },
+      "unique_trees": 360,
+      "max_rows_per_tree": 19,
+      "occupied_trees": 6543,
+      "validation_mean_words": 8.9805,
+      "validation_mean_tokens": 14.123,
+      "previous_val_mean_words": 9.424,
+      "previous_val_mean_tokens": 14.6165,
+      "class_counts": {
+        "0": 884,
+        "1": 1116
+      },
+      "train_val_exact": 0,
+      "train_val_shared_8gram": 0
+    }
+  ]
+}
