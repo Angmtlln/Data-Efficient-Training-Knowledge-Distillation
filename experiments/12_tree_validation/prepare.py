@@ -63,16 +63,18 @@ def main():
                 raise ValueError('Training selection mismatch')
             selections[dose]=(set(sel['indices']),sha)
         union=set.union(*(x[0] for x in selections.values()))
-        occupied=set(); training_grams=set()
+        occupied=set(); training_grams=set(); training_exact=set()
         for i in union:
             trees=tree_map.get(keys[i],set())
             if not trees: raise ValueError(f'Unmapped training row {i}')
             occupied.update(trees)
             training_grams.update(grams(texts[i]))
+            training_exact.add(old.norm(texts[i]))
         candidates={0:[],1:[]}
         for i,(key,text,label) in enumerate(zip(keys,texts,labels)):
             trees=tree_map.get(key,set())
-            if i not in union and len(trees)==1 and not (trees & occupied) and not (grams(text)&training_grams):
+            if (i not in union and len(trees)==1 and not (trees & occupied) and
+                    old.norm(text) not in training_exact and not (grams(text)&training_grams)):
                 candidates[int(label)].append(i)
         rng=np.random.default_rng(20261127+seed)
         selected=[]
@@ -83,7 +85,8 @@ def main():
         tree_ids=[next(iter(tree_map[keys[i]])) for i in selected]
         if len(selected)!=2000 or len(set(selected))!=2000 or set(tree_ids)&occupied or set(selected)&union:
             raise ValueError('Group disjointness failed')
-        if any(grams(texts[i]) & training_grams for i in selected): raise ValueError('8-gram overlap')
+        if any(old.norm(texts[i]) in training_exact or grams(texts[i]) & training_grams for i in selected):
+            raise ValueError('Exact or 8-gram overlap')
         source_selection={str(dose):selections[dose][1] for dose in DOSES}
         obj={'selection_seed':seed,'indices':selected,'tree_ids':tree_ids,'n':len(selected),
              'class_counts':dict(sorted(quota.items())),'pool_sha256':meta['splits']['pool']['sha256'],
