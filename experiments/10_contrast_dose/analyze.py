@@ -38,6 +38,8 @@ def main():
              'Пять связанных seed; проценты — среднее ± выборочное SD, F1 — macro-F1. Протокол зафиксирован до обучения: `experiments/10_contrast_dose/PROTOCOL.md`.', '']
     summary = {}
     run_metadata = []
+    external_masks = json.loads((OUT / 'external_overlap.json').read_text())['masks']
+    glue_mask = json.loads((OUT / 'validation_overlap.json').read_text())['glue_validation']
     for dataset, title in datasets:
         values = {n: [] for n in (0, 62, 111)}
         reference = None
@@ -59,6 +61,18 @@ def main():
                     reference = (ids, labels)
                 elif (ids, labels) != reference:
                     raise ValueError(f'Inconsistent dataset order for {dataset}')
+                if dataset == 'glue':
+                    if glue_mask['n'] != len(ids): raise ValueError('GLUE mask length mismatch')
+                    excluded=set(glue_mask['exact_indices']) | set(glue_mask['shared_8gram_indices'])
+                    clean=[i for i in range(len(ids)) if i not in excluded]
+                else:
+                    clean=external_masks[dataset]['clean_indices']
+                cy=[labels[i] for i in clean]; cp=[pred[i] for i in clean]
+                clean_acc=float(accuracy_score(cy,cp)); clean_f1=float(f1_score(cy,cp,average='macro'))
+                if dataset != 'glue' and (abs(metrics['clean_accuracy']-clean_acc)>1e-10 or
+                                          abs(metrics['clean_macro_f1']-clean_f1)>1e-10):
+                    raise ValueError('Clean metric mismatch')
+                metrics=dict(metrics, clean_accuracy=clean_acc, clean_macro_f1=clean_f1, clean_n=len(clean))
                 values[n].append(metrics)
         lines += [f'## {title} (n={len(reference[0])})', '', '| Подфразы | Accuracy ± SD, % | Macro-F1, % | Δ к 0, п.п. |', '|---|---:|---:|---:|']
         summary[dataset] = {}
@@ -68,6 +82,12 @@ def main():
             delta = [100 * (a['accuracy'] - b['accuracy']) for a, b in zip(values[n], values[0])]
             summary[dataset][str(n)] = {'accuracy': acc, 'macro_f1': f1, 'delta_vs_zero': delta}
             lines.append(f'| {n} | {stats.mean(acc):.2f} ± {stats.stdev(acc):.2f} | {stats.mean(f1):.2f} | {stats.mean(delta):+.2f} |')
+        lines += ['', f"Очищенный срез без точных совпадений и общих 8-грамм с обучающими выборками: {values[0][0]['clean_n']} строк.", '',
+                  '| Подфразы | Очищенная accuracy ± SD, % | Δ к 0, п.п. |', '|---|---:|---:|']
+        for n in (0,62,111):
+            acc=[100*r['clean_accuracy'] for r in values[n]]
+            delta=[100*(a['clean_accuracy']-b['clean_accuracy']) for a,b in zip(values[n],values[0])]
+            lines.append(f'| {n} | {stats.mean(acc):.2f} ± {stats.stdev(acc):.2f} | {stats.mean(delta):+.2f} |')
         lines += ['', 'Разницы accuracy по seed 1103 / 1201 / 1301 / 1401 / 1501, п.п.:']
         for a, b in ((111, 0), (111, 62), (62, 0)):
             d = [100 * (x['accuracy'] - y['accuracy']) for x,y in zip(values[a], values[b])]
