@@ -127,7 +127,7 @@ def evaluate(available=False):
 
 def analyze():
     lines=['# Контрастные подфразы: проверка числа обучающих пар','',
-           'Дополнительный поисковый анализ на тех же группах `11_pair_diagnostic`, после просмотра прежних результатов, до новых предсказаний. Метки не проверены независимо; полный протокол — `experiments/10_contrast_dose/PROTOCOL.md`.','']
+           'Дополнительный поисковый анализ на тех же группах `11_pair_diagnostic`, после просмотра прежних результатов, до новых предсказаний. Новой независимой проверки меток не проводилось; полный протокол — `experiments/10_contrast_dose/PROTOCOL.md`.','']
     for split in ('dev','test'):
         values={n:[json.loads((OUT/'pair_runs'/split/f'dose_{n}__ss{s}__ts{s}'/'metrics.json').read_text()) for s in old.SEEDS] for n in (0,62,111)}
         lines += [f"## {split}, {values[0][0]['n']} родителей",'', '| Число подфраз | Контрастная accuracy, % | Пара: оба верны, % | Неконтрастная accuracy, % |','|---|---:|---:|---:|']

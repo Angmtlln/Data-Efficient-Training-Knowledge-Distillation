@@ -41,7 +41,7 @@ for ax, filtered in zip(axes, (False, True)):
 axes[0].set_ylabel('Accuracy подфраз, %')
 axes[1].legend(loc='lower left', fontsize=8)
 fig.suptitle('Как модели отвечают на подфразы SST', fontsize=14, weight='bold')
-fig.text(.5, -.02, 'Среднее ± SD по пяти seed; фильтрация справа придумана после оценки. Метки не проверены независимо.', ha='center', fontsize=9)
+fig.text(.5, -.02, 'Среднее ± SD по пяти seed; фильтрация справа придумана после оценки. Новой независимой проверки меток не было.', ha='center', fontsize=9)
 fig.tight_layout(rect=(0, .02, 1, .93))
 fig.savefig(OUT / 'contrast_accuracy.png', dpi=160, bbox_inches='tight')
 plt.close(fig)
