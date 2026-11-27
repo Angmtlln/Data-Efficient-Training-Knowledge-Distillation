@@ -1,0 +1,180 @@
+{
+  "pool": {
+    "normalized_punctuation_preserved": {
+      "n_rows": 65349,
+      "n_distinct_normalized_texts": 65002,
+      "conflicting_groups": 4,
+      "rows_in_conflicting_groups": 8,
+      "examples": [
+        [
+          {
+            "pool_index": 5991,
+            "label": 1,
+            "text": "sillier "
+          },
+          {
+            "pool_index": 37463,
+            "label": 0,
+            "text": "sillier "
+          }
+        ],
+        [
+          {
+            "pool_index": 7270,
+            "label": 1,
+            "text": "laughably "
+          },
+          {
+            "pool_index": 14054,
+            "label": 0,
+            "text": "laughably "
+          }
+        ],
+        [
+          {
+            "pool_index": 7926,
+            "label": 0,
+            "text": "excruciatingly "
+          },
+          {
+            "pool_index": 48842,
+            "label": 1,
+            "text": "excruciatingly "
+          }
+        ],
+        [
+          {
+            "pool_index": 20598,
+            "label": 0,
+            "text": "sleeper "
+          },
+          {
+            "pool_index": 35040,
+            "label": 1,
+            "text": "sleeper "
+          }
+        ]
+      ]
+    },
+    "word_sequence_ignores_punctuation": {
+      "n_rows": 65349,
+      "n_distinct_normalized_texts": 57106,
+      "conflicting_groups": 145,
+      "rows_in_conflicting_groups": 296,
+      "examples": [
+        [
+          {
+            "pool_index": 62,
+            "label": 0,
+            "text": "'s a boring movie about a boring man , made watchable by a bravura performance from a consummate actor incapable of being boring . "
+          },
+          {
+            "pool_index": 38141,
+            "label": 1,
+            "text": "'s a boring movie about a boring man , made watchable by a bravura performance from a consummate actor incapable of being boring "
+          }
+        ],
+        [
+          {
+            "pool_index": 80,
+            "label": 1,
+            "text": "romantic comedy with a fresh point of view just does n't figure in the present hollywood program . "
+          },
+          {
+            "pool_index": 37960,
+            "label": 0,
+            "text": ", romantic comedy with a fresh point of view just does n't figure in the present hollywood program . "
+          }
+        ],
+        [
+          {
+            "pool_index": 157,
+            "label": 0,
+            "text": "downbeat , period-perfect biopic hammers home a heavy-handed moralistic message "
+          },
+          {
+            "pool_index": 2248,
+            "label": 1,
+            "text": "downbeat , period-perfect biopic hammers home a heavy-handed moralistic message . "
+          }
+        ],
+        [
+          {
+            "pool_index": 414,
+            "label": 0,
+            "text": "shows excess in business and pleasure , allowing us to find the small , human moments , and leaving off with a grand whimper . "
+          },
+          {
+            "pool_index": 13776,
+            "label": 1,
+            "text": "shows excess in business and pleasure , allowing us to find the small , human moments , and leaving off with a grand whimper "
+          }
+        ],
+        [
+          {
+            "pool_index": 423,
+            "label": 0,
+            "text": "some writer dude , i think his name was , uh , michael zaidan , was supposed to have like written the screenplay or something , but , dude , "
+          },
+          {
+            "pool_index": 61375,
+            "label": 1,
+            "text": "some writer dude , i think his name was , uh , michael zaidan , was supposed to have like written the screenplay or something , but , dude "
+          }
+        ],
+        [
+          {
+            "pool_index": 677,
+            "label": 1,
+            "text": "seems intimidated by both her subject matter and the period trappings of this debut venture into the heritage business . "
+          },
+          {
+            "pool_index": 33208,
+            "label": 0,
+            "text": "seems intimidated by both her subject matter and the period trappings of this debut venture into the heritage business "
+          }
+        ],
+        [
+          {
+            "pool_index": 687,
+            "label": 0,
+            "text": "there 's an admirable rigor to jimmy 's relentless anger , and to the script 's refusal of a happy ending , "
+          },
+          {
+            "pool_index": 54894,
+            "label": 1,
+            "text": "there 's an admirable rigor to jimmy 's relentless anger , and to the script 's refusal of a happy ending "
+          }
+        ],
+        [
+          {
+            "pool_index": 769,
+            "label": 0,
+            "text": "dragons "
+          },
+          {
+            "pool_index": 3278,
+            "label": 1,
+            "text": "dragons ! "
+          }
+        ]
+      ]
+    }
+  },
+  "eligible_full_sentences": {
+    "normalized_punctuation_preserved": {
+      "n_rows": 6658,
+      "n_distinct_normalized_texts": 6658,
+      "conflicting_groups": 0,
+      "rows_in_conflicting_groups": 0,
+      "examples": []
+    },
+    "word_sequence_ignores_punctuation": {
+      "n_rows": 6658,
+      "n_distinct_normalized_texts": 6657,
+      "conflicting_groups": 0,
+      "rows_in_conflicting_groups": 0,
+      "examples": []
+    }
+  }
+}
