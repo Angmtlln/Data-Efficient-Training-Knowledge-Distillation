@@ -22,6 +22,7 @@ def summarize(indices, norm):
     conflicting = [ids for ids in groups.values() if len({int(labels[i]) for i in ids}) > 1]
     return {'n_rows':len(indices), 'n_distinct_normalized_texts':len(groups), 'conflicting_groups':len(conflicting),
             'rows_in_conflicting_groups':sum(map(len,conflicting)),
+            'conflicting_groups_at_least_8_words':sum(len(words(texts[ids[0]])) >= 8 for ids in conflicting),
             'examples':[[{'pool_index':int(i),'label':int(labels[i]),'text':texts[i]} for i in ids[:4]] for ids in conflicting[:8]]}
 
 report = {}

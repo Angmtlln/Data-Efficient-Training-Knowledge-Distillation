@@ -5,6 +5,7 @@
       "n_distinct_normalized_texts": 65002,
       "conflicting_groups": 4,
       "rows_in_conflicting_groups": 8,
+      "conflicting_groups_at_least_8_words": 0,
       "examples": [
         [
           {
@@ -61,6 +62,7 @@
       "n_distinct_normalized_texts": 57106,
       "conflicting_groups": 145,
       "rows_in_conflicting_groups": 296,
+      "conflicting_groups_at_least_8_words": 92,
       "examples": [
         [
           {
@@ -167,6 +169,7 @@
       "n_distinct_normalized_texts": 6658,
       "conflicting_groups": 0,
       "rows_in_conflicting_groups": 0,
+      "conflicting_groups_at_least_8_words": 0,
       "examples": []
     },
     "word_sequence_ignores_punctuation": {
@@ -174,6 +177,7 @@
       "n_distinct_normalized_texts": 6657,
       "conflicting_groups": 0,
       "rows_in_conflicting_groups": 0,
+      "conflicting_groups_at_least_8_words": 0,
       "examples": []
     }
   }
