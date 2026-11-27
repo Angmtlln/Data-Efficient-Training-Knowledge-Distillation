@@ -9,6 +9,8 @@ python experiments/12_tree_validation/audit_labels.py
 python experiments/12_tree_validation/audit_external.py --sst-test /путь/к/stsa.binary.test --imdb-source /путь/к/imdb-test
 EXPERIMENT_PYTHON=python bash experiments/12_tree_validation/run.sh
 python experiments/12_tree_validation/evaluate.py --sst-test /путь/к/stsa.binary.test --imdb-source /путь/к/imdb-test
+python experiments/12_tree_validation/verify.py --sst-test /путь/к/stsa.binary.test --imdb-source /путь/к/imdb-test
+python experiments/12_tree_validation/compare_weights.py
 python experiments/12_tree_validation/analyze.py
 ```
 

@@ -93,6 +93,13 @@ def main():
             d = [100 * (x['accuracy'] - y['accuracy']) for x,y in zip(values[a], values[b])]
             lines.append(f'- {a} − {b}: ' + ' / '.join(f'{x:+.2f}' for x in d) + f'; среднее {stats.mean(d):+.2f}.')
         lines.append('')
+    glue_delta=summary['glue']['111']['delta_vs_zero']
+    sst_delta=summary['original_sst']['111']['delta_vs_zero']
+    imdb_delta=summary['imdb']['111']['delta_vs_zero']
+    report_62=[a-b for a,b in zip(summary['glue']['111']['accuracy'],summary['glue']['62']['accuracy'])]
+    lines += ['## Интерпретация', '',
+              f"На GLUE validation 111 пар превосходят контроль в {sum(d>0 for d in glue_delta)} из пяти seed, в среднем на {stats.mean(glue_delta):+.2f} п.п.; разница с 62 парами составляет {stats.mean(report_62):+.2f} п.п. На открытом SST test разница с контролем составляет {stats.mean(sst_delta):+.2f} п.п., на IMDb — {stats.mean(imdb_delta):+.2f} п.п.; направления по seed различаются.", '',
+              'Все тесты ранее изучались, а пять seed используют один набор пар. Эти результаты не подтверждают устойчивого преимущества на новых данных и не отделяют влияние контраста от других свойств выбранных фраз.', '']
     signatures = {tuple(r[k] for k in ('device','torch','transformers','model_revision')) for r in run_metadata}
     summary['run_metadata'] = run_metadata
     summary['environment_signature_count'] = len(signatures)

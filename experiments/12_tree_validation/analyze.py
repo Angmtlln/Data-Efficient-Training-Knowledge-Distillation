@@ -87,6 +87,12 @@ def main():
             delta=[100*(values[source][ra][str(a)][str(s)]['full']['accuracy']-values[source][rb][str(b)][str(s)]['full']['accuracy']) for s in SEEDS]
             report.append('- '+label+': '+' / '.join(f'{v:+.2f}' for v in delta)+f'; среднее {statistics.mean(delta):+.2f}.')
         report.append('')
+    def mean_difference(source):
+        x=values[source]['group']
+        return 100*statistics.mean(x['111'][str(seed)]['full']['accuracy']-x['0'][str(seed)]['full']['accuracy'] for seed in SEEDS)
+    report += ['## Интерпретация', '',
+               f"При проверке по деревьям 111−0 составляет {mean_difference('glue'):+.2f} п.п. на GLUE validation, {mean_difference('original_sst'):+.2f} на открытом SST test и {mean_difference('imdb'):+.2f} на IMDb. Направление эффекта не совпадает между наборами; все они ранее изучались, а выборка seed и набор пар малы.", '',
+               'Это повторные обучения с изменённым составом внутренней val, поэтому сравнение не доказывает, что изменение качества вызвано именно удалением пересечений. Для подтверждения нужен новый заранее отложенный набор и повторные независимые выборки пар.', '']
     report += ['## Выбранные эпохи и проверка условий','',
                '| Seed | Подфразы | Прежняя val: эпоха | Val по деревьям: эпоха |', '|---:|---:|---:|---:|']
     for seed in SEEDS:
@@ -103,6 +109,10 @@ def main():
             old_weights=REPO/'outputs/contrast_dose/checkpoints'/runid/Path(a['best_checkpoint']).name/'model.safetensors'
             group_weights=REPO/'outputs/tree_validation/checkpoints'/runid/Path(b['best_checkpoint']).name/'model.safetensors'
             old_hash=file_hash(old_weights); group_hash=file_hash(group_weights)
+            old_eval=json.loads((OLD/'original_sst_runs'/runid/'metrics.json').read_text())
+            group_eval=json.loads((OUT/'original_sst_runs'/runid/'metrics.json').read_text())
+            if old_hash!=old_eval['checkpoint_sha256'] or group_hash!=group_eval['checkpoint_sha256']:
+                raise ValueError('External evaluation checkpoint mismatch')
             records.append({'seed':seed,'dose':dose,'old_epoch':ea,'group_epoch':eb,
                             'old_seconds':a['seconds'],'group_seconds':b['seconds'],
                             'old_checkpoint_sha256':old_hash,'group_checkpoint_sha256':group_hash,
@@ -110,6 +120,12 @@ def main():
     same_epoch=[r for r in records if r['old_epoch']==r['group_epoch']]
     same_files=sum(r['weight_files_identical'] for r in same_epoch)
     report += ['', f"Из {len(same_epoch)} пар запусков с одинаковой выбранной эпохой файлы весов побайтно совпали в {same_files} случаях. Различие файлов не устанавливает причину изменения результатов."]
+    weight_checks=json.loads((OUT/'weight_comparison.json').read_text())['runs']
+    same_tensors=[r for r in weight_checks if r['same_epoch']]
+    if len(same_tensors)!=len(same_epoch): raise ValueError('Weight comparison epoch mismatch')
+    differing_all=sum(r['different_tensors']==r['tensor_count'] for r in same_tensors)
+    means=[r['mean_absolute_parameter_difference'] for r in same_tensors]
+    report += ['', f"Точное сравнение значений подтвердило отличия во всех тензорах в {differing_all} из {len(same_tensors)} пар с одинаковой эпохой; среднее абсолютное отличие параметра составляет {min(means):.6f}–{max(means):.6f} в зависимости от пары. Это абсолютный, не нормированный масштаб; такая проверка не устанавливает причину различий или их вклад в accuracy. Следовательно, сравнение не изолирует выбор эпохи от повторного обучения."]
     label_audit=json.loads((OUT/'label_audit.json').read_text())
     counts=[label_audit[str(seed)]['words_without_punctuation']['conflicting_groups'] for seed in SEEDS]
     report += ['', 'При игнорировании пунктуации в новой val найдено '+ ' / '.join(map(str,counts)) +
@@ -137,7 +153,7 @@ def main():
     fig.savefig(OUT/'comparison.png',dpi=160)
     plt.close(fig)
     (OUT/'REPORT.md').write_text('\n'.join(report))
-    (OUT/'summary.json').write_text(json.dumps({'metrics':values,'training':records},indent=2)+'\n')
+    (OUT/'summary.json').write_text(json.dumps({'metrics':values,'training':records,'weight_comparison':weight_checks},indent=2)+'\n')
     print('\n'.join(report))
 
 if __name__=='__main__':main()
