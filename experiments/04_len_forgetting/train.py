@@ -42,6 +42,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--selection', type=Path, required=True)
     parser.add_argument('--training-seed', type=int, required=True)
+    parser.add_argument('--validation-selection', type=Path)
     parser.add_argument('--pilot', action='store_true')
     parser.add_argument('--output', type=Path, default=REPO / 'results/len_forgetting/runs')
     parser.add_argument('--checkpoint-root', type=Path, default=REPO / 'outputs/len_forgetting/checkpoints')
@@ -67,6 +68,25 @@ def main():
     if tokenization['snapshot'] != snapshot or tokenization['model_revision'] != config['model_revision']:
         raise ValueError('Tokenized data/model version mismatch')
     tokenized = load_from_disk(str(REPO / 'experiments/01_cpu_selection/data/tokenized'))
+    eval_dataset = tokenized['val']
+    validation_hash = None
+    validation_indices = None
+    if args.validation_selection is not None:
+        validation = json.loads(args.validation_selection.read_text())
+        validation_hash = validation.pop('sha256')
+        if (digest(validation) != validation_hash or
+                validation['pool_sha256'] != snapshot['splits']['pool']['sha256'] or
+                validation['prior_val_sha256'] != snapshot['splits']['val']['sha256']):
+            raise ValueError('Validation selection or dataset checksum mismatch')
+        if (validation['selection_seed'] != selection['selection_seed'] or
+                args.training_seed != selection['selection_seed'] or
+                expected_hash not in validation['training_selection_sha256'].values()):
+            raise ValueError('Validation selection does not match this training run')
+        validation_indices = validation['indices']
+        if (len(validation_indices) != 2000 or len(set(validation_indices)) != 2000 or
+                set(validation_indices) & set(indices)):
+            raise ValueError('Invalid or overlapping validation indices')
+        eval_dataset = tokenized['pool'].select(validation_indices)
     run_id = f"{selection['name']}__ss{selection['selection_seed']}__ts{args.training_seed}"
     if args.pilot:
         run_id += '__pilot'
@@ -79,10 +99,20 @@ def main():
     lock_file = (lock_dir / f'{run_id}.lock').open('w')
     fcntl.flock(lock_file, fcntl.LOCK_EX)
     result_dir.mkdir(parents=True, exist_ok=True)
+    if validation_hash is not None:
+        checkpoint_dir.mkdir(parents=True, exist_ok=True)
+        marker = checkpoint_dir / 'validation_selection.sha256'
+        if marker.exists() and marker.read_text().strip() != validation_hash:
+            raise ValueError('Checkpoint belongs to a different validation selection')
+        if not marker.exists():
+            if list(checkpoint_dir.glob('checkpoint-*')):
+                raise ValueError('Existing checkpoints have no validation provenance')
+            marker.write_text(validation_hash + '\n')
     if (result_dir / 'metrics.json').exists():
         saved = json.loads((result_dir / 'metrics.json').read_text())
-        if saved['selection_sha256'] != expected_hash:
-            raise ValueError('Existing run uses different selection')
+        if (saved['selection_sha256'] != expected_hash or
+                saved.get('validation_selection_sha256') != validation_hash):
+            raise ValueError('Existing run uses different training or validation selection')
         print('Already complete', run_id, flush=True)
         return
 
@@ -116,7 +146,7 @@ def main():
         options.update(max_steps=20, eval_strategy='steps', eval_steps=10, save_strategy='steps', save_steps=10)
     trainer = Trainer(
         model=model, args=TrainingArguments(**options), train_dataset=tokenized['pool'].select(indices),
-        eval_dataset=tokenized['val'], processing_class=tokenizer,
+        eval_dataset=eval_dataset, processing_class=tokenizer,
         data_collator=DataCollatorWithPadding(tokenizer), compute_metrics=metrics,
     )
     last_checkpoint = get_last_checkpoint(str(checkpoint_dir)) if checkpoint_dir.exists() else None
@@ -125,12 +155,15 @@ def main():
     trainer.train(resume_from_checkpoint=last_checkpoint)
 
     evaluated_split = 'val' if args.pilot else 'test'
-    predictions = trainer.predict(tokenized[evaluated_split])
+    prediction_dataset = eval_dataset if args.pilot else tokenized['test']
+    predictions = trainer.predict(prediction_dataset)
     probabilities = torch.tensor(predictions.predictions).softmax(-1).numpy()
     with (result_dir / 'predictions.csv').open('w', newline='') as file:
         writer = csv.writer(file, lineterminator='\n')
         writer.writerow(['orig_idx', 'label', 'prediction', 'p_positive'])
-        writer.writerows(zip(dataset[evaluated_split]['orig_idx'], predictions.label_ids,
+        original_ids = (dataset['pool'].select(validation_indices)['orig_idx']
+                        if args.pilot and validation_indices is not None else dataset[evaluated_split]['orig_idx'])
+        writer.writerows(zip(original_ids, predictions.label_ids,
                              probabilities.argmax(axis=1), probabilities[:, 1]))
     result = {
         'name': selection['name'], 'selection_seed': selection['selection_seed'],
@@ -142,6 +175,9 @@ def main():
         'torch': torch.__version__, 'transformers': transformers.__version__,
         'model_revision': config['model_revision'], 'log_history': trainer.state.log_history,
     }
+    if validation_hash is not None:
+        result['validation_selection_sha256'] = validation_hash
+        result['validation_source'] = 'pool_source_tree_disjoint'
     (result_dir / 'metrics.json').write_text(json.dumps(result, indent=2) + '\n')
     print(json.dumps(result, indent=2), flush=True)
 

@@ -87,38 +87,40 @@ def main():
     pairs = json.loads((OUT / 'pair_audit.json').read_text())
     first, extra = pairs['first_62'], pairs['additional_49']
     collisions = pairs['selection_conflicting_word_groups']
-    lines += [f"В 15 выборках число групп с противоположными метками и одинаковыми словами без пунктуации: от {min(collisions.values())} до {max(collisions.values())}. Это не исключает другие проблемы меток."]
+    lines += ['', f"В 15 выборках число групп с противоположными метками и одинаковыми словами без пунктуации: от {min(collisions.values())} до {max(collisions.values())}. Это не исключает другие проблемы меток."]
     overlap_audit = json.loads((OUT / 'validation_overlap.json').read_text())
     val_audit = overlap_audit['runs']
     counts = [r['shared_8gram_count'] for r in val_audit]
     glue_audit = overlap_audit['glue_validation']
-    lines += [f"У GLUE validation относительно объединения обучающих выборок {len(glue_audit['exact_indices'])} точных совпадений и {len(glue_audit['shared_8gram_indices'])} из {glue_audit['n']} предложений с общей 8-граммой; другие формы пересечений не исключены."]
-    lines += [f"С внутренней val, по которой выбирается эпоха, общую 8-грамму имеют {min(counts)}–{max(counts)} из 2 000 фраз; точных совпадений нет. Это признак возможной связи фраз, но не доказательство общего дерева. Подробнее: `validation_overlap.json`."]
+    lines += ['', f"У GLUE validation относительно объединения обучающих выборок {len(glue_audit['exact_indices'])} точных совпадений и {len(glue_audit['shared_8gram_indices'])} из {glue_audit['n']} предложений с общей 8-граммой; другие формы пересечений не исключены."]
+    lines += ['', f"С внутренней val, по которой выбирается эпоха, общую 8-грамму имеют {min(counts)}–{max(counts)} из 2 000 фраз; точных совпадений нет. Это признак возможной связи фраз, но не доказательство общего дерева. Подробнее: `validation_overlap.json`."]
     tree_audit = json.loads((OUT / 'validation_tree_overlap.json').read_text())['runs']
     tree_counts = [r['val_unique_source_and_selected_root'] for r in tree_audit]
-    lines += [f"Строгое сопоставление с оригинальными деревьями обнаружило {min(tree_counts)}–{max(tree_counts)} из 2 000 фраз внутренней val как узлы того же дерева, что и полное предложение в обучении. Неоднозначные совпадения исключены. Эта внутренняя val используется при выборе эпохи; GLUE validation — нет. Подробности в `validation_tree_overlap.json`."]
+    lines += ['', f"Строгое сопоставление с оригинальными деревьями обнаружило {min(tree_counts)}–{max(tree_counts)} из 2 000 фраз внутренней val как узлы того же дерева, что и полное предложение в обучении. Неоднозначные совпадения исключены. Эта внутренняя val используется при выборе эпохи; GLUE validation — нет. Подробности в `validation_tree_overlap.json`."]
     overlap = pairs['root_overlap_across_seeds']
-    lines += [f"В разных seed базовые наборы сильно пересекаются: в среднем {overlap['mean']:.1f} общих строк из 6 534; seed одновременно меняет обучение и небольшую часть фона."]
+    lines += ['', f"В разных seed базовые наборы сильно пересекаются: в среднем {overlap['mean']:.1f} общих строк из 6 534; seed одновременно меняет обучение и небольшую часть фона."]
     lines += ['', f"У первых 62 и следующих 49 подфраз средняя длина составляет {first['child_mean_words']:.1f} и {extra['child_mean_words']:.1f} слова; родители имеют отрицательную / положительную метку соответственно {first['parent_class_counts']['0']} / {first['parent_class_counts']['1']} и {extra['parent_class_counts']['0']} / {extra['parent_class_counts']['1']}. Эти отличия не позволяют считать 111−62 эффектом только количества.", '', 'Токены до padding не равны FLOPs. Вместе с числом меняется и состав добавленных примеров. '
               'Выборки GLUE validation, открытый SST test и IMDb уже изучались в проекте, поэтому это поисковая, а не слепая проверка; '
               'существуют другие различия между условиями и риск пересечения фраз с внутренней val. '
               'Неоднозначные метки подфраз, фиксированный набор пар и небольшое число seed ограничивают обобщение. '
               'Расход на просмотр меток всего пула не входит в бюджет 10%.',
-              '', 'Дополнительные оценки без точных и 8-граммных пересечений с объединением обучающих выборок сохранены в `*_runs/*/metrics.json`; исключение пересечений не устраняет другие формы утечки.', '']
+              '', 'Дополнительные оценки без точных и 8-граммных пересечений с объединением обучающих выборок сохранены в `*_runs/*/metrics.json`; исключение пересечений не устраняет другие формы утечки.', '', '![Парные различия по seed](comparison.png)', '']
     (OUT / 'REPORT.md').write_text('\n'.join(lines))
     (OUT / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     fig, axes = plt.subplots(1, 3, figsize=(12, 3.6), sharey=False)
     for ax, (dataset, title) in zip(axes, datasets):
         base = summary[dataset]['0']['accuracy']
         for i in range(len(old.SEEDS)):
-            ax.plot([0, 62, 111], [summary[dataset][str(n)]['accuracy'][i] - base[i] for n in (0,62,111)], alpha=.45, marker='o')
+            ax.plot([0, 62, 111], [summary[dataset][str(n)]['accuracy'][i] - base[i] for n in (0,62,111)], alpha=.55, marker='o', label=str(old.SEEDS[i]))
         means = [stats.mean(summary[dataset][str(n)]['delta_vs_zero']) for n in (0,62,111)]
         ax.plot([0,62,111], means, color='black', linewidth=2.5, marker='o', label='Среднее')
         ax.axhline(0, color='grey', linewidth=.7)
         ax.set(title=title, xlabel='Количество подфраз', ylabel='Δ accuracy, п.п.')
         ax.set_xticks([0,62,111])
         ax.grid(alpha=.2)
-    fig.tight_layout()
+    handles,labels=axes[-1].get_legend_handles_labels()
+    fig.legend(handles,labels,loc='lower center',ncol=6,fontsize=8,frameon=False)
+    fig.tight_layout(rect=(0,.1,1,1))
     fig.savefig(OUT / 'comparison.png', dpi=170)
     plt.close(fig)
     print('\n'.join(lines))

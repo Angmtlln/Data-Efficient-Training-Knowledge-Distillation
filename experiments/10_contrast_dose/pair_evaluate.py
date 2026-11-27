@@ -126,10 +126,35 @@ def evaluate(available=False):
 
 
 def analyze():
+    mask=json.loads((OUT/'pair_overlap.json').read_text())
+    _,hashes=selections()
+    if mask['selection_sha256'] != hashes: raise ValueError('Pair mask selection mismatch')
+    frozen=sources()
     lines=['# Контрастные подфразы: проверка числа обучающих пар','',
            'Дополнительный поисковый анализ на тех же группах `11_pair_diagnostic`, после просмотра прежних результатов, до новых предсказаний. Новой независимой проверки меток не проводилось; полный протокол — `experiments/10_contrast_dose/PROTOCOL.md`.','']
     for split in ('dev','test'):
-        values={n:[json.loads((OUT/'pair_runs'/split/f'dose_{n}__ss{s}__ts{s}'/'metrics.json').read_text()) for s in old.SEEDS] for n in (0,62,111)}
+        excluded=set(mask['splits'][split]['excluded_tree_ids'])
+        expected=[r for r in frozen[split] if r['tree_id'] not in excluded]
+        values={}
+        for n in (0,62,111):
+            values[n]=[]
+            for seed in old.SEEDS:
+                runid=f'dose_{n}__ss{seed}__ts{seed}'
+                directory=OUT/'pair_runs'/split/runid
+                result=json.loads((directory/'metrics.json').read_text())
+                with (directory/'predictions.csv').open() as f:
+                    predictions=list(csv.DictReader(f))
+                if (len(predictions)!=len(expected) or result['n']!=len(expected) or
+                        result['data_sha256']!=mask['splits'][split]['data_sha256']):
+                    raise ValueError('Pair evaluation data mismatch')
+                for row,truth in zip(predictions,expected):
+                    if int(row['tree_id'])!=truth['tree_id'] or any(int(row[f'{k}_label'])!=truth[f'{k}_label'] for k in ('root','opposite','same')):
+                        raise ValueError('Pair prediction order or labels mismatch')
+                correct=np.asarray([[int(row[f'{k}_pred'])==int(row[f'{k}_label']) for k in ('root','opposite','same')] for row in predictions])
+                actual={'root_accuracy':correct[:,0].mean(),'opposite_accuracy':correct[:,1].mean(),'same_accuracy':correct[:,2].mean(),
+                        'opposite_pair_both_correct':(correct[:,0]&correct[:,1]).mean(),'same_pair_both_correct':(correct[:,0]&correct[:,2]).mean()}
+                if any(abs(result[k]-v)>1e-12 for k,v in actual.items()):raise ValueError('Pair metric mismatch')
+                values[n].append(result)
         lines += [f"## {split}, {values[0][0]['n']} родителей",'', '| Число подфраз | Контрастная accuracy, % | Пара: оба верны, % | Неконтрастная accuracy, % |','|---|---:|---:|---:|']
         for n in (0,62,111):
             cells=[]

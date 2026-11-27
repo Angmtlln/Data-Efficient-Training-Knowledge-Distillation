@@ -1,6 +1,9 @@
 """Independently verify the saved validation split and source-tree exclusion."""
 from collections import Counter, defaultdict
 import json
+import os
+import subprocess
+import tempfile
 from pathlib import Path
 import sys
 import unittest
@@ -49,6 +52,34 @@ class GroupValidation(unittest.TestCase):
                 if label==2:continue
                 key=(old.norm(' '.join(words)),int(label>2))
                 if key in keyset:cls.trees[key].add(tree_id)
+
+    def test_wrong_validation_selection_is_rejected(self):
+        with tempfile.TemporaryDirectory(prefix='sst_bad_validation_') as tmp:
+            cmd=[sys.executable,str(REPO/'experiments/04_len_forgetting/train.py'),'--cpu',
+                 '--selection',str(REPO/'results/contrast_dose/selections/0__s1103.json'),
+                 '--validation-selection',str(OUT/'selections/group_val__s1201.json'),
+                 '--training-seed','1103','--output',tmp+'/results','--checkpoint-root',tmp+'/checkpoints']
+            env=dict(os.environ,HF_HUB_OFFLINE='1',TOKENIZERS_PARALLELISM='false')
+            result=subprocess.run(cmd,capture_output=True,text=True,env=env,cwd=REPO)
+            self.assertNotEqual(result.returncode,0)
+            self.assertIn('Validation selection does not match this training run',result.stderr)
+
+    def test_training_row_in_validation_is_rejected(self):
+        with tempfile.TemporaryDirectory(prefix='sst_overlapping_validation_') as tmp:
+            group=json.loads((OUT/'selections/group_val__s1103.json').read_text())
+            group.pop('sha256')
+            group['indices'][0]=self.train[(1103,0)][0]
+            group['sha256']=old.digest(group)
+            path=Path(tmp)/'overlap.json'
+            path.write_text(json.dumps(group))
+            cmd=[sys.executable,str(REPO/'experiments/04_len_forgetting/train.py'),'--cpu',
+                 '--selection',str(REPO/'results/contrast_dose/selections/0__s1103.json'),
+                 '--validation-selection',str(path),'--training-seed','1103',
+                 '--output',tmp+'/results','--checkpoint-root',tmp+'/checkpoints']
+            env=dict(os.environ,HF_HUB_OFFLINE='1',TOKENIZERS_PARALLELISM='false')
+            result=subprocess.run(cmd,capture_output=True,text=True,env=env,cwd=REPO)
+            self.assertNotEqual(result.returncode,0)
+            self.assertIn('Invalid or overlapping validation indices',result.stderr)
 
     def test_external_mask_validation(self):
         self.assertEqual(clean_indices({'n':5,'excluded_indices':[1,3]}),[0,2,4])
