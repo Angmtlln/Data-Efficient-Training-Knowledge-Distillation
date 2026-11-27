@@ -5,6 +5,7 @@
 ```bash
 python experiments/12_tree_validation/prepare.py
 python -m unittest discover -s experiments/12_tree_validation -p 'test_*.py' -v
+python experiments/12_tree_validation/audit_labels.py
 python experiments/12_tree_validation/audit_external.py --sst-test /путь/к/stsa.binary.test --imdb-source /путь/к/imdb-test
 EXPERIMENT_PYTHON=python bash experiments/12_tree_validation/run.sh
 python experiments/12_tree_validation/evaluate.py --sst-test /путь/к/stsa.binary.test --imdb-source /путь/к/imdb-test

@@ -110,6 +110,12 @@ def main():
     same_epoch=[r for r in records if r['old_epoch']==r['group_epoch']]
     same_files=sum(r['weight_files_identical'] for r in same_epoch)
     report += ['', f"Из {len(same_epoch)} пар запусков с одинаковой выбранной эпохой файлы весов побайтно совпали в {same_files} случаях. Различие файлов не устанавливает причину изменения результатов."]
+    label_audit=json.loads((OUT/'label_audit.json').read_text())
+    counts=[label_audit[str(seed)]['words_without_punctuation']['conflicting_groups'] for seed in SEEDS]
+    report += ['', 'При игнорировании пунктуации в новой val найдено '+ ' / '.join(map(str,counts)) +
+               ' групп одинаковых слов с противоположными метками, в прежней val — '+
+               str(label_audit['old']['words_without_punctuation']['conflicting_groups'])+
+               '. Это потенциальная неоднозначность, а не доказанные ошибки; составы после аудита не менялись.']
     audit=json.loads((OUT/'selection_audit.json').read_text())['runs']
     report += ['', 'Новая val содержит по 2 000 фраз, но из '
                + ' / '.join(str(r['unique_trees']) for r in audit)
