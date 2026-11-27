@@ -1,0 +1,113 @@
+{
+  "sources": {
+    "cad_orig_test.tsv": "35e8fab251220685ae47f95ef86bad1fd7fa0017a6ce4afe803ab18a71ff61ff",
+    "cad_revised_test.tsv": "28d32ca405131d87ef095109cc1764d6e917a3df63584b2f16e9465020b7f29d",
+    "cad_test_paired.tsv": "9534b20850205c59015b313983cae7afb31c54c04ffcbd19cea7f1bce5011275",
+    "contrast_orig_test.tsv": "9dc78ddeb5cb6ff6060d24df33a83b6d29f9828994f4b1a5e0086f7e774713bd",
+    "contrast_edit_test.tsv": "3bcb3bd41218b6a5d7bef7fe020a243919f3df0f12f55291b25ef8bbdbe04173",
+    "yelp_test.parquet": "43f89639c05b9a91634c8c972979e074942f59df15f6369ccb81a7f402af1a25"
+  },
+  "cad_commit": "6f232a1d2a11462a30ce08fb4825b734ab30828e",
+  "expert_commit": "e2b87316ba7b30093bc9ffbc340e6550cab79f67",
+  "yelp_revision": "bbf1c97a1f0cf005e5aded43839fd814654a1557",
+  "same_anchor_texts_after_quote_normalization": 484,
+  "training_hashes": [
+    "e510a9ec4e18f3d8ad7731ec00b5238fb12a8aefdcf6bfd3b6688805c6eca696",
+    "46ea3c90a5e4f70aec0efd95d5710e3d871b2e366f3acc63ceddb37bdebf2d8b",
+    "bcb73b15a19c1b01cf9e63fec00e2d31f178edbfdc5417d9705e52a8f6fbc4a6",
+    "8832a2cb32c9f4ea839ba6627b0130b7ca875379efd73df67f9c22997ddab61c",
+    "51959ec99b929dd5aafae92182e3206cc209bc4ab9dc8cd8d86dec8d74c04b8c",
+    "62d0453c6a9a43cdc3642c99a0b0e43fb975cf90e9492cb6912f346345e6c0b1",
+    "fe20d78fd2db6381c9eabd1a9e068a8784653899731118002cb3381bf685fe51",
+    "fb73a31e8e45efbb52fbe05d13ab67a76618d9bb04bebcb6eb752dd6e23f71f2",
+    "c11a63d4d214071e27880efa17596152fc40f4116615206623bdec5bc0579aa1",
+    "218f88661a5c03943cc27dc9dcefaaa2ab9c8e237740a1106031385c17f52861",
+    "c216b2c4c0eecb8f7717830189e326a09ce344f4a6801cf3146d7f7a2b614347",
+    "81a52648d5d52596d9fba443420df288740008661c1e7736074ca0ac52b2ff97",
+    "2bccc098be58934308d8605a1e131d8f8703ba9ca52544a3c04620684f4f0031",
+    "dce61dc1778593596d97c91228b37d0c3266fd83f01658d958243e8e02290f22",
+    "5ccf2eb336a3a5cd3fe90eb03fb0359d069156755ec3571a8c18fe720ca7fc2e"
+  ],
+  "group_validation_hashes": [
+    "0c5d83e7f78327b73fbe4a6926cb0d4ef58ecb45523c5b09a4b394e4799cc67b",
+    "a165e3acb26d0c628c4abf6a4fc9e729036d8b9383149db34d9986affd8baba5",
+    "2b64d4e68dee6c74343c43582a8c392c9f9c91ab657d964634e201fd190409d0"
+  ],
+  "old_val_sha256": "b288cf10da839ac7de62a900467275a886390ff0998a8e63e89216a7f5b968cc",
+  "prior_imdb_sha256": "c203a5ba4cb7895009a773e9af002d3b60b7b23a517894d858c1b78e1f7b6f84",
+  "pad_token_id": 50283,
+  "yelp_sample_seed": 271828,
+  "datasets": {
+    "cad_64": {
+      "array_sha256": "8ba0baee5d6db97daa7df30aa6a4a517239cce7ad59888d3ec9a1bccb8bc43f3",
+      "file_sha256": "3fee6aba8ea048723d13fa2990285962520ce306f4f412365d8a846d93ad7fa7",
+      "rows": 976,
+      "clean_rows": 970,
+      "truncated_rows": 955,
+      "prior_imdb_overlap_rows": 46,
+      "visible_pairs": 439
+    },
+    "cad_512": {
+      "array_sha256": "75befa2a4798f46abd9512e764b918999c11e02e2213668a31168a011a7ac8ca",
+      "file_sha256": "285cba1c2d5f93d5b01a9c917ac8533c5cc20a03ae1af4a346c6f16b68384e31",
+      "rows": 976,
+      "clean_rows": 970,
+      "truncated_rows": 0,
+      "prior_imdb_overlap_rows": 46,
+      "visible_pairs": 487
+    },
+    "expert_64": {
+      "array_sha256": "bcb54367002f457f5b96916d52b15022e6a40f3fa7bb133002642ac407518586",
+      "file_sha256": "16c482a3803810005f87318f5f341d18f30f58743a0f7f0f8a526cefc09136ee",
+      "rows": 976,
+      "clean_rows": 970,
+      "truncated_rows": 959,
+      "prior_imdb_overlap_rows": 44,
+      "visible_pairs": 438
+    },
+    "expert_512": {
+      "array_sha256": "880abaccf748a359d77c93e011c8c5fd082a545685643abf2997a53aaef4f555",
+      "file_sha256": "b20ba15f88d96f06537727c47bf967578275b355d0478cf8b8429b1585efc976",
+      "rows": 976,
+      "clean_rows": 970,
+      "truncated_rows": 0,
+      "prior_imdb_overlap_rows": 44,
+      "visible_pairs": 488
+    },
+    "yelp_64": {
+      "array_sha256": "f1a69a4c077796410e05d592461ba0f106e64efd2f2dbd5e668f7bf8b4ee374f",
+      "file_sha256": "a95c094b08fe1335c3539751c8d642eb6808a841b26feac8cb6c5bbdc9b55699",
+      "rows": 38000,
+      "clean_rows": 37990,
+      "truncated_rows": 29091,
+      "prior_imdb_overlap_rows": 109,
+      "visible_pairs": null
+    },
+    "yelp_512": {
+      "array_sha256": "c420826fc88bec4b399f69be7f794614b97168f99faaa6325483e5776814dd6f",
+      "file_sha256": "e5a64881476be4d15f42ba2f2174b48f7b27165a2e7ad76dba2573df4bc06065",
+      "rows": 2000,
+      "clean_rows": 2000,
+      "truncated_rows": 95,
+      "prior_imdb_overlap_rows": 5,
+      "visible_pairs": null
+    }
+  },
+  "pair_diagnostics": {
+    "cad": {
+      "pairs": 488,
+      "identical_full_text_pairs": 1,
+      "minimum_character_similarity": 0.5662878787878788,
+      "clean_pairs": 485,
+      "prior_imdb_overlap_pairs": 23
+    },
+    "expert": {
+      "pairs": 488,
+      "identical_full_text_pairs": 0,
+      "minimum_character_similarity": 0.6992753623188406,
+      "clean_pairs": 485,
+      "prior_imdb_overlap_pairs": 22
+    }
+  },
+  "yelp_sample_indices_sha256": "1d9afdb1090d0b225195f08dd49095c442822482eb9a2101b4842c50f94fc66c"
+}

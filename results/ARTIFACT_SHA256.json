@@ -367,6 +367,8 @@
   "executed_code/part3/code/train.py": "3e5588edb3db96a52cd2e66ec9d4c269fa62513095046f799af6ea85a21cb65e",
   "executed_code/part3/code/verify_bundle.py": "5933b6fb9e20facb3d5549a24f3b42c4b752b05d0f6cb4d48dc3d6cda6ac8c57",
   "history/REPORT_first54.md": "3f12f8cfce22c491068443d48c77ac2e811b8c4ac7ca164250e3d6bc4306f22e",
+  "independent_evaluation/manifest.json": "7fa0b520aef937a63cd9cec72c249dbd5b130178dd52de803b38a67bacf5ee19",
+  "independent_evaluation/yelp_sample_indices.json": "9e09ec459f40128cbc5b8a6af4e6a509b29cdb05e46994aca264ce2e7fb412d4",
   "inputs/part1/forgetting_s101.npz": "bc6a83de66c13fcb02d4df21a4890ae9e6dc565d1f5cb790a72783e9e09114d0",
   "inputs/part1/forgetting_s17.npz": "d361a754b5d7d199473ff2bf64ff4c1f2e3373125e6c7a31d44bc5e78e15f3fe",
   "inputs/part1/forgetting_s42.npz": "37be1e4b91dddb4b8b124d4e06011bed851d01cca770b310e7f7303604c0a319",
