@@ -9,6 +9,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from sklearn.metrics import accuracy_score,f1_score
+from audit_external import clean_indices
 
 HERE=Path(__file__).resolve().parent
 REPO=HERE.parents[1]
@@ -56,9 +57,9 @@ def main():
                     if (ids,labels)!=reference: raise ValueError(f'Inconsistent {source} order')
                     if len(ids)!=masks[source]['n']:raise ValueError('Mask length differs')
                     entry={'full':score(labels,pred,range(len(ids))),
-                           'clean':score(labels,pred,masks[source]['clean_indices'])}
+                           'clean':score(labels,pred,clean_indices(masks[source]))}
                     values[source][regime][str(dose)][str(seed)]=entry
-        report += [f"## {title}: все {len(reference[0])} строк; очищенный срез {len(masks[source]['clean_indices'])}", '',
+        report += [f"## {title}: все {len(reference[0])} строк; очищенный срез {len(clean_indices(masks[source]))}", '',
                    '| Проверка эпохи | Подфразы | Accuracy ± SD, % | Macro-F1, % | Очищенная accuracy, % |',
                    '|---|---:|---:|---:|---:|']
         for regime,label in [('old','Прежняя val'),('group','По деревьям')]:

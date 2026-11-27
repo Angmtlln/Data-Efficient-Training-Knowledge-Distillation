@@ -17,6 +17,7 @@ OUT=REPO/'results/tree_validation'
 sys.path.insert(0,str(REPO/'experiments/09_contrast_polarity'))
 import prepare as old
 import evaluate as previous
+from audit_external import clean_indices
 
 
 def main():
@@ -62,7 +63,7 @@ def main():
                 if model is None:
                     model=AutoModelForSequenceClassification.from_pretrained(str(checkpoint),attn_implementation='sdpa').to(device).eval()
                 probs=previous.infer(model,tokenizer,source,device)
-                pred=probs.argmax(axis=1); labels=np.asarray(source['labels']); clean=np.asarray(masks['masks'][name]['clean_indices'])
+                pred=probs.argmax(axis=1); labels=np.asarray(source['labels']); clean=np.asarray(clean_indices(masks['masks'][name]))
                 with (dest/'predictions.csv').open('w',newline='') as f:
                     w=csv.writer(f,lineterminator='\n');w.writerow(['source_idx','label','prediction','p_positive'])
                     w.writerows(zip(source['ids'],labels.tolist(),pred.tolist(),probs[:,1].tolist()))
