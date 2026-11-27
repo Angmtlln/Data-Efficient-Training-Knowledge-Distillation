@@ -13,6 +13,7 @@ OUT=REPO/'results/tree_validation'
 sys.path.insert(0,str(REPO/'experiments/09_contrast_polarity'))
 import prepare as old
 from audit_external import grams
+from masks import clean_indices
 
 
 class GroupValidation(unittest.TestCase):
@@ -48,6 +49,12 @@ class GroupValidation(unittest.TestCase):
                 if label==2:continue
                 key=(old.norm(' '.join(words)),int(label>2))
                 if key in keyset:cls.trees[key].add(tree_id)
+
+    def test_external_mask_validation(self):
+        self.assertEqual(clean_indices({'n':5,'excluded_indices':[1,3]}),[0,2,4])
+        for bad in ([1,1],[-1],[5]):
+            with self.assertRaises(ValueError):
+                clean_indices({'n':5,'excluded_indices':bad})
 
     def test_group_source_separation_and_quota(self):
         expected=Counter(self.data['val']['label'])

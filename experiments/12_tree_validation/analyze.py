@@ -9,7 +9,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from sklearn.metrics import accuracy_score,f1_score
-from audit_external import clean_indices
+from masks import clean_indices
 
 HERE=Path(__file__).resolve().parent
 REPO=HERE.parents[1]

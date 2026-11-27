@@ -21,13 +21,6 @@ def load_sources(args):
     return external,data,meta
 
 
-def clean_indices(mask):
-    excluded=set(mask['excluded_indices'])
-    if len(excluded)!=len(mask['excluded_indices']) or any(i<0 or i>=mask['n'] for i in excluded):
-        raise ValueError('Invalid external exclusion mask')
-    return [i for i in range(mask['n']) if i not in excluded]
-
-
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--sst-test',type=Path,required=True)

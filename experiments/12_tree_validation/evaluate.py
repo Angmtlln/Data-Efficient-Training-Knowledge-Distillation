@@ -17,7 +17,7 @@ OUT=REPO/'results/tree_validation'
 sys.path.insert(0,str(REPO/'experiments/09_contrast_polarity'))
 import prepare as old
 import evaluate as previous
-from audit_external import clean_indices
+from masks import clean_indices
 
 
 def main():
