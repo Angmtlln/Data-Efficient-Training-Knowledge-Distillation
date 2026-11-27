@@ -1,5 +1,6 @@
 """Compare matching training selections under original and tree-disjoint validation."""
 import csv
+import hashlib
 import json
 from pathlib import Path
 import statistics
@@ -28,6 +29,16 @@ def read_predictions(path):
 def score(labels,pred,indices):
     labels=[labels[i] for i in indices]; pred=[pred[i] for i in indices]
     return {'accuracy':float(accuracy_score(labels,pred)), 'macro_f1':float(f1_score(labels,pred,average='macro'))}
+
+
+def file_hash(path):
+    h=hashlib.sha256()
+    with path.open('rb') as f:
+        while True:
+            block=f.read(8*1024*1024)
+            if not block:break
+            h.update(block)
+    return h.hexdigest()
 
 
 def epoch(info):
@@ -89,8 +100,16 @@ def main():
                 raise ValueError('Paired training provenance differs')
             ea,eb=epoch(a),epoch(b)
             report.append(f'| {seed} | {dose} | {ea:g} | {eb:g} |')
+            old_weights=REPO/'outputs/contrast_dose/checkpoints'/runid/Path(a['best_checkpoint']).name/'model.safetensors'
+            group_weights=REPO/'outputs/tree_validation/checkpoints'/runid/Path(b['best_checkpoint']).name/'model.safetensors'
+            old_hash=file_hash(old_weights); group_hash=file_hash(group_weights)
             records.append({'seed':seed,'dose':dose,'old_epoch':ea,'group_epoch':eb,
-                            'old_seconds':a['seconds'],'group_seconds':b['seconds']})
+                            'old_seconds':a['seconds'],'group_seconds':b['seconds'],
+                            'old_checkpoint_sha256':old_hash,'group_checkpoint_sha256':group_hash,
+                            'weight_files_identical':old_hash==group_hash})
+    same_epoch=[r for r in records if r['old_epoch']==r['group_epoch']]
+    same_files=sum(r['weight_files_identical'] for r in same_epoch)
+    report += ['', f"Из {len(same_epoch)} пар запусков с одинаковой выбранной эпохой файлы весов побайтно совпали в {same_files} случаях. Различие файлов не устанавливает причину изменения результатов."]
     audit=json.loads((OUT/'selection_audit.json').read_text())['runs']
     report += ['', 'Новая val содержит по 2 000 фраз, но из '
                + ' / '.join(str(r['unique_trees']) for r in audit)

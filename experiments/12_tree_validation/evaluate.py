@@ -46,9 +46,13 @@ def main():
             info=json.loads((OUT/'runs'/runid/'metrics.json').read_text())
             selection_hash=group['training_selection_sha256'][str(dose)]
             if (info['selection_sha256']!=selection_hash or info.get('validation_selection_sha256')!=group_hash
+                or info.get('validation_source')!='pool_source_tree_disjoint'
                 or selection_hash!=masks['training_selection_sha256'][2*pos+j] or info['pilot'] or info['split']!='test'):
                 raise ValueError('Training provenance mismatch')
             checkpoint=REPO/'outputs/tree_validation/checkpoints'/runid/Path(info['best_checkpoint']).name
+            marker=checkpoint.parent/'validation_selection.sha256'
+            if not marker.is_file() or marker.read_text().strip()!=group_hash:
+                raise ValueError('Checkpoint validation provenance mismatch')
             weight_hash=previous.file_hash(checkpoint/'model.safetensors')
             model=None
             for name,source in sources.items():
