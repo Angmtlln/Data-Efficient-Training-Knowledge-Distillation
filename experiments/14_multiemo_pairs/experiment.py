@@ -195,22 +195,30 @@ def analyze():
     summary={}
     for kind,group,title in [('opposite','all','Все контрастные родители'),('opposite','matched','Контрастные на общих родителях'),('same','all','Неконтрастные на общих родителях')]:
         for limit in (512,64):
-            dataset=f'{kind}_{limit}'; lines += [f'## {title}, до {limit} токенов','', '| Проверка эпохи | Пар в обучении | Родитель accuracy, % | Предложение accuracy, % | Оба верны ± SD, % |', '|---|---:|---:|---:|---:|']
+            dataset=f'{kind}_{limit}'; lines += [f'## {title}, до {limit} токенов','', '| Проверка эпохи | Пар в обучении | Родитель accuracy / F1, % | Предложение accuracy / F1, % | Оба верны ± SD, % |', '|---|---:|---:|---:|---:|']
             summary[dataset+'_'+group]={}
             for regime,seeds,doses in [('dose',base.SEEDS,(0,62,111)),('tree',base.SEEDS[:3],(0,111))]:
                 s=summary[dataset+'_'+group].setdefault(regime,{})
                 for dose in doses:
                     scores=[values[(regime,dose,seed)][dataset][group] for seed in seeds]
                     both=[100*x['both_correct'] for x in scores]
-                    s[str(dose)]={'n':scores[0]['n'],'both':both}
-                    lines.append(f"| {'Стандартная val' if regime=='dose' else 'Val по деревьям'} | {dose} | {100*statistics.mean(x['original_accuracy'] for x in scores):.2f} | {100*statistics.mean(x['revised_accuracy'] for x in scores):.2f} | {statistics.mean(both):.2f} ± {statistics.stdev(both):.2f} |")
+                    s[str(dose)]={'n':scores[0]['n'],'both':both,'scores':scores}
+                    lines.append(f"| {'Стандартная val' if regime=='dose' else 'Val по деревьям'} | {dose} | {100*statistics.mean(x['original_accuracy'] for x in scores):.2f} / {100*statistics.mean(x['original_macro_f1'] for x in scores):.2f} | {100*statistics.mean(x['revised_accuracy'] for x in scores):.2f} / {100*statistics.mean(x['revised_macro_f1'] for x in scores):.2f} | {statistics.mean(both):.2f} ± {statistics.stdev(both):.2f} |")
                 diff=[a-b for a,b in zip(s['111']['both'],s['0']['both'])]
                 s['delta_111_minus_0']=diff
             lines.append('')
             for regime in ('dose','tree'):
                 diff=summary[dataset+'_'+group][regime]['delta_111_minus_0']
                 lines.append(f"- {'Стандартная val' if regime=='dose' else 'Val по деревьям'}: 111−0 по seed "+' / '.join(f'{x:+.2f}' for x in diff)+f'; среднее {statistics.mean(diff):+.2f} п.п.')
-            m=manifest['datasets'][dataset];lines += [f"- Пар: {m['rows']//2}; обрезанных входов: {m['truncated_rows']}; чистых по пересечениям с обучением и внутренней val: {m['clean_pairs']}.",'']
+            dose_summary=summary[dataset+'_'+group]['dose']
+            diff62=[a-b for a,b in zip(dose_summary['62']['both'],dose_summary['0']['both'])]
+            dose_summary['delta_62_minus_0']=diff62
+            lines.append('- Стандартная val: 62−0 по seed '+ ' / '.join(f'{x:+.2f}' for x in diff62)+f'; среднее {statistics.mean(diff62):+.2f} п.п.')
+            arr=data[dataset]
+            selected=np.array([int(x) in matched for x in arr['row_ids'][::2]]) if group=='matched' else np.ones(len(arr['row_ids'])//2,dtype=bool)
+            truncated=int(arr['truncated'].reshape(-1,2)[selected].sum())
+            clean=int(arr['clean'][::2][selected].sum())
+            lines += [f'- Пар: {int(selected.sum())}; обрезанных входов: {truncated}; чистых по пересечениям с обучением и внутренней val: {clean}.','']
     lines += ['## Ограничения','', 'Пары взяты из переводов польских отзывов; метки англоязычных строк отдельно не проверялись. Документы с противоположной меткой предложения могут быть неоднозначными, поскольку метки исходника описывают полностью однополярные тексты. Классы несбалансированы, выборка невелика, модели обучались на одном наборе пар. Это дополнительное исследование после просмотра серии 13; обобщать результат на новые случайные выборки пар или считать его независимым подтверждением без повторения нельзя. Предобучение модели на этих публичных данных не исключено.','']
     (OUT/'REPORT.md').write_text('\n'.join(lines))
     (OUT/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
