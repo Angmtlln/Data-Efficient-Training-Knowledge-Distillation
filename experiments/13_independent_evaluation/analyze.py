@@ -80,7 +80,7 @@ def main():
     diag=manifest['pair_diagnostics']
     for source in ('cad','expert'):
         a=manifest['datasets'][source+'_64'];b=manifest['datasets'][source+'_512'];d=diag[source]
-        lines.append(f"- {source}: {d['pairs']} пар; у {d['pairs']-a['visible_pairs']} пары входы на 64 токенах одинаковы, при 512 — у {d['pairs']-b['visible_pairs']}. "+
+        lines.append(f"- {source}: {d['pairs']} пар; у {d['pairs']-a['visible_pairs']} пар входы на 64 токенах одинаковы, при 512 — у {d['pairs']-b['visible_pairs']}. "+
                      f"Чистый срез содержит {d['clean_pairs']} пар; пересечение с ранее изученной выборкой IMDb по точным словам или 8-грамме найдено у {d['prior_imdb_overlap_pairs']} пар.")
     y=manifest['datasets']['yelp_64'];y512=manifest['datasets']['yelp_512']
     lines += [f"- Yelp: {y['rows']} отзывов, при 64 токенах обрезаны {y['truncated_rows']}; "+
