@@ -1,4 +1,5 @@
 """Evaluate saved models on SST binary test and the fixed Yelp sample."""
+import argparse
 import importlib.util
 import json
 from pathlib import Path
@@ -22,10 +23,14 @@ def subset(a,ids):
             'labels':a['labels'][chosen],'row_ids':a['row_ids'][chosen],'truncated':a['truncated'][chosen]}
 
 def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--sst-test',type=Path,default=WORK/'sst_original_test.txt')
+    parser.add_argument('--imdb-source',type=Path,default=WORK/'imdb_test')
+    args=parser.parse_args()
     manifest,frozen=base.load_frozen();sample=frozen['yelp_512']['row_ids']
     y64=subset(frozen['yelp_64'],sample);y512=subset(frozen['yelp_512'],sample)
     if not np.array_equal(y64['labels'],y512['labels']):raise ValueError('Yelp labels differ')
-    src=base.previous.load_sources(WORK/'imdb_test',WORK/'sst_original_test.txt')['original_sst']
+    src=base.previous.load_sources(args.imdb_source,args.sst_test)['original_sst']
     tokenizer=AutoTokenizer.from_pretrained(str(ROOT/'experiments/01_cpu_selection/data/tokenizer'),local_files_only=True)
     sst=prep.pack(tokenizer,src['texts'],src['labels'],src['ids'],[True]*len(src['ids']),[False]*len(src['ids']),64)
     datasets={'sst':sst,'yelp64':y64,'yelp512':y512}

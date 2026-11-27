@@ -26,7 +26,7 @@ def save(path,obj):
     path.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n')
 
 def main():
-    started=time.time();data,meta=old.read_data();pool=data['pool'];texts=pool['sentence'];labels=np.asarray(pool['label']);n=len(texts)
+    started=time.time();CACHE.mkdir(parents=True,exist_ok=True);data,meta=old.read_data();pool=data['pool'];texts=pool['sentence'];labels=np.asarray(pool['label'])
     keys=[(old.norm(t),int(y)) for t,y in zip(texts,labels)]; lookup=defaultdict(list)
     for i,k in enumerate(keys):lookup[k].append(i)
     source=old.HERE/'inputs/sst_train.parquet'
