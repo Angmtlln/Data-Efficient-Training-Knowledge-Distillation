@@ -11,6 +11,7 @@ python experiments/11_pair_diagnostic/evaluate.py
 python experiments/11_pair_diagnostic/audit_labels.py
 python experiments/11_pair_diagnostic/audit_pool.py
 python experiments/11_pair_diagnostic/audit_tree_conflicts.py
+python experiments/11_pair_diagnostic/audit_test_exposure.py --sst-test /путь/к/stsa.binary.test
 python experiments/11_pair_diagnostic/analyze.py
 python experiments/11_pair_diagnostic/exploratory_filter.py
 python experiments/11_pair_diagnostic/bootstrap.py
