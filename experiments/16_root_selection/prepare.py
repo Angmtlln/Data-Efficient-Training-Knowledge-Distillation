@@ -26,10 +26,17 @@ MIN_COVERAGE = .65
 TOKEN_CALIPER = 3
 
 
-def write(path, obj):
+def freeze(path, obj, check_only):
+    payload = json.dumps(obj, indent=2, ensure_ascii=False) + '\n'
+    if path.exists():
+        if json.loads(path.read_text()) != json.loads(payload):
+            raise ValueError(f'Frozen record disagrees with reconstruction: {path}')
+        return
+    if check_only:
+        raise ValueError(f'Missing frozen record: {path}')
     path.parent.mkdir(parents=True, exist_ok=True)
     temp = path.with_suffix('.tmp')
-    temp.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + '\n')
+    temp.write_text(payload)
     temp.replace(path)
 
 
@@ -207,22 +214,19 @@ def main():
                       'provenance': 'experiments/16_root_selection/PROTOCOL.md'}
             record['sha256'] = sst.digest(record)
             hashes[method] = record['sha256']
-            if not args.check_only:
-                write(OUT / 'selections' / f'{method}__s{seed}.json', record)
+            freeze(OUT / 'selections' / f'{method}__s{seed}.json', record, args.check_only)
         val = {'selection_seed': seed, 'indices': validation,
                'tree_ids': [next(iter(sources[i])) for i in validation], 'n': len(validation),
                'training_selection_sha256': hashes, 'source_tree_sha256': sst.TREE_SHA256,
                'pool_sha256': snapshot['splits']['pool']['sha256'],
                'prior_val_sha256': snapshot['splits']['val']['sha256']}
         val['sha256'] = sst.digest(val)
-        if not args.check_only:
-            write(OUT / 'selections' / f'validation__s{seed}.json', val)
-            write(OUT / 'selections' / f'replacements__s{seed}.json', replacements)
+        freeze(OUT / 'selections' / f'validation__s{seed}.json', val, args.check_only)
+        freeze(OUT / 'selections' / f'replacements__s{seed}.json', replacements, args.check_only)
         plan['runs'].append({'seed': seed, 'selection_hashes': hashes, 'validation_sha256': val['sha256'],
                              'class_counts': quota, 'token_totals': {m: sum(token_counts[i] for i in ids)
                                                                    for m, ids in selections.items()}})
-    if not args.check_only:
-        write(OUT / 'plan.json', plan)
+    freeze(OUT / 'plan.json', plan, args.check_only)
     print('Verified all 15 selections and the common validation.', flush=True)
 
 
