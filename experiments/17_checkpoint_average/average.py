@@ -59,7 +59,7 @@ def load_sources(run_root, steps):
     earlier, later = states
     first, last = earlier['log_history'], later['log_history']
     if (not first or len(last) <= len(first) or first != last[:len(first)]
-            or first[-1].get('step') != steps[0] or last[-1].get('step') != steps[1]
+            or not (0 < first[-1].get('step', 0) <= steps[0] < last[-1].get('step', 0) <= steps[1])
             or any(earlier[key] != later[key] for key in ('max_steps', 'train_batch_size', 'num_train_epochs'))):
         raise ValueError('Trainer state histories do not identify one training trajectory.')
     if records[0]['config_sha256'] != records[1]['config_sha256']:
