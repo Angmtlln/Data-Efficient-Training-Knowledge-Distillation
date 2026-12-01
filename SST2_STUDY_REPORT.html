@@ -1,0 +1,948 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Протоколы, метрики и парные сравнения экспериментов ModernBERT-base на 10% пула SST-2.">
+  <meta name="color-scheme" content="light">
+  <title>ModernBERT на 10% SST‑2 · Отчёт об экспериментах</title>
+  <style>
+    :root {
+      --paper: #f7f6f0;
+      --surface: #fffefa;
+      --ink: #1c302c;
+      --muted: #4e625c;
+      --line: #d6dfd8;
+      --dark: #132d29;
+      --accent: #136c55;
+      --mint: #c9efab;
+      --soft: #edf2e8;
+      --warm: #faf0dc;
+      --coral: #a63d22;
+      --control: #4e627a;
+      --shadow: 0 16px 40px rgb(23 53 47 / 7%);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.65;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    a { color: var(--accent); text-underline-offset: .18em; }
+    a:hover { text-decoration-thickness: .13em; }
+    :focus-visible { outline: 3px solid #aa4b31; outline-offset: 4px; }
+    [hidden] { display: none !important; }
+    .wrap { max-width: 1184px; width: calc(100% - 72px); margin-inline: auto; }
+    .skip { position: absolute; z-index: 20; top: .5rem; left: .5rem; padding: .5rem 1rem; background: white; transform: translateY(-180%); }
+    .skip:focus { transform: none; }
+    .hero-shell { background: var(--dark); color: #f9fbf4; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .75rem 1.25rem; padding-block: 1.2rem; border-bottom: 1px solid #3e5750; }
+    .wordmark { color: #f9fbf4; font-weight: 720; font-size: .88rem; text-decoration: none; }
+    .topbar nav { display: flex; flex-wrap: wrap; gap: .38rem 1.25rem; font-size: .86rem; }
+    .topbar nav a { color: #d7e5d8; text-decoration: none; }
+    .topbar nav a:hover { text-decoration: underline; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(280px, .82fr); align-items: end; gap: clamp(2rem, 6vw, 5rem); padding-block: clamp(3rem, 8vw, 7rem); }
+    .hero p { color: #d7e5d8; font-size: clamp(1.02rem, 2vw, 1.22rem); margin: 1rem 0 0; }
+    h1, h2 { font-family: Georgia, "Times New Roman", serif; letter-spacing: -.025em; font-weight: 650; line-height: 1.08; margin: 0; }
+    h1 { font-size: clamp(2.8rem, 7vw, 5.7rem); }
+    h1 span { color: var(--mint); }
+    h2 { font-size: clamp(2rem, 4vw, 3.25rem); }
+    h3 { font-size: 1.16rem; line-height: 1.3; margin: 0 0 .65rem; }
+    h4 { margin: .2rem 0 .55rem; font-size: .94rem; }
+    p { margin: .55rem 0 .85rem; }
+    .hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+    .hero-stats > div { background: #22423a; border: 1px solid #476058; border-radius: 15px; padding: clamp(.85rem, 2vw, 1.35rem); }
+    .hero-stats strong { color: var(--mint); display: block; font-size: clamp(1.7rem, 4vw, 2.8rem); line-height: 1.1; font-variant-numeric: tabular-nums; letter-spacing: -.04em; }
+    .hero-stats span { display: block; color: #e0ebe0; font-size: .86rem; margin-top: .5rem; }
+    .hero-stats .context { grid-column: 1 / -1; color: #d7e5d8; font-size: .91rem; padding: .2rem 0 0; background: none; border: 0; }
+    .metrics-strip { background: var(--soft); border-bottom: 1px solid var(--line); }
+    .metrics-strip dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-block: 0; }
+    .metrics-strip dl > div { padding: 1rem .85rem 1rem 0; border-right: 1px solid var(--line); }
+    .metrics-strip dl > div + div { padding-left: 1.1rem; }
+    .metrics-strip dl > div:last-child { border-right: 0; }
+    .metrics-strip dt { font-weight: 750; font-size: clamp(1.25rem, 4vw, 1.85rem); line-height: 1.2; }
+    .metrics-strip dd { margin: .2rem 0 0; color: var(--muted); font-size: .85rem; }
+    .section { padding-block: clamp(2.8rem, 6vw, 5.5rem); border-bottom: 1px solid var(--line); scroll-margin-top: 1rem; }
+    .section-head { margin-bottom: 1.7rem; }
+    .section-head p { max-width: 76ch; color: var(--muted); margin-top: .85rem; }
+    .prose { max-width: 84ch; }
+    .two, .three { display: grid; gap: 1rem; align-items: stretch; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .card, .figure-card { padding: clamp(1.05rem, 2.4vw, 1.6rem); border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+    .figure-card { margin: 1.4rem 0 0; box-shadow: var(--shadow); }
+    .card p:last-child, .figure-card p:last-child { margin-bottom: 0; }
+    .after { margin-top: 1.1rem; }
+    .note { border-left: 4px solid var(--accent); background: var(--soft); border-radius: 0 12px 12px 0; padding: .85rem 1rem; margin: 1.25rem 0; }
+    .note p { margin: .15rem 0; }
+    .warning { border-left-color: #9c5e17; background: var(--warm); }
+    .trace { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; margin: 1.25rem 0; padding: 0; gap: .65rem; }
+    .trace li { border-top: 3px solid var(--accent); background: var(--surface); border-radius: 9px; padding: .75rem .9rem; }
+    .trace strong, .trace span { display: block; }
+    .trace span { color: var(--muted); font-size: .88rem; }
+    .phrase { padding: .55rem .75rem; margin: .45rem 0; background: var(--soft); border-radius: 8px; overflow-wrap: anywhere; }
+    .phrase small { display: block; color: var(--muted); }
+    mark { background: #d5efb9; color: #244329; border-radius: .2rem; padding-inline: .11em; }
+    .timeline { margin: 0; padding: 0; list-style: none; }
+    .timeline > li { display: grid; grid-template-columns: minmax(0, .38fr) minmax(0, .62fr); gap: .85rem 1.5rem; padding-block: .9rem; border-top: 1px solid var(--line); }
+    .timeline h3 { font-size: 1.01rem; margin: .16rem 0 0; }
+    .timeline p { margin: 0; }
+    .timeline a { display: inline-block; font-size: .85rem; margin-top: .2rem; }
+    details { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: .75rem 1rem; margin-block: 1rem; }
+    summary { cursor: pointer; font-weight: 700; }
+    .study { margin-top: 1.6rem; }
+    .study h3 { font-size: clamp(1.25rem, 2.6vw, 1.75rem); margin-bottom: .6rem; }
+    .study .subtle { color: var(--muted); }
+    .small, figcaption, caption { color: var(--muted); font-size: .88rem; }
+    figcaption { margin-top: .8rem; }
+    .table-scroll { overflow-x: auto; margin-block: .7rem; }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
+    caption { text-align: left; padding-block: .25rem .55rem; }
+    th, td { padding: .65rem .8rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+    thead th { background: var(--soft); color: #2f4d43; font-size: .82rem; font-weight: 740; }
+    tbody th { font-weight: 670; }
+    tbody tr:nth-child(even) { background: #f8faf4; }
+    .number { text-align: right; white-space: nowrap; }
+    .summary-table { min-width: 690px; }
+    .summary-table tbody tr:nth-child(3n+1) { background: #e9f4e3; }
+    .compact-table { min-width: 450px; }
+    .seed-table { min-width: 550px; }
+    .formula { font-family: ui-monospace, Menlo, monospace; background: var(--soft); border-radius: .4rem; padding: .35rem .62rem; width: fit-content; max-width: 100%; overflow-wrap: anywhere; }
+    code { font-family: ui-monospace, Menlo, monospace; font-size: .88em; overflow-wrap: anywhere; }
+    .sam-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style-position: inside; margin: 1.25rem 0; padding: 0; gap: .75rem; }
+    .sam-steps > li { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: .8rem 1rem; }
+    .sam-steps strong { margin-left: .2em; }
+    .sam-steps p { font-size: .9rem; color: var(--muted); margin: .35rem 0 .1rem; }
+    .switches { display: flex; flex-wrap: wrap; gap: .42rem; margin: .95rem 0 .75rem; }
+    .switches button { color: var(--ink); background: var(--surface); border: 1px solid #aebfb4; border-radius: 999px; padding: .47rem .85rem; font: inherit; font-size: .86rem; font-weight: 680; cursor: pointer; }
+    .switches button:hover { border-color: var(--accent); }
+    .switches button[aria-pressed="true"] { color: white; background: #14503f; border-color: #14503f; }
+    .selected-split { color: var(--muted); margin: .65rem 0 1.2rem; font-size: .9rem; }
+    .viz-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.13fr); gap: 1rem; }
+    .viz-grid .figure-card { margin-top: 0; }
+    .chart { margin-top: 1rem; }
+    .chart-plot { position: relative; height: 2rem; background: #f3f6ef; border-radius: 6px; outline: 1px solid #e8eee7; }
+    .chart-row { display: grid; grid-template-columns: minmax(83px, 1fr) minmax(100px, 1.8fr); gap: .3rem .6rem; align-items: center; margin-bottom: .7rem; }
+    .chart-label { font-size: .84rem; font-weight: 690; }
+    .chart-value { grid-column: 2; font-size: .79rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .tick-line, .zero-line { position: absolute; height: 100%; top: 0; border-left: 1px solid #d5ded3; }
+    .zero-line { border-color: #71817a; }
+    .marker { position: absolute; transform: translate(-50%, -50%); top: 50%; border-radius: 50%; }
+    .seed-marker { width: .43rem; height: .43rem; background: #658578; opacity: .73; }
+    .mean-marker, .effect-marker { width: .64rem; height: .64rem; background: var(--accent); border: 1px solid white; box-shadow: 0 0 0 1px var(--accent); z-index: 1; }
+    .mean-marker { top: 50%; border-radius: 1px; transform: translate(-50%, -50%) rotate(45deg); }
+    .mean-marker.control { background: var(--control); box-shadow: 0 0 0 1px var(--control); }
+    .interval { position: absolute; top: calc(50% - 1px); border-top: 2px solid #42806a; }
+    .interval::before, .interval::after { content: ""; height: .55rem; position: absolute; top: -.32rem; border-left: 2px solid #42806a; }
+    .interval::before { left: 0; }
+    .interval::after { right: 0; }
+    .axis { position: relative; height: 1.35rem; margin-top: -.25rem; }
+    .axis span { position: absolute; transform: translateX(-50%); color: var(--muted); font-size: .7rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .axis span:first-child { transform: none; }
+    .axis span:last-child { transform: translateX(-100%); }
+    .data-links { padding-left: 1.15rem; }
+    .data-links li { margin-bottom: .5rem; }
+    pre { margin: .8rem 0; padding: .85rem 1rem; border-radius: 10px; background: #eaf0e8; overflow-x: auto; }
+    footer { padding-block: 2rem; background: var(--dark); color: #dbe8da; font-size: .88rem; }
+    footer a { color: var(--mint); }
+    @media (max-width: 880px) {
+      .wrap { width: calc(100% - 48px); }
+      .hero { grid-template-columns: 1fr; align-items: start; gap: 1.9rem; }
+      .hero-stats { max-width: 620px; }
+      .three { grid-template-columns: 1fr; }
+      .viz-grid { grid-template-columns: 1fr; }
+      .chart-row { grid-template-columns: minmax(90px, .8fr) minmax(100px, 2fr); }
+    }
+    @media (max-width: 580px) {
+      .wrap { width: calc(100% - 30px); }
+      .topbar nav { gap: .35rem .85rem; }
+      .hero { padding-block: 2.7rem; }
+      .hero-stats { gap: .47rem; }
+      .hero-stats strong { font-size: 1.75rem; }
+      .metrics-strip dl { grid-template-columns: 1fr 1fr; }
+      .metrics-strip dl > div { padding: .8rem .35rem .8rem 0; }
+      .metrics-strip dl > div:nth-child(odd) { padding-left: 0; }
+      .metrics-strip dl > div:nth-child(2) { border-right: 0; }
+      .metrics-strip dl > div:nth-child(n + 3) { border-top: 1px solid var(--line); }
+      .two, .timeline > li { grid-template-columns: 1fr; }
+      .timeline > li { gap: .35rem; }
+      .trace, .sam-steps { grid-template-columns: 1fr 1fr; }
+      th, td { padding: .5rem .62rem; }
+      .summary-table { display: block; min-width: 0; }
+      .summary-table caption { display: block; }
+      .summary-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .summary-table tbody { display: grid; gap: .55rem; }
+      .summary-table tbody tr {
+        display: grid;
+        grid-template-columns: 1fr .65fr 1fr;
+        padding: .55rem .65rem;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+      }
+      .summary-table tbody th, .summary-table tbody td { border: 0; padding: .25rem .22rem; }
+      .summary-table tbody th { grid-column: 1 / -1; line-height: 1.3; }
+      .summary-table td:nth-child(2) { grid-column: 1 / -1; color: var(--muted); font-size: .79rem; }
+      .summary-table td.number { text-align: left; font-size: .77rem; white-space: normal; }
+      .summary-table td.number::before { content: attr(data-label); display: block; color: var(--muted); font-size: .66rem; }
+    }
+    @media print {
+      :root { background: white; }
+      .wrap { width: 100%; }
+      .hero-shell, footer { background: white; color: #172d28; }
+      .hero { padding-block: .65rem 1rem; }
+      .hero p, .hero-stats span, .hero-stats .context, .hero-stats strong, h1 span { color: #172d28; }
+      .hero-stats > div { background: white; border-color: var(--line); }
+      .topbar, .switches, .skip { display: none; }
+      .section { padding-block: 1rem; }
+      .card, .figure-card { box-shadow: none; break-inside: avoid; }
+      table { min-width: 0 !important; }
+      table, .chart { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      h2, h3 { break-after: avoid; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#data">Перейти к содержанию</a>
+  <header class="hero-shell">
+    <div class="wrap topbar">
+      <a class="wordmark" href="#top">ModernBERT × SST-2</a>
+      <nav aria-label="Разделы отчёта">
+        <a href="#data">Данные</a>
+        <a href="#studies">Эксперименты</a>
+        <a href="#sam">Как работает SAM</a>
+        <a href="#metrics">Метрики</a>
+        <a href="#reproduce">Воспроизведение</a>
+      </nav>
+    </div>
+    <div class="wrap hero">
+      <div>
+        <h1>ModernBERT<br>на <span>10% SST‑2</span></h1>
+        <p>Как проверяли отбор предложений и подфраз, затем изменили обучение на целых предложениях. От составления выборки до проверки каждого прогноза.</p>
+      </div>
+      <div class="hero-stats" aria-label="Средняя accuracy при SAM со второй эпохи">
+        <div><strong>94,76%</strong><span>GLUE validation</span></div>
+        <div><strong>94,93%</strong><span>Открытый SST test</span></div>
+        <div class="context">SAM во второй и третьей эпохах, средняя accuracy по десяти запускам. В каждом запуске одна ModernBERT-base.</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="metrics-strip">
+    <dl class="wrap">
+      <div><dt>6 534</dt><dd>уникальных обучающих текста на запуск</dd></div>
+      <div><dt>10</dt><dd>общих сидов в итоговом сравнении</dd></div>
+      <div><dt>872</dt><dd>строки GLUE validation</dd></div>
+      <div><dt>1 821</dt><dd>строка открытого SST test</dd></div>
+    </dl>
+  </div>
+
+  <main>
+    <section class="section" id="data">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Задача и данные</h2>
+          <p>Проверяли, как состав фиксированной по размеру выборки и режим дообучения меняют точность бинарной классификации тональности.</p>
+        </div>
+        <div class="two">
+          <article class="card">
+            <h3>Что предсказывает модель</h3>
+            <p>На входе предложение или фрагмент отзыва на английском. На выходе один из двух классов, положительный или отрицательный. ModernBERT-base превращает текст в токены и выдаёт две оценки классов (логиты). Для предсказания берём класс с большей оценкой.</p>
+            <p>Например, <span lang="en">«The film was delightful»</span> выражает положительную тональность, а <span lang="en">«The film felt painfully slow»</span> — отрицательную.</p>
+          </article>
+          <article class="card">
+            <h3>Что означает 10%</h3>
+            <p>Из обучающей части GLUE SST-2 заранее выделены <strong>2 000</strong> строк для внутренней валидации. Из оставшегося пула в <strong>65 349</strong> строк на один запуск отбираются <strong>6 534</strong> уникальных текста. Эпоха означает, что модель один раз увидела всю эту подвыборку.</p>
+            <p>Сид — число, которым задаём генераторы случайных чисел для отбора и обучения. Сравнение на совпадающих сидах даёт одну разницу на каждый сопоставимый запуск.</p>
+          </article>
+        </div>
+        <ol class="trace" aria-label="Путь данных">
+          <li><strong>Пул</strong><span>65 349 строк для отбора</span></li>
+          <li><strong>Подвыборка</strong><span>6 534 текста на сид</span></li>
+          <li><strong>Дообучение</strong><span>Один экземпляр ModernBERT-base</span></li>
+          <li><strong>Оценка</strong><span>Те же строки для сравниваемых моделей</span></li>
+        </ol>
+        <div class="three">
+          <article class="card">
+            <h3>GLUE validation</h3>
+            <p>872 публично размеченные строки. В коде подготовки снимка этот набор называется <code>test</code>. В отчёте используется его название из GLUE.</p>
+          </article>
+          <article class="card">
+            <h3>Открытый SST test</h3>
+            <p>1 821 размеченная строка исходного Stanford Sentiment Treebank. Это второй набор для итоговой оценки. Официальный тест GLUE имеет скрытые метки.</p>
+          </article>
+          <article class="card">
+            <h3>SST после очистки</h3>
+            <p>1 817 строк. Исключили одну строку с точным совпадением после нормализации и три с общей последовательностью из восьми нормализованных слов. Сверяли с объединением обучающих выборок.</p>
+          </article>
+        </div>
+        <div class="note">
+          <p>На входе максимум 64 токена. В итоговых сериях предел затронул одну строку открытого SST и ни одной строки GLUE validation. Эпоху для оценки зафиксировали заранее. Модели оценивали на заданном финальном шаге.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="studies">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Как пришли к итоговым сериям</h2>
+          <p>Сначала меняли состав 6 534 строк. Затем оставили целые предложения и изменили способ обновления весов. Ниже метрики ранних этапов приведены в пределах их протоколов.</p>
+        </div>
+        <details open>
+          <summary>Предшествующие эксперименты по отбору данных</summary>
+          <ul class="timeline">
+            <li>
+              <h3>Длина и забывание</h3>
+              <div><p>Проверили длинные фразы и выбор по забыванию, когда в процессе обучения модель перестаёт правильно определять метку. На трёх сидах GLUE accuracy составила 93,65% для порога в 8 слов, 93,27% для случайного контроля с сопоставимыми длиной и классом и 93,16% для отбора по забыванию.</p><a href="results/len_forgetting/summary.json">Метрики отбора по длине и забыванию</a></div>
+            </li>
+            <li>
+              <h3>Сложность и разнообразие</h3>
+              <div><p>Проверили замену четверти длинных фраз по прокси-оценкам и более строгие варианты, включая расстояние по частотным признакам и градиентные оценки. В строгой серии случайные длинные фразы дали 93,20% на GLUE и 94,23% на открытом SST. Для умеренной сложности получились 93,43% и 94,12%.</p><a href="results/literature_strict/analysis.json">Таблицы строгой серии</a></div>
+            </li>
+            <li>
+              <h3>Контрастные подфразы и внутренняя валидация</h3>
+              <div><p>Сравнили добавление 0, 62 и 111 подфраз. Для 111 относительно 0 на пяти сидах разница составила +0,44 п.п. на GLUE и +0,05 п.п. на открытом SST. В повторной серии разнесли деревья между обучением и внутренней валидацией. Получили +0,31 п.п. на GLUE и −0,35 п.п. на открытом SST для 111 относительно 0.</p><a href="results/contrast_dose/summary.json">Метрики по числу подфраз</a> · <a href="results/tree_validation/summary.json">Проверка валидации по деревьям</a></div>
+            </li>
+            <li>
+              <h3>Независимо размеченные пары</h3>
+              <div><p>Проверили поведение на парах из отдельных корпусов с ограничением в 512 токенов. В MultiEmo использовался английский машинный перевод польских отзывов. При сравнении 111 подфраз с контролем доля пар, правильно классифицированных целиком, в CAD изменилась с 82,46% до 85,29%, в MultiEmo — с 89,81% до 87,55%. Эффект зависел от корпуса.</p><a href="results/independent_evaluation/per_seed.csv">Прогоны на независимых корпусах</a> · <a href="results/multiemo_pairs/summary.json">Метрики MultiEmo</a></div>
+            </li>
+            <li>
+              <h3>K-means и замены подфраз</h3>
+              <div><p>K-means группирует тексты по близости их числовых представлений. Сравнили случайный отбор длинных фраз, случайного представителя каждого кластера и ближайшего к центру. Случайные представители дали 93,65% против 93,28% на GLUE и 93,90% против 94,19% на открытом SST. Затем заменяли целые предложения подфразами из тех же деревьев, контролируя класс и приблизительную длину. Парные интервалы на открытом SST включали ноль.</p><a href="results/kmeans_comparison/summary.json">Метрики K-means</a> · <a href="results/root_selection/per_seed.csv">Прогоны с заменами из тех же деревьев</a></div>
+            </li>
+          </ul>
+        </details>
+
+        <article class="study">
+          <h3>Серии 17–18. Целые предложения и 111 подфраз</h3>
+          <p class="prose">По деревьям SST выделили 6 658 подходящих целых предложений в пуле. Для каждой контрастной подфразы оставляли её исходное предложение. В базовом наборе заменяли другое целое предложение с той же меткой, что у добавляемой подфразы, и с максимально близким числом слов. Так сохраняли объём выборки и баланс классов.</p>
+          <div class="two after">
+            <div class="card">
+              <h4>Как выглядит контраст</h4>
+              <div class="phrase" lang="en">It is not <mark>a good film</mark>.<small lang="ru">Целое предложение с отрицательной меткой</small></div>
+              <div class="phrase" lang="en"><mark>A good film</mark>.<small lang="ru">Подфраза с положительной меткой</small></div>
+              <p class="small">Иллюстрация принципа. В эксперименте использовали проверенные парные метки из деревьев.</p>
+            </div>
+            <div class="card">
+              <h4>Что меняли в обучении</h4>
+              <p>Сравнивали 6 534 целых предложения и смесь из 6 423 предложений и 111 подфраз. Каждая подфраза входила в обычное обучение со своей меткой. Процедура подбора пар обеспечивала состав выборки, а функция ошибки оставалась обычной кросс-энтропией.</p>
+              <p>На первых трёх сидах дополнительно проверили усреднение параметров второй и третьей эпох. Отдельно проверили комплект настроек с learning rate 8×10⁻⁵, weight decay 10⁻⁵, батчем 64 и двумя эпохами. В основном режиме были 5×10⁻⁵, 0,01, батч 32 и три эпохи.</p>
+            </div>
+          </div>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Средняя accuracy вариантов с предложениями и подфразами, %">
+            <table class="compact-table" role="table">
+              <caption>Средняя accuracy вариантов с предложениями и подфразами, %</caption>
+              <thead role="rowgroup"><tr role="row"><th scope="col">Вариант</th><th scope="col">Серия</th><th scope="col" class="number">GLUE validation</th><th scope="col" class="number">Открытый SST</th></tr></thead>
+              <tbody role="rowgroup">
+                <tr role="row"><th scope="row" role="rowheader">Целые предложения</th><td role="cell">Серия 17 · 3 сида</td><td class="number" role="cell" data-label="GLUE validation">94,84</td><td class="number" role="cell" data-label="Открытый SST">94,31</td></tr>
+                <tr role="row"><th scope="row" role="rowheader">Смесь с 111 подфразами</th><td role="cell">Серия 17 · 3 сида</td><td class="number" role="cell" data-label="GLUE validation">94,04</td><td class="number" role="cell" data-label="Открытый SST">94,25</td></tr>
+                <tr role="row"><th scope="row" role="rowheader">Усреднение весов на целых</th><td role="cell">Серия 17 · 3 сида</td><td class="number" role="cell" data-label="GLUE validation">94,38</td><td class="number" role="cell" data-label="Открытый SST">94,38</td></tr>
+                <tr role="row"><th scope="row" role="rowheader">Усреднение весов на смеси</th><td role="cell">Серия 17 · 3 сида</td><td class="number" role="cell" data-label="GLUE validation">94,11</td><td class="number" role="cell" data-label="Открытый SST">94,33</td></tr>
+                <tr role="row"><th scope="row" role="rowheader">Смесь и настройки из статьи</th><td role="cell">Серия 17 · 3 сида</td><td class="number" role="cell" data-label="GLUE validation">93,85</td><td class="number" role="cell" data-label="Открытый SST">94,45</td></tr>
+                <tr role="row"><th scope="row" role="rowheader">Целые предложения</th><td role="cell">Серия 18 · 5 сидов</td><td class="number" role="cell" data-label="GLUE validation">93,97</td><td class="number" role="cell" data-label="Открытый SST">94,31</td></tr>
+                <tr role="row"><th scope="row" role="rowheader">Смесь с 111 подфразами</th><td role="cell">Серия 18 · 5 сидов</td><td class="number" role="cell" data-label="GLUE validation">94,06</td><td class="number" role="cell" data-label="Открытый SST">94,12</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="prose">В первой серии разница «целые − смесь» на GLUE составила +0,80 п.п. с 95% интервалом от −0,62 до +2,23. На пяти новых сидах получились −0,09 п.п. и интервал от −1,20 до +1,01. Разброс между запусками оказался важнее небольшой средней разницы.</p>
+        </article>
+
+        <article class="study">
+          <h3>Серии 19–21. Фиксируем тексты и меняем оптимизацию</h3>
+          <p class="prose">Перешли к лексически максимальным фразам. Фраза считается максимальной, если её слова не встречаются подряд целиком внутри более длинной строки пула или внутренней валидации. Из 6 670 подходящих строк пула для каждого сида брали 6 534 без повторений. В сериях 17–18 фиксировали состав батчей и перемешивали их порядок. В сериях 19–21 заново перемешивали строки перед каждой эпохой.</p>
+          <div class="three after">
+            <div class="card"><h4>Серия 19 · 5 сидов</h4><p>После второй эпохи разветвили обучение на обычный AdamW и SAM в третьей. На GLUE средняя парная разница составила +0,44 п.п., интервал от −0,44 до +1,31.</p></div>
+            <div class="card"><h4>Серия 20 · 10 новых сидов</h4><p>Повторили то же разветвление. Внутри пары восстановили одни веса, состояние оптимизатора, расписание и генераторы случайных чисел. Последняя эпоха получила одинаковые батчи.</p></div>
+            <div class="card"><h4>Серия 21 · те же 10 сидов</h4><p>Запустили SAM со второй эпохи на выборках из серии 20 и использовали сохранённые контрольные прогнозы. Порядок батчей третьей эпохи сверили. Траектории были отдельными, loss первой эпохи различался до включения SAM.</p></div>
+          </div>
+          <p class="small after">В сериях 17–21 записаны результаты 59 обучающих вариантов и 65 наборов предсказаний. В парах с общим состоянием часть обучения выполнялась один раз. Разница между 59 и 65 приходится на шесть дополнительных оценок усреднённых весов в серии 17.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="sam">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Как работает SAM</h2>
+          <p>SAM (Sharpness-Aware Minimization) обновляет веса с учётом того, как ведёт себя ошибка при небольшом сдвиге параметров.</p>
+        </div>
+        <p class="prose">Градиент показывает направление локального роста ошибки. AdamW использует его и состояние оптимизатора для обновления параметров. На SAM-батче дополнительно смотрим на градиент в соседней точке, куда веса временно сдвинуты в сторону роста ошибки.</p>
+        <ol class="sam-steps">
+          <li><strong>Считаем градиент</strong><p>Первый прямой и обратный проход на весах w даёт градиент g.</p></li>
+          <li><strong>Сдвигаем веса</strong><p>Находим направление g и временно сдвигаемся на расстояние ρ = 0,05.</p></li>
+          <li><strong>Снова считаем градиент</strong><p>Тот же батч, второй прямой и обратный проход на сдвинутых весах.</p></li>
+          <li><strong>Обновляем модель</strong><p>Возвращаем w, ограничиваем норму второго градиента и выполняем один шаг AdamW.</p></li>
+        </ol>
+        <div class="two">
+          <article class="card">
+            <h3>Мини-пример с одним весом</h3>
+            <p>Пусть ошибка <code>L(w) = (w − 2)²</code>, а текущий вес <code>w = 1</code>. Градиент равен −2. Сдвиг вдоль градиента на 0,05 даёт вес 0,95, где ошибка больше. Новый градиент равен −2,1. Возвращаем вес в точку 1, затем используем градиент −2,1 для шага оптимизатора.</p>
+            <p class="small">В модели направление нормируется сразу по всем параметрам с градиентом.</p>
+          </article>
+          <article class="card">
+            <h3>Что фиксировали</h3>
+            <p>ModernBERT-base, MPS FP32, 3 эпохи, батч 32, максимум 64 токена, кросс-энтропию, learning rate 5×10⁻⁵ и weight decay 0,01. Скорость обучения разогревали 36 шагов и затем линейно уменьшали. Норма градиента ограничена значением 1,0.</p>
+            <p>Одна эпоха даёт 205 обновлений. Итоговый чекпойнт для каждого режима — шаг <strong>615</strong>.</p>
+          </article>
+        </div>
+        <figure class="figure-card">
+          <h3>Режимы по эпохам</h3>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Режимы обучения по эпохам">
+            <table class="compact-table">
+              <thead><tr><th scope="col">Режим</th><th scope="col">1-я эпоха</th><th scope="col">2-я эпоха</th><th scope="col">3-я эпоха</th><th class="number" scope="col">Пар проходов</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">AdamW</th><td>AdamW</td><td>AdamW</td><td>AdamW</td><td class="number">615</td></tr>
+                <tr><th scope="row">SAM в третьей эпохе</th><td>AdamW</td><td>AdamW</td><td><mark>SAM</mark></td><td class="number">820</td></tr>
+                <tr><th scope="row">SAM со второй эпохи</th><td>AdamW</td><td><mark>SAM</mark></td><td><mark>SAM</mark></td><td class="number">1 025</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figcaption>Пара проходов — один прямой плюс один обратный. Во всех режимах 615 обновлений весов. SAM со второй эпохи требует примерно на 67% больше таких проходов, чем AdamW. Это расчёт по батчам, время выполнения также зависит от оборудования.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="metrics">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Результаты и разница по сидам</h2>
+          <p>Итоговая таблица объединяет три режима на одинаковых десяти сидах. Accuracy показывает долю верных предсказаний. F1 объединяет точность и полноту для одного класса в одно число. Macro-F1 одинаково учитывает оба класса, усредняя их F1.</p>
+        </div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Одинаковые 10 сидов. Accuracy и macro-F1 в процентах">
+            <table class="summary-table" role="table">
+              <caption>Одинаковые 10 сидов. Accuracy и macro-F1 в процентах</caption>
+              <thead role="rowgroup"><tr role="row"><th scope="col">Режим</th><th scope="col">Оценочный набор</th><th scope="col" class="number">Accuracy ± SD</th><th scope="col" class="number">Macro-F1</th><th scope="col" class="number">Верных / оценок</th></tr></thead>
+              <tbody role="rowgroup">
+                <tr role="row"><th scope="row" role="rowheader">SAM со второй эпохи</th><td role="cell">GLUE validation</td><td class="number" role="cell" data-label="Accuracy ± SD">94,76 ± 0,35</td><td class="number" role="cell" data-label="Macro-F1">94,76</td><td class="number" role="cell" data-label="Верных / оценок">8 263 / 8 720</td></tr>
+                <tr role="row"><th scope="row" role="rowheader">SAM в третьей эпохе</th><td role="cell">GLUE validation</td><td class="number" role="cell" data-label="Accuracy ± SD">94,60 ± 0,46</td><td class="number" role="cell" data-label="Macro-F1">94,60</td><td class="number" role="cell" data-label="Верных / оценок">8 249 / 8 720</td></tr>
+                <tr role="row"><th scope="row" role="rowheader">AdamW</th><td role="cell">GLUE validation</td><td class="number" role="cell" data-label="Accuracy ± SD">93,99 ± 0,44</td><td class="number" role="cell" data-label="Macro-F1">93,99</td><td class="number" role="cell" data-label="Верных / оценок">8 196 / 8 720</td></tr>
+                <tr role="row"><th scope="row" role="rowheader">SAM со второй эпохи</th><td role="cell">Открытый SST test</td><td class="number" role="cell" data-label="Accuracy ± SD">94,93 ± 0,22</td><td class="number" role="cell" data-label="Macro-F1">94,93</td><td class="number" role="cell" data-label="Верных / оценок">17 287 / 18 210</td></tr>
+                <tr role="row"><th scope="row" role="rowheader">SAM в третьей эпохе</th><td role="cell">Открытый SST test</td><td class="number" role="cell" data-label="Accuracy ± SD">94,71 ± 0,31</td><td class="number" role="cell" data-label="Macro-F1">94,71</td><td class="number" role="cell" data-label="Верных / оценок">17 246 / 18 210</td></tr>
+                <tr role="row"><th scope="row" role="rowheader">AdamW</th><td role="cell">Открытый SST test</td><td class="number" role="cell" data-label="Accuracy ± SD">94,29 ± 0,50</td><td class="number" role="cell" data-label="Macro-F1">94,29</td><td class="number" role="cell" data-label="Верных / оценок">17 170 / 18 210</td></tr>
+                <tr role="row"><th scope="row" role="rowheader">SAM со второй эпохи</th><td role="cell">SST после очистки</td><td class="number" role="cell" data-label="Accuracy ± SD">94,93 ± 0,23</td><td class="number" role="cell" data-label="Macro-F1">94,93</td><td class="number" role="cell" data-label="Верных / оценок">17 249 / 18 170</td></tr>
+                <tr role="row"><th scope="row" role="rowheader">SAM в третьей эпохе</th><td role="cell">SST после очистки</td><td class="number" role="cell" data-label="Accuracy ± SD">94,69 ± 0,31</td><td class="number" role="cell" data-label="Macro-F1">94,69</td><td class="number" role="cell" data-label="Верных / оценок">17 206 / 18 170</td></tr>
+                <tr role="row"><th scope="row" role="rowheader">AdamW</th><td role="cell">SST после очистки</td><td class="number" role="cell" data-label="Accuracy ± SD">94,28 ± 0,51</td><td class="number" role="cell" data-label="Macro-F1">94,27</td><td class="number" role="cell" data-label="Верных / оценок">17 130 / 18 170</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <p class="small">После знака ± указано стандартное отклонение accuracy между сидами в п.п. Это разброс отдельных запусков. Доверительный интервал средней парной разницы показан отдельно.</p>
+
+        <div id="results-explorer" hidden>
+          <div class="switches" role="group" aria-label="Набор для графиков и таблицы по сидам">
+            <button type="button" aria-pressed="true" data-split="glue">GLUE validation</button>
+            <button type="button" aria-pressed="false" data-split="sst">Открытый SST</button>
+            <button type="button" aria-pressed="false" data-split="sst_clean">SST после очистки</button>
+          </div>
+          <p id="split-status" class="selected-split" aria-live="polite"></p>
+          <div class="viz-grid">
+            <figure class="figure-card">
+              <h3>Accuracy по отдельным сидам</h3>
+              <div id="accuracy-chart" class="chart"></div>
+              <figcaption>Круг соответствует одному сиду, ромб показывает среднее. Горизонтальная шкала accuracy начинается около 93% и показывает разброс в этой области.</figcaption>
+            </figure>
+            <figure class="figure-card">
+              <h3>Парные разницы accuracy</h3>
+              <div id="effect-chart" class="chart"></div>
+              <figcaption>Точка показывает среднюю разницу в процентных пунктах. Полоса показывает 95% t-интервал, вертикальная линия — ноль. Пилот входит в отдельную строку.</figcaption>
+            </figure>
+          </div>
+          <details>
+            <summary>Правильные ответы по каждому сиду</summary>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Таблица правильных ответов по сидам">
+              <table class="seed-table">
+                <caption id="seeds-caption"></caption>
+                <thead><tr><th scope="col">Сид</th><th class="number" scope="col">AdamW</th><th class="number" scope="col">SAM в третьей</th><th class="number" scope="col">SAM со второй</th><th class="number" scope="col">Δ к AdamW, п.п.</th></tr></thead>
+                <tbody id="seeds-body"></tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+        <noscript><p class="small">Общая таблица доступна выше. Для переключения графиков и просмотра строк по сидам включите JavaScript в браузере.</p></noscript>
+
+        <div class="two after">
+          <article class="card">
+            <h3>Пример расчёта на одном сиде</h3>
+            <p>На сиде 2423 AdamW ответил правильно на 818 строк GLUE, SAM со второй эпохи — на 827 строк из 872. Разность 9 ответов переводится в <strong>+1,03 п.п.</strong> по формуле ниже.</p>
+            <p class="formula">100 × (827 − 818) / 872 ≈ 1,03</p>
+            <p>Такую разницу считаем для каждого сида. Среднее и 95% интервал строим по десяти парным разницам. Число 8 263/8 720 в сводке суммирует ответы десяти запусков на одних и тех же 872 строках.</p>
+          </article>
+          <article class="card">
+            <h3>Что устойчиво в этом сравнении</h3>
+            <p>SAM в третьей эпохе относительно AdamW дал +0,61 п.п. на GLUE с интервалом от +0,33 до +0,89 и +0,42 п.п. на открытом SST с интервалом от +0,10 до +0,73. Этот опыт использовал общее состояние после второй эпохи.</p>
+            <p>SAM со второй эпохи дал +0,77 п.п. к сохранённому AdamW на GLUE (95% ДИ от +0,58 до +0,96) и +0,64 п.п. на открытом SST (от +0,28 до +1,01). Сравнение парное по данным и сидам, траектории обучения отдельные.</p>
+          </article>
+        </div>
+        <div class="note warning">
+          <p>При переходе с SAM в третьей эпохе на SAM со второй средняя разница на GLUE составила +0,16 п.п. с интервалом от −0,14 до +0,46. На открытом SST получилось +0,23 п.п. с интервалом от ≈+0,0003 до +0,45. Вывод о дополнительной пользе раннего включения остаётся неопределённым на GLUE.</p>
+          <p>Доверительные интервалы относятся к разбросу по сидам на фиксированных тестовых строках. Оба теста уже использовались в предыдущих сериях, последняя серия также использует сиды и контрольные прогнозы серии 20.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reproduce">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Что сохранено и как проверить</h2>
+          <p>Зафиксировали планы, списки отобранных строк, журнал обучения и ответы на каждую тестовую строку. У каждой серии есть привязка к версии данных, весов, кода и порядка батчей.</p>
+        </div>
+        <div class="two">
+          <article class="card">
+            <h3>Планы и выборки</h3>
+            <ul class="data-links">
+              <li><a href="experiments/17_checkpoint_average/plan.json">План серии 17</a> и <a href="experiments/18_root_replication/plan.json">план серии 18</a> для сравнений предложений и подфраз.</li>
+              <li><a href="experiments/19_late_sam/plan.json">План пилота SAM</a>, <a href="experiments/20_sam_replication/plan.json">план его повтора</a> и <a href="experiments/21_sam_timing/plan.json">план SAM со второй эпохи</a>.</li>
+              <li><a href="results/sam_replication/selection_provenance.json">Происхождение обучающих выборок</a> и <a href="results/sam_replication/selections/lexical__s2207.json">пример списка индексов для сида 2207</a>.</li>
+              <li><a href="experiments/19_late_sam/train.py">Реализация шага SAM</a> и <a href="experiments/21_sam_timing/train.py">код обучения со второй эпохи</a>.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Предсказания и метрики</h3>
+            <ul class="data-links">
+              <li><a href="results/sam_replication/summary.json">Сводка AdamW и SAM в третьей эпохе</a>, <a href="results/sam_timing/summary.json">сводка двух режимов SAM</a>.</li>
+              <li><a href="results/sam_timing/evaluation/manifest.json">Состав оценочных наборов и маски очистки</a>.</li>
+              <li><a href="results/sam_timing/evaluation/sam_epochs_2_3__s2207.npz">Прогнозы сида 2207</a>, <a href="results/sam_timing/runs/sam_epochs_2_3__s2207.json">журнал обучения</a> и <a href="results/sam_timing/evaluation/seals/s2207.json">связанные контрольные суммы</a>.</li>
+              <li><a href="results/ARTIFACT_SHA256.json">Общий манифест артефактов</a>.</li>
+            </ul>
+          </article>
+        </div>
+        <div class="prose after">
+          <h3>Проверка из корня репозитория</h3>
+          <p>В чистой копии репозитория Python проверяет целостность сохранённых результатов по манифесту.</p>
+          <pre><code>python scripts/artifacts.py verify</code></pre>
+          <p>В окружении эксперимента со своими зависимостями и сохранёнными локальными метаданными чекпойнтов из <code>outputs/</code> можно отдельно сверить прогнозы одного сида. Эта команда сверяет файлы без нового инференса.</p>
+          <pre><code>python experiments/21_sam_timing/evaluate.py --verify-only --seed 2207</code></pre>
+          <p>В серии SAM со второй эпохи локально оставили тензоры весов первого сида. Для остальных сохранили прогнозы, конфигурации, состояние тренера и контрольные суммы. Повторный инференс для этих сидов потребует обучения из сохранённого плана.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>ModernBERT-base · SST-2 · ветка <code>AmirBikineev</code></p>
+      <a href="#top">К началу отчёта</a>
+    </div>
+  </footer>
+
+  <script id="report-data" type="application/json">
+{
+  "seeds": [
+    2207,
+    2311,
+    2423,
+    2521,
+    2633,
+    2741,
+    2851,
+    2963,
+    3079,
+    3191
+  ],
+  "splits": {
+    "glue": {
+      "title": "GLUE validation",
+      "n": 872,
+      "modes": [
+        {
+          "id": "adamw",
+          "label": "AdamW",
+          "counts": [
+            820,
+            824,
+            818,
+            813,
+            815,
+            817,
+            825,
+            822,
+            821,
+            821
+          ],
+          "mean": 93.9908256880734,
+          "sd": 0.4398516777872316,
+          "macro": 93.98840676484706
+        },
+        {
+          "id": "late_sam",
+          "label": "SAM в третьей эпохе",
+          "counts": [
+            820,
+            828,
+            826,
+            822,
+            820,
+            824,
+            829,
+            828,
+            831,
+            821
+          ],
+          "mean": 94.59862385321101,
+          "sd": 0.4633115833677576,
+          "macro": 94.59742800425023
+        },
+        {
+          "id": "sam_epochs_2_3",
+          "label": "SAM со второй эпохи",
+          "counts": [
+            825,
+            828,
+            827,
+            821,
+            823,
+            824,
+            828,
+            827,
+            829,
+            831
+          ],
+          "mean": 94.7591743119266,
+          "sd": 0.34636487125609433,
+          "macro": 94.75788446731526
+        }
+      ],
+      "effects": [
+        {
+          "label": "SAM в третьей − AdamW · пилот, 5 сидов",
+          "mean": 0.4357798165137615,
+          "low": -0.4385157561863766,
+          "high": 1.3100753892138997
+        },
+        {
+          "label": "SAM в третьей − AdamW · повтор",
+          "mean": 0.6077981651376146,
+          "low": 0.32612678195913464,
+          "high": 0.8894695483160946
+        },
+        {
+          "label": "SAM со второй − AdamW",
+          "mean": 0.768348623853211,
+          "low": 0.5786965602276752,
+          "high": 0.9580006874787468
+        },
+        {
+          "label": "SAM со второй − SAM в третьей",
+          "mean": 0.16055045871559634,
+          "low": -0.14198462373523077,
+          "high": 0.4630855411664234
+        }
+      ]
+    },
+    "sst": {
+      "title": "Открытый SST test",
+      "n": 1821,
+      "modes": [
+        {
+          "id": "adamw",
+          "label": "AdamW",
+          "counts": [
+            1723,
+            1730,
+            1705,
+            1715,
+            1709,
+            1713,
+            1723,
+            1729,
+            1718,
+            1705
+          ],
+          "mean": 94.2888522789676,
+          "sd": 0.5039685117311434,
+          "macro": 94.28697063859485
+        },
+        {
+          "id": "late_sam",
+          "label": "SAM в третьей эпохе",
+          "counts": [
+            1716,
+            1730,
+            1726,
+            1724,
+            1717,
+            1723,
+            1732,
+            1732,
+            1724,
+            1722
+          ],
+          "mean": 94.70620538165844,
+          "sd": 0.30761049295405457,
+          "macro": 94.70544337529341
+        },
+        {
+          "id": "sam_epochs_2_3",
+          "label": "SAM со второй эпохи",
+          "counts": [
+            1729,
+            1729,
+            1726,
+            1731,
+            1726,
+            1722,
+            1736,
+            1728,
+            1727,
+            1733
+          ],
+          "mean": 94.93135639758374,
+          "sd": 0.21666455396558912,
+          "macro": 94.93074289696968
+        }
+      ],
+      "effects": [
+        {
+          "label": "SAM в третьей − AdamW · пилот, 5 сидов",
+          "mean": 0.20867655134541463,
+          "low": -0.5782718467105921,
+          "high": 0.9956249494014213
+        },
+        {
+          "label": "SAM в третьей − AdamW · повтор",
+          "mean": 0.4173531026908292,
+          "low": 0.10406681527619649,
+          "high": 0.730639390105462
+        },
+        {
+          "label": "SAM со второй − AdamW",
+          "mean": 0.642504118616145,
+          "low": 0.2791206757447845,
+          "high": 1.0058875614875054
+        },
+        {
+          "label": "SAM со второй − SAM в третьей",
+          "mean": 0.22515101592531575,
+          "low": 0.0002823414413479497,
+          "high": 0.4500196904092836
+        }
+      ]
+    },
+    "sst_clean": {
+      "title": "SST после очистки",
+      "n": 1817,
+      "modes": [
+        {
+          "id": "adamw",
+          "label": "AdamW",
+          "counts": [
+            1719,
+            1726,
+            1701,
+            1711,
+            1705,
+            1709,
+            1719,
+            1725,
+            1714,
+            1701
+          ],
+          "mean": 94.27627958172812,
+          "sd": 0.5050779636006665,
+          "macro": 94.27458822561607
+        },
+        {
+          "id": "late_sam",
+          "label": "SAM в третьей эпохе",
+          "counts": [
+            1712,
+            1726,
+            1722,
+            1720,
+            1713,
+            1719,
+            1728,
+            1728,
+            1720,
+            1718
+          ],
+          "mean": 94.69455145844799,
+          "sd": 0.30828767620766895,
+          "macro": 94.69390105456772
+        },
+        {
+          "id": "sam_epochs_2_3",
+          "label": "SAM со второй эпохи",
+          "counts": [
+            1725,
+            1725,
+            1722,
+            1727,
+            1723,
+            1718,
+            1733,
+            1724,
+            1723,
+            1729
+          ],
+          "mean": 94.93120528343424,
+          "sd": 0.22535564320787949,
+          "macro": 94.93068823892312
+        }
+      ],
+      "effects": [
+        {
+          "label": "SAM в третьей − AdamW · пилот, 5 сидов",
+          "mean": 0.20913593835993396,
+          "low": -0.5795448722399493,
+          "high": 0.9978167489598172
+        },
+        {
+          "label": "SAM в третьей − AdamW · повтор",
+          "mean": 0.41827187671986793,
+          "low": 0.10429591118214299,
+          "high": 0.7322478422575929
+        },
+        {
+          "label": "SAM со второй − AdamW",
+          "mean": 0.654925701706109,
+          "low": 0.28725945923643276,
+          "high": 1.0225919441757851
+        },
+        {
+          "label": "SAM со второй − SAM в третьей",
+          "mean": 0.23665382498624105,
+          "low": 0.0070504556287395714,
+          "high": 0.4662571943437425
+        }
+      ]
+    }
+  }
+}
+  </script>
+  <script>
+    (() => {
+      const data = JSON.parse(document.getElementById("report-data").textContent);
+      const explorer = document.getElementById("results-explorer");
+      const buttons = [...explorer.querySelectorAll("button[data-split]")];
+      const number = new Intl.NumberFormat("ru-RU", {
+        minimumFractionDigits: 2, maximumFractionDigits: 2,
+      });
+      const signed = new Intl.NumberFormat("ru-RU", {
+        minimumFractionDigits: 2, maximumFractionDigits: 2, signDisplay: "exceptZero",
+      });
+      const integer = new Intl.NumberFormat("ru-RU");
+      const plural = new Intl.PluralRules("ru-RU");
+      const rowCount = n => integer.format(n) + " " +
+        ({ one: "строка", few: "строки", many: "строк" }[plural.select(n)] ?? "строк");
+      const axes = {
+        accuracy: {range: [93, 96], ticks: [93, 94, 95, 96], format: value => value + "%"},
+        effect: {range: [-0.75, 1.5], ticks: [-0.75, 0, 0.5, 1, 1.5], format: value => signed.format(value)},
+      };
+
+      function element(tag, className = "", text = "") {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text) node.textContent = text;
+        return node;
+      }
+
+      function position(value, axis) {
+        const [start, end] = axis.range;
+        return 100 * (value - start) / (end - start);
+      }
+
+      function place(node, value, axis) {
+        node.style.left = position(value, axis) + "%";
+        return node;
+      }
+
+      function makePlot(axis) {
+        const plot = element("div", "chart-plot");
+        plot.setAttribute("aria-hidden", "true");
+        for (const tick of axis.ticks) {
+          const line = element("span", tick === 0 ? "zero-line" : "tick-line");
+          plot.append(place(line, tick, axis));
+        }
+        return plot;
+      }
+
+      function appendAxis(chart, axis) {
+        const row = element("div", "chart-row");
+        const scale = element("div", "axis");
+        scale.setAttribute("aria-hidden", "true");
+        for (const tick of axis.ticks) {
+          scale.append(place(element("span", "", axis.format(tick)), tick, axis));
+        }
+        row.append(element("span"), scale);
+        chart.append(row);
+      }
+
+      function drawAccuracy(split) {
+        const chart = document.getElementById("accuracy-chart");
+        const axis = axes.accuracy;
+        chart.replaceChildren();
+        for (const mode of split.modes) {
+          const row = element("div", "chart-row");
+          const plot = makePlot(axis);
+          mode.counts.forEach((count, index) => {
+            const dot = place(element("span", "marker seed-marker"), 100 * count / split.n, axis);
+            dot.style.top = [31, 57, 78, 40, 65][index % 5] + "%";
+            dot.title = "Сид " + data.seeds[index] + " · " + number.format(100 * count / split.n) + "%";
+            plot.append(dot);
+          });
+          plot.append(place(element("span", "marker mean-marker" + (mode.id === "adamw" ? " control" : "")), mode.mean, axis));
+          row.append(element("div", "chart-label", mode.label), plot,
+                     element("div", "chart-value", number.format(mode.mean) + "% ± " + number.format(mode.sd)));
+          chart.append(row);
+        }
+        appendAxis(chart, axis);
+      }
+
+      function drawEffects(split) {
+        const chart = document.getElementById("effect-chart");
+        const axis = axes.effect;
+        chart.replaceChildren();
+        for (const effect of split.effects) {
+          const row = element("div", "chart-row");
+          const plot = makePlot(axis);
+          const interval = place(element("span", "interval"), effect.low, axis);
+          interval.style.width = (position(effect.high, axis) - position(effect.low, axis)) + "%";
+          const point = place(element("span", "marker effect-marker"), effect.mean, axis);
+          plot.append(interval, point);
+          const value = signed.format(effect.mean) + " п.п. · ДИ " +
+                        signed.format(effect.low) + " … " + signed.format(effect.high);
+          row.append(element("div", "chart-label", effect.label), plot, element("div", "chart-value", value));
+          chart.append(row);
+        }
+        appendAxis(chart, axis);
+      }
+
+      function drawSeeds(split) {
+        const body = document.getElementById("seeds-body");
+        document.getElementById("seeds-caption").textContent = split.title + " · " +
+          rowCount(split.n) + " на запуск. В ячейках число верных ответов.";
+        body.replaceChildren();
+        data.seeds.forEach((seed, index) => {
+          const row = element("tr");
+          const label = element("th", "", String(seed));
+          label.scope = "row";
+          row.append(label);
+          for (const mode of split.modes) {
+            row.append(element("td", "number", integer.format(mode.counts[index])));
+          }
+          const delta = 100 * (split.modes[2].counts[index] - split.modes[0].counts[index]) / split.n;
+          row.append(element("td", "number", signed.format(delta)));
+          body.append(row);
+        });
+      }
+
+      function selectSplit(key) {
+        const split = data.splits[key];
+        for (const button of buttons) {
+          button.setAttribute("aria-pressed", String(button.dataset.split === key));
+        }
+        document.getElementById("split-status").textContent = split.title + " · " +
+          rowCount(split.n) + " на сид";
+        drawAccuracy(split);
+        drawEffects(split);
+        drawSeeds(split);
+      }
+
+      for (const button of buttons) {
+        button.addEventListener("click", () => selectSplit(button.dataset.split));
+      }
+      selectSplit("glue");
+      explorer.hidden = false;
+    })();
+  </script>
+</body>
+</html>
