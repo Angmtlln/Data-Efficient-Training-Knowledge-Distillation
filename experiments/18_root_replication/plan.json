@@ -1,0 +1,10 @@
+{
+  "seeds": [1709, 1811, 1901, 2003, 2111],
+  "budget": 6534,
+  "reference": {"correct": [826, 827, 825], "n": 872},
+  "trainer_source_sha256": "f4f9e78b7ff793c4c3c2703198343936e0c0621af8d720645e71f244b5eaddaf",
+  "runs": {
+    "roots": {"selection": "roots", "epochs": 3, "batch_size": 32, "learning_rate": 5e-5, "weight_decay": 0.01, "steps": [615]},
+    "mixed_independent": {"selection": "mixed_independent", "epochs": 3, "batch_size": 32, "learning_rate": 5e-5, "weight_decay": 0.01, "steps": [615]}
+  }
+}
