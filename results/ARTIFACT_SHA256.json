@@ -376,6 +376,7 @@
   "contrast_polarity/selections/same__s1401.json": "cfde380a0b3506eefd85ee24b577041f0a62b822f9e6377dc852dc4c2cccea51",
   "contrast_polarity/selections/same__s1501.json": "282d0395698800688ccf186d87db49e5151c81975b36a499f2b416d789834641",
   "contrast_polarity/validation_tree_overlap.json": "a87e9c6df0e535b36cf754d9cacf2f64d80d5aa6d11013a586aeafdf8631e4cf",
+  "dynasent_sam/manifest.json": "bc568bef3aa505072b17ed366c477b6dc560069de63c716abcbf22462cdedc39",
   "executed_code/part1/code/checkpoints.py": "90e0c2906ec565ebe95bda78777f59faf1c2a09fc4c77b273bbff0b4f403b070",
   "executed_code/part1/code/common.py": "bc73e1cca3014f053bb40b91ce59f1cbe870925c152243744ff59b68c02a4e9c",
   "executed_code/part1/code/download_data.py": "676f7ae41cd74c0dba8c89a136870aa66082add5314e4e9cb74ee2175c0d5f94",
