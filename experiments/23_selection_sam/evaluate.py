@@ -154,8 +154,17 @@ def main():
     root_runs, _, root_plan_hash = exp19.verify_training(repo, root_plan, repo / 'results/late_sam', snapshot, shared.old.digest)
     # Audit old prediction receipts and row values before adapting their common clean mask.
     import sys
-    sys.path.insert(0, str(repo / 'experiments/19_late_sam'))
-    old_summary = load('old_late_sam_summary', repo / 'experiments/19_late_sam/summarize.py')
+    # The archived summary imports from a generic 'evaluate' module. Other experiment
+    # loaders may already have registered that name, so bind it only during import.
+    old_evaluate = sys.modules.get('evaluate')
+    sys.modules['evaluate'] = exp19
+    try:
+        old_summary = load('old_late_sam_summary', repo / 'experiments/19_late_sam/summarize.py')
+    finally:
+        if old_evaluate is None:
+            del sys.modules['evaluate']
+        else:
+            sys.modules['evaluate'] = old_evaluate
     old_summary.audit(repo / 'results/late_sam', root_plan_hash, previous)
     import numpy as np
     for seed in SEEDS:
