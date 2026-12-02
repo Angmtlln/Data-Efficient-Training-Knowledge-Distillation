@@ -1,0 +1,17 @@
+{
+  "seeds": [1709, 1811, 1901, 2003, 2111],
+  "budget": 6534,
+  "reference": {"correct": [826, 827, 825], "n": 872},
+  "training": {
+    "epochs": 3,
+    "shared_epochs": 2,
+    "batch_size": 32,
+    "learning_rate": 5e-5,
+    "weight_decay": 0.01,
+    "warmup_steps": 36,
+    "max_length": 64
+  },
+  "sam": {"rho": 0.05, "start_epoch": 3},
+  "source_trainer_sha256": "4d4c5f4cb2ed7b69032e2cc76577b894145304a659e70ca6f6e09ac789f13cc7",
+  "source_plan_sha256": "fa41ef30467c09d3990bd49de2cd77792e93160712a8bad12daf868a8878e1d5"
+}
