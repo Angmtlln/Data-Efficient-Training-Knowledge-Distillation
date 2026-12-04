@@ -7,8 +7,9 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPORT = ROOT / 'results' / 'svp_results'
-OUT = ROOT / 'results' / 'svp_analysis'
+RESULTS_DIR = ROOT.parents[1] / "results" / ROOT.name
+EXPORT = RESULTS_DIR / 'svp_results'
+OUT = RESULTS_DIR / 'svp_analysis'
 OUT.mkdir(parents=True, exist_ok=True)
 scores = pd.read_parquet(ROOT / 'data/scores.parquet').sort_values('pool_idx').reset_index(drop=True)
 proxy = pd.read_parquet(EXPORT / 'data/svp_proxy_scores.parquet').sort_values('pool_idx')

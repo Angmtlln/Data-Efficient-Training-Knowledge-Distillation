@@ -2,7 +2,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
-RESULTS_DIR = ROOT / "results"
+RESULTS_DIR = ROOT.parents[1] / "results" / ROOT.name
 SUBSETS_DIR = RESULTS_DIR / "subsets"
 RUNS_DIR = RESULTS_DIR / "runs"
 RESULTS_CSV = RESULTS_DIR / "results.csv"

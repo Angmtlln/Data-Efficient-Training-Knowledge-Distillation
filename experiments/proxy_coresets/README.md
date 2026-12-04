@@ -1,13 +1,13 @@
-# Data-Efficient Training: отбор 10% SST-2 для ModernBERT
+# Отбор с помощью proxy-моделей, SVP и градиентов
 
 Исследуем, как стратегия отбора подмножества (качество / разнообразие / важность) влияет
 на качество ModernBERT-base, обученного на 10% GLUE SST-2. Условие — в [Conditions.md](Conditions.md),
-результаты и выводы — в **[REPORT.md](REPORT.md)**.
+результаты и выводы — в **[REPORT.md](../../results/proxy_coresets/initial_baseline_report.md)**.
 
 ## Окружение
 
 Используется [uv](https://docs.astral.sh/uv/), Python 3.11, torch с CUDA 12.8.
-Проект лежит в OneDrive, поэтому venv вынесен наружу:
+Команды выполняются из папки этой серии. При необходимости можно задать путь окружения:
 
 ```powershell
 $env:UV_PROJECT_ENVIRONMENT = "$HOME\.venvs\sst2-selection"
@@ -31,12 +31,12 @@ uv run python scripts/prepare_data.py      # data/sst2: pool / val / test
 ## Запуск
 
 ```powershell
-uv run python -m src.selection.random_baseline --seeds 0 1 2 3 4   # -> results/subsets/*.npy
+uv run python -m src.selection.random_baseline --seeds 0 1 2 3 4   # -> ../../results/proxy_coresets/subsets/*.npy
 uv run python -m src.train --subset random_s0 --seed 0
 uv run python -m src.train --subset full --seed 0 --log-dynamics    # + динамика обучения для cartography/EL2N
 ```
 
-Каждый запуск дописывает строку в `results/results.csv` (метрики test на эпохе с лучшим val).
+Каждый запуск дописывает строку в `../../results/proxy_coresets/results.csv` (метрики test на эпохе с лучшим val).
 
 ## Структура
 
@@ -47,14 +47,13 @@ src/train.py            дообучение на подмножестве
 src/selection/          стратегии отбора (каждая сохраняет индексы pool_idx)
 src/analysis/           характеристики подмножеств, корреляции, графики
 scripts/                подготовка данных и моделей
-results/                results.csv, subsets/, runs/
-notebooks/              отчёт
+../../results/proxy_coresets/                results.csv, subsets/, runs/
 ```
 
 
 ## SVP и градиентные эксперименты
 
-Результаты и ограничения четырёх серий описаны в [SVP_RESULTS.md](SVP_RESULTS.md).
+Результаты и ограничения четырёх серий описаны в [SVP_RESULTS.md](../../results/proxy_coresets/REPORT.md).
 Код находится в `src/analysis/` и `src/selection/`. Блокноты Colab с встроенными
 архивами остаются локальными и не включаются в Git; команды ниже запускаются из
 корня проекта после подготовки сплитов и установки зависимостей, описанных выше.
@@ -94,7 +93,7 @@ python -m src.analysis.gradient_proxy --seed 0
 python -m src.selection.gradient_coreset --method glister --seeds 0 1 2
 OPENBLAS_NUM_THREADS=1 python -m src.selection.gradient_coreset --method craig --seeds 0 1 2
 OPENBLAS_NUM_THREADS=1 python -m src.selection.gradient_round4 --seeds 0 1 2
-python -m src.train --subset r4_craig_len8_s0 --seed 0 --val-indices data/gradient_epoch_val_idx.npy --subset-weights results/subsets/r4_craig_len8_s0_weights.npy
+python -m src.train --subset r4_craig_len8_s0 --seed 0 --val-indices data/gradient_epoch_val_idx.npy --subset-weights ../../results/proxy_coresets/subsets/r4_craig_len8_s0_weights.npy
 ```
 
 Это приближения, не полное воспроизведение GLISTER или CRAIG. Proxy MiniLM-L3
@@ -108,8 +107,8 @@ python -m src.train --subset r4_craig_len8_s0 --seed 0 --val-indices data/gradie
 
 ### Данные результатов
 
-В `results/svp_results/`, `results/svp_round2_results/` и
-`results/gradient_round3_results/` сохранены компактные результаты отдельных
+В `../../results/proxy_coresets/svp_results/`, `../../results/proxy_coresets/svp_round2_results/` и
+`../../results/proxy_coresets/gradient_round3_results/` сохранены компактные результаты отдельных
 запусков, индексы и необходимые скоры/метаданные. Анализы можно пересчитать:
 
 ```bash
@@ -118,7 +117,7 @@ python scripts/analyze_svp_round2.py
 python scripts/analyze_gradient_round3.py
 ```
 
-В `results/gradient_round4_analysis/summary_from_notebook.csv` хранится только
+В `../../results/proxy_coresets/gradient_round4_analysis/summary_from_notebook.csv` хранится только
 агрегированная таблица четвёртого раунда, извлечённая из локального блокнота.
 Архив с отдельными результатами, индексами и весами этого раунда пока не получен;
 поэтому его результаты нельзя проверить по отдельным запускам или точно воспроизвести
@@ -127,7 +126,7 @@ python scripts/analyze_gradient_round3.py
 
 ### Короткие эксперименты на T4
 
-[Результаты и описание методов](SVP_RESULTS.md#полные-предложения-и-контрастные-подфразы). Для повторного обучения используйте подготовленный сплит из `scripts/prepare_data.py` и сохранённые индексы в `results/subsets/`. Например, команды для одной пары:
+[Результаты и описание методов](../../results/proxy_coresets/REPORT.md#полные-предложения-и-контрастные-подфразы). Для повторного обучения используйте подготовленный сплит из `scripts/prepare_data.py` и сохранённые индексы в `../../results/proxy_coresets/subsets/`. Например, команды для одной пары:
 
 ```bash
 python -m src.train --subset roots_contrast_s0 --seed 0

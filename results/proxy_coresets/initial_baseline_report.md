@@ -83,7 +83,7 @@
 
 ## 3. Результаты
 
-![strategies](results/figures/strategies.png)
+![strategies](figures/strategies.png)
 
 **Рабочие стратегии** (test acc > 0.9), отсортированы по test:
 
@@ -153,7 +153,7 @@
 | средняя confidence | важность | +0.34 |
 | доля шумных меток | качество | −0.24 |
 
-![correlations](results/figures/correlations.png)
+![correlations](figures/correlations.png)
 
 **Выводы.**
 - Сильнее всего с качеством связаны характеристики **качества**, и все они сводятся к одному:
@@ -174,7 +174,7 @@ neither original nor terribly funny» — позитивным. 826 из 1 307 �
 (нижние 2%) cleanlab независимо помечает как шум. Отбор top-10% по трудности даёт подмножество с 22%
 шума и точность ниже монетки.
 
-![cartography](results/figures/cartography.png)
+![cartography](figures/cartography.png)
 
 Удаление шума исправляет провал только наполовину: `clean_ambiguous_bal` — 0.78 вместо 0.52. Оставшиеся
 граничные фразы («detached», «a two star script») нейтральны или двусмысленны и сами по себе плохой
@@ -197,7 +197,7 @@ CCS и D² без достаточного отсечения провалива
 **5.5. Валидация не предсказывает test.**
 Ранги стратегий на val (фразы, распределение train) и на test (предложения) не коррелируют:
 
-![val vs test](results/figures/val_vs_test.png)
+![val vs test](figures/val_vs_test.png)
 
 - `ccs_b10` и `d2_b10` — лучшие на val (p = 0.0008 и 0.007), но на test не отличаются от random.
 - `longest` и `rank_agg` значимо *хуже* random на val, но лучше на test.
@@ -280,7 +280,7 @@ DSIR приближает n-граммное распределение подм
 скорах) и random мы повторили на бюджетах 1%, 5% и 20% пула (653, 3 267 и 13 069 примеров, по 3 сида).
 Скоры и гиперпараметры те же, что для 10%.
 
-![budget sweep](results/figures/budget_sweep.png)
+![budget sweep](figures/budget_sweep.png)
 
 | бюджет | random | len_ge8 | domain_clf | ccs_b10_cheap |
 |---|---|---|---|---|
@@ -349,8 +349,8 @@ uv run python -m src.analysis.features          # эмбеддинги, perplexi
 uv run python -m src.analysis.report            # таблицы и графики по results/results.csv
 ```
 
-Скоры (`data/scores.parquet`, `data/oof_probs.npy`, `results/runs/dynamics_full_seed0.npz`) и индексы
-всех подмножеств (`results/subsets/`) лежат в репозитории; любой запуск повторяется командой
+Скоры (`data/scores.parquet`, `data/oof_probs.npy`, `runs/dynamics_full_seed0.npz`) и индексы
+всех подмножеств (`subsets/`) лежат в репозитории; любой запуск повторяется командой
 `uv run python -m src.train --subset <имя>_s<сид> --seed <сид>`.
 
 ## Литература

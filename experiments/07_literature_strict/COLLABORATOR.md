@@ -1,6 +1,6 @@
 # Обновление экспериментов коллеги, раунд 6
 
-Источники: ветка `Amir_N_experiments`, commit [5ccf7c3dc40e2a9a5f08d6d9f187122b859b49cc](https://github.com/Angmtlln/Data-Efficient-Training-Knowledge-Distillation/commit/5ccf7c3dc40e2a9a5f08d6d9f187122b859b49cc), [отчёт](https://github.com/Angmtlln/Data-Efficient-Training-Knowledge-Distillation/blob/5ccf7c3dc40e2a9a5f08d6d9f187122b859b49cc/REPORT.md), `src/analysis/nested.py`, `src/selection/nested.py`, `src/analysis/llm_scores.py` в этом commit. Локальные ветки на момент проверки отставали на один commit; изменение посмотрено через GitHub API, без слияния веток.
+Источники: коммит [5ccf7c3dc40e2a9a5f08d6d9f187122b859b49cc](https://github.com/Angmtlln/Data-Efficient-Training-Knowledge-Distillation/commit/5ccf7c3dc40e2a9a5f08d6d9f187122b859b49cc), [отчёт](https://github.com/Angmtlln/Data-Efficient-Training-Knowledge-Distillation/blob/5ccf7c3dc40e2a9a5f08d6d9f187122b859b49cc/REPORT.md), `src/analysis/nested.py`, `src/selection/nested.py`, `src/analysis/llm_scores.py` в этом commit. Локальные ветки на момент проверки отставали на один commit; изменение посмотрено через GitHub API, без слияния веток.
 
 ## Источники фраз
 

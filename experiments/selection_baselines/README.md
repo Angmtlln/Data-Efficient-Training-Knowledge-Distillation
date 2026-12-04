@@ -2,12 +2,12 @@
 
 Исследуем, как стратегия отбора подмножества (качество / разнообразие / важность) влияет
 на качество ModernBERT-base, обученного на 10% GLUE SST-2. Условие — в [Conditions.md](Conditions.md),
-результаты и выводы — в **[REPORT.md](REPORT.md)**.
+результаты и выводы — в **[REPORT.md](../../results/selection_baselines/REPORT.md)**.
 
 ## Окружение
 
 Используется [uv](https://docs.astral.sh/uv/), Python 3.11, torch с CUDA 12.8.
-Проект лежит в OneDrive, поэтому venv вынесен наружу:
+Команды выполняются из папки этой серии. При необходимости можно задать путь окружения:
 
 ```powershell
 $env:UV_PROJECT_ENVIRONMENT = "$HOME\.venvs\sst2-selection"
@@ -31,12 +31,12 @@ uv run python scripts/prepare_data.py      # data/sst2: pool / val / test
 ## Запуск
 
 ```powershell
-uv run python -m src.selection.random_baseline --seeds 0 1 2 3 4   # -> results/subsets/*.npy
+uv run python -m src.selection.random_baseline --seeds 0 1 2 3 4   # -> ../../results/selection_baselines/subsets/*.npy
 uv run python -m src.train --subset random_s0 --seed 0
 uv run python -m src.train --subset full --seed 0 --log-dynamics    # + динамика обучения для cartography/EL2N
 ```
 
-Каждый запуск дописывает строку в `results/results.csv` (метрики test на эпохе с лучшим val).
+Каждый запуск дописывает строку в `../../results/selection_baselines/results.csv` (метрики test на эпохе с лучшим val).
 
 ## Структура
 
@@ -47,6 +47,5 @@ src/train.py            дообучение на подмножестве
 src/selection/          стратегии отбора (каждая сохраняет индексы pool_idx)
 src/analysis/           характеристики подмножеств, корреляции, графики
 scripts/                подготовка данных и моделей
-results/                results.csv, subsets/, runs/
-notebooks/              отчёт
+../../results/selection_baselines/                results.csv, subsets/, runs/
 ```

@@ -11,3 +11,11 @@ local_checkpoints/
 experiments/03_followups/gradient_variants.npz
 experiments/03_followups/gradient_diagnostics.json
 experiments/*/reports/
+
+# Local training outputs for the two CUDA experiment suites.
+results/selection_baselines/checkpoints/
+results/selection_baselines/runs/*
+!results/selection_baselines/runs/dynamics_full_seed0.npz
+results/proxy_coresets/checkpoints/
+results/proxy_coresets/runs/*
+!results/proxy_coresets/runs/dynamics_full_seed0.npz

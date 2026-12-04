@@ -5,8 +5,9 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPORT = ROOT / 'results/gradient_round3_results'
-OUT = ROOT / 'results/gradient_round3_analysis'
+RESULTS_DIR = ROOT.parents[1] / "results" / ROOT.name
+EXPORT = RESULTS_DIR / 'gradient_round3_results'
+OUT = RESULTS_DIR / 'gradient_round3_analysis'
 OUT.mkdir(parents=True, exist_ok=True)
 scores = pd.read_parquet(ROOT / 'data/scores.parquet').sort_values('pool_idx').reset_index(drop=True)
 if not np.array_equal(scores.pool_idx, np.arange(len(scores))):
@@ -27,7 +28,7 @@ for method in ['grad_random','grad_len8','grad_glister','grad_craig']:
         subset=scores.iloc[idx]
         weights=np.load(EXPORT/f'results/subsets/{name}_weights.npy') if method=='grad_craig' else np.ones(len(idx))
         if weights.shape!=(len(idx),) or not np.isfinite(weights).all() or (weights<0).any() or not np.isclose(weights.mean(),1):raise ValueError(f'invalid weights {name}')
-        proxy=np.load(ROOT/'results/svp_results/results/subsets/random_s0.npy')
+        proxy=np.load(RESULTS_DIR / 'svp_results/results/subsets/random_s0.npy')
         rows.append(dict(method=method, seed=seed, **{k:r.iloc[0][k] for k in ['val_acc','val_f1','test_acc','test_f1','best_epoch','train_time_s']},
                          positive_share=subset.label.mean(),weighted_positive_share=np.average(subset.label,weights=weights),
                          label_issue_share=subset.label_issue.mean(),weighted_label_issue_share=np.average(subset.label_issue,weights=weights),

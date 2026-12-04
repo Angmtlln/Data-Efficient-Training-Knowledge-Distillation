@@ -93,4 +93,4 @@ Rotten Tomatoes исключён как независимый тест: 706 и�
 - [Beyond Neural Scaling Laws](https://arxiv.org/abs/2206.14486): зависимость пользы критериев от режима и размера набора; основные эксперименты статьи — на изображениях.
 - [Disentangling the Roles of Representation and Selection in Data Pruning](https://aclanthology.org/2025.acl-long.821/): роль представления и алгоритма отбора.
 
-Код, индексы, хэши, аудиты, скоры и предсказания находятся в ветке `AmirBikineev`: `experiments/05_proxy_mixture/` и `results/proxy_mixture/`.
+Код, индексы, хэши, аудиты, скоры и предсказания находятся здесь: `experiments/05_proxy_mixture/` и `results/proxy_mixture/`.

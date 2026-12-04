@@ -1,4 +1,4 @@
-# Дообучение ModernBERT на точных выборках Сони
+# Дообучение ModernBERT на исходных выборках целых предложений и подфраз
 
 Исторический ориентир — **94,7248%** в среднем на GLUE. В каждой локальной траектории использовано 6,534 уникальных текстов. Сиды — 1103, 1201, 1301.
 
@@ -31,4 +31,4 @@
 
 Интервалы рассчитаны по трём парным разницам между запусками. Отдельные прогнозы по строкам сохранены в каталоге `evaluation`.
 
-[Зафиксированный протокол](../../experiments/17_checkpoint_average/PROTOCOL.md) · [Исходные запуски Сони](https://github.com/Angmtlln/Data-Efficient-Training-Knowledge-Distillation/blob/9d77d3a/results/root_pairs/REPORT.md)
+[Зафиксированный протокол](../../experiments/17_checkpoint_average/PROTOCOL.md) · [Исходные запуски](https://github.com/Angmtlln/Data-Efficient-Training-Knowledge-Distillation/blob/9d77d3a/results/root_pairs/REPORT.md)

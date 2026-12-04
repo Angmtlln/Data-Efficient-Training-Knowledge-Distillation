@@ -7,8 +7,9 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
 root = Path(__file__).resolve().parents[1]
-export = root / 'results/svp_round2_results'
-out = root / 'results/svp_round2_analysis'
+RESULTS_DIR = root.parents[1] / "results" / root.name
+export = RESULTS_DIR / 'svp_round2_results'
+out = RESULTS_DIR / 'svp_round2_analysis'
 out.mkdir(parents=True, exist_ok=True)
 scores = pd.read_parquet(root / 'data/scores.parquet').sort_values('pool_idx').reset_index(drop=True)
 if not np.array_equal(scores.pool_idx, np.arange(len(scores))):
