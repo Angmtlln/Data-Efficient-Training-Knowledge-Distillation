@@ -1,0 +1,253 @@
+{
+  "source_commit": "9d77d3a12ea87749b4425f22a7159e496cb91498",
+  "source_results": "results/root_pairs",
+  "snapshot": {
+    "source": "nyu-mll/glue/sst2",
+    "revision": "bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c",
+    "split_seed": 42,
+    "test_source": "GLUE validation, not official unlabeled test",
+    "splits": {
+      "pool": {
+        "n": 65349,
+        "sha256": "c0649daca41978a971b794e5a190068945eda3706c44338fc98c1aa0eaecaea3"
+      },
+      "val": {
+        "n": 2000,
+        "sha256": "b288cf10da839ac7de62a900467275a886390ff0998a8e63e89216a7f5b968cc"
+      },
+      "test": {
+        "n": 872,
+        "sha256": "c2e72ac53c21130e2791d7703fa43ac06052fb8ebd01452e9a1870100ed00221"
+      }
+    }
+  },
+  "dataset_spec_sha256": "e3aedae20a686bbf6114f50eefcbd9e25249c19b1cea173b8950f4f69aa5f599",
+  "training_config_sha256": "5c8b870dbd75f65736602fd3cf904754a973aa9463896c274f339320f18239ea",
+  "training_config": {
+    "model": "answerdotai/ModernBERT-base",
+    "model_revision": "8949b909ec900327062f0ebf497f51aef5e6f0c8",
+    "training": {
+      "epochs": 3,
+      "batch_size": 32,
+      "learning_rate": 5e-05,
+      "weight_decay": 0.01,
+      "warmup_ratio": 0.06,
+      "max_length": 64,
+      "checkpoint_steps": 100
+    }
+  },
+  "validation_policy": "Highest accuracy on legacy internal val of 2,000 rows, evaluated after each epoch.",
+  "evaluation_split": "GLUE validation (872 examples)",
+  "runs": [
+    {
+      "method": "roots",
+      "seed": 1103,
+      "run_path": "results/root_pairs/runs/roots__ss1103__ts1103__1106c6131f6d",
+      "selection_sha256": "b8a7030bb70ccdebf07519a0c295d84abc4862aa0b457762fb033c96f283424d",
+      "selection_file_sha256": "aefe111343c8394591b6b26ed34713a82d21f9acec6cedd36ac7c00405ec9174",
+      "identity_file_sha256": "dd3d671b3015676fb8cb130c089f37783bbdfd5284ad8e6228eb7ca8fb8434c2",
+      "metrics_file_sha256": "6ad70436435110656e2a2cb7e56434baf59836a8069873e03d61965357050e2c",
+      "predictions_file_sha256": "73f2342bfef16de3b0f5c1a1508460b94176c0ccb6b8d323dff4c17b7ad4302d",
+      "environment": {
+        "python": "3.12.16 (main, Oct 26 2026, 11:37:43) [GCC 15.3.0]",
+        "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+        "packages": {
+          "torch": "2.14.1+cu132",
+          "datasets": "3.1.0",
+          "numpy": "2.5.5",
+          "scikit-learn": "1.9.1",
+          "transformers": "4.57.1",
+          "accelerate": "1.16.0"
+        },
+        "timestamp": 1795686754.4991133
+      },
+      "environment_file_sha256": "ae94bf44a3e57fe965c0a89f6142296902e71cca2f16e88d3d80a78b71e94eb3",
+      "size": 6534,
+      "class_counts": {
+        "0": 3125,
+        "1": 3409
+      },
+      "best_validation_accuracy": 0.927,
+      "best_epoch": 3.0,
+      "best_step": 615,
+      "archived_glue_correct": 823,
+      "archived_glue_accuracy": 0.9438073394495413,
+      "archived_glue_macro_f1": 0.9437859741216559
+    },
+    {
+      "method": "roots",
+      "seed": 1201,
+      "run_path": "results/root_pairs/runs/roots__ss1201__ts1201__3f64a4217820",
+      "selection_sha256": "3ee0a25304bffae37d5ed7a263a4d9a967bf9804f1d50f4ef083f51e7dcdd1d5",
+      "selection_file_sha256": "fb71cc85aff94364eca5a8c408158781072072f2e6a3f5d198e772cbbe45bab5",
+      "identity_file_sha256": "a6cc3ec41f12685af39142974f23a2a4eab8ed9c66a7ae9bf25a9988eefd3559",
+      "metrics_file_sha256": "683a23ad64adc93dac12d47f8486891b7cc11c2fb6ce681eb2a5f34f663f84ad",
+      "predictions_file_sha256": "1ed3a670a84cd58cdddbeaeb8940e184748c92762c877a73093e0b9fa4ab67ef",
+      "environment": {
+        "python": "3.12.16 (main, Oct 26 2026, 11:37:43) [GCC 15.3.0]",
+        "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+        "packages": {
+          "torch": "2.14.1+cu132",
+          "datasets": "3.1.0",
+          "numpy": "2.5.5",
+          "scikit-learn": "1.9.1",
+          "transformers": "4.57.1",
+          "accelerate": "1.16.0"
+        },
+        "timestamp": 1795687070.488501
+      },
+      "environment_file_sha256": "021698a1129b1b47d109ee4c19e56c3163fd16ecbf116d716bfe97422fc1368e",
+      "size": 6534,
+      "class_counts": {
+        "0": 3133,
+        "1": 3401
+      },
+      "best_validation_accuracy": 0.9245,
+      "best_epoch": 3.0,
+      "best_step": 615,
+      "archived_glue_correct": 823,
+      "archived_glue_accuracy": 0.9438073394495413,
+      "archived_glue_macro_f1": 0.943780648743525
+    },
+    {
+      "method": "roots",
+      "seed": 1301,
+      "run_path": "results/root_pairs/runs/roots__ss1301__ts1301__a13c7cf94a85",
+      "selection_sha256": "350c7bb2f295d9e99089ae8445658bcd35b00250dd9014ad1e111585b1959b47",
+      "selection_file_sha256": "c56d1679056ae938bd08d5f522ab387f9d9a9ad87525ccea0ecc7ca0a54afc69",
+      "identity_file_sha256": "ee437215e1d7241ba9c3953604eb55ea7091e0fd8a2dcdd829e87b81c156d4a1",
+      "metrics_file_sha256": "49a91131f0110c34c8910426375eb9ef07ad487b1994778e054a065de7128386",
+      "predictions_file_sha256": "de586c953712b6c358d1f89cec75ddd244efb9ef98d85e34fd6c839bc13ebbf6",
+      "environment": {
+        "python": "3.12.16 (main, Oct 26 2026, 11:37:43) [GCC 15.3.0]",
+        "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+        "packages": {
+          "torch": "2.14.1+cu132",
+          "datasets": "3.1.0",
+          "numpy": "2.5.5",
+          "scikit-learn": "1.9.1",
+          "transformers": "4.57.1",
+          "accelerate": "1.16.0"
+        },
+        "timestamp": 1795687380.5514693
+      },
+      "environment_file_sha256": "217ce603ff20beff09ce67972cc9351406c893643269d08bd76d01815efe097e",
+      "size": 6534,
+      "class_counts": {
+        "0": 3128,
+        "1": 3406
+      },
+      "best_validation_accuracy": 0.922,
+      "best_epoch": 2.0,
+      "best_step": 410,
+      "archived_glue_correct": 817,
+      "archived_glue_accuracy": 0.9369266055045872,
+      "archived_glue_macro_f1": 0.9368966465488544
+    },
+    {
+      "method": "mixed_independent",
+      "seed": 1103,
+      "run_path": "results/root_pairs/runs/mixed_independent__ss1103__ts1103__1862cca5d45d",
+      "selection_sha256": "8b525dfb243d505fa7eb795d441b3b9fcd63ebccc38153b51faf6df6c9dfbdee",
+      "selection_file_sha256": "cca9f30b6c19252bc6e0d8ea516ea6f9743f693709a42d52a0e5b081984ffa89",
+      "identity_file_sha256": "7b01f2f79ae55700734664b357bcd82f10d4a415ec34e5ff0a0613369b1b2f2b",
+      "metrics_file_sha256": "c3889fc92e06ccd8e19bd82b5a052197b1873eacf5e91b7631d2d63716b19611",
+      "predictions_file_sha256": "e1d67ea8fd8607541a63cce6fba95d3e9b6f8e5529bb010523b66e1f7fdb6aa9",
+      "environment": {
+        "python": "3.12.16 (main, Oct 26 2026, 11:37:43) [GCC 15.3.0]",
+        "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+        "packages": {
+          "torch": "2.14.1+cu132",
+          "datasets": "3.1.0",
+          "numpy": "2.5.5",
+          "scikit-learn": "1.9.1",
+          "transformers": "4.57.1",
+          "accelerate": "1.16.0"
+        },
+        "timestamp": 1795686833.8278654
+      },
+      "environment_file_sha256": "a959fe4fbceca9200fb8d35d2bf8f60dcd51cedf0c974fa68b6601ed364d254f",
+      "size": 6534,
+      "class_counts": {
+        "0": 3125,
+        "1": 3409
+      },
+      "best_validation_accuracy": 0.917,
+      "best_epoch": 3.0,
+      "best_step": 615,
+      "archived_glue_correct": 826,
+      "archived_glue_accuracy": 0.9472477064220184,
+      "archived_glue_macro_f1": 0.947243265993266
+    },
+    {
+      "method": "mixed_independent",
+      "seed": 1201,
+      "run_path": "results/root_pairs/runs/mixed_independent__ss1201__ts1201__5d3ec7db72a6",
+      "selection_sha256": "c66e659e0c896fd6e894580e92160970c2f74437f75f76d7f5a7d5285347698e",
+      "selection_file_sha256": "b8776d9fbabff7328d6297c99496f52e43dc9db83a9b586a4a7a918c9c70a1a1",
+      "identity_file_sha256": "140b437b75c055575678de3b2317a3a9578c8388eb2c5518d86e10b28b866bce",
+      "metrics_file_sha256": "38ba28456ee9d2996edf125ba642f2d6d4fe95d1e632b99d1e051663277b6fa5",
+      "predictions_file_sha256": "f0f610a09d50567f33e906f1ebeb49225f16cfcc41a5f16c975233aaf3f9de75",
+      "environment": {
+        "python": "3.12.16 (main, Oct 26 2026, 11:37:43) [GCC 15.3.0]",
+        "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+        "packages": {
+          "torch": "2.14.1+cu132",
+          "datasets": "3.1.0",
+          "numpy": "2.5.5",
+          "scikit-learn": "1.9.1",
+          "transformers": "4.57.1",
+          "accelerate": "1.16.0"
+        },
+        "timestamp": 1795687146.6364663
+      },
+      "environment_file_sha256": "b8a6d481cb47c175253cfcdceb4e25bf08f5e111a8125e169d7ae154e54d5c68",
+      "size": 6534,
+      "class_counts": {
+        "0": 3133,
+        "1": 3401
+      },
+      "best_validation_accuracy": 0.9195,
+      "best_epoch": 3.0,
+      "best_step": 615,
+      "archived_glue_correct": 827,
+      "archived_glue_accuracy": 0.948394495412844,
+      "archived_glue_macro_f1": 0.9483699835399718
+    },
+    {
+      "method": "mixed_independent",
+      "seed": 1301,
+      "run_path": "results/root_pairs/runs/mixed_independent__ss1301__ts1301__40394e76d9e8",
+      "selection_sha256": "1fb20b36601212439d86c485c2e056b6bcc1ad68529002b8efbc5b03e2d9003b",
+      "selection_file_sha256": "c09665b045c6d80c4ed7e896292b764179f99ab1a827676a1a54af35c79217a7",
+      "identity_file_sha256": "4c01818748f3c417a5e53f75523b2ad03cb1cb108e6b518a0877d9dc6d071b4a",
+      "metrics_file_sha256": "f3ab298a1cce7c3450e7a1b9a6f310e3d60d6f681a1f3bc146b1387e651ecd67",
+      "predictions_file_sha256": "e9159186aa414072ded533d3ffe556a837470a8a8aef231e784cbdda7639cfab",
+      "environment": {
+        "python": "3.12.16 (main, Oct 26 2026, 11:37:43) [GCC 15.3.0]",
+        "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+        "packages": {
+          "torch": "2.14.1+cu132",
+          "datasets": "3.1.0",
+          "numpy": "2.5.5",
+          "scikit-learn": "1.9.1",
+          "transformers": "4.57.1",
+          "accelerate": "1.16.0"
+        },
+        "timestamp": 1795687455.9177887
+      },
+      "environment_file_sha256": "ee21ad5b09a2bee1c8bf8040f27215a769909823bf1b32537c6a0e23291185b8",
+      "size": 6534,
+      "class_counts": {
+        "0": 3128,
+        "1": 3406
+      },
+      "best_validation_accuracy": 0.9225,
+      "best_epoch": 3.0,
+      "best_step": 615,
+      "archived_glue_correct": 825,
+      "archived_glue_accuracy": 0.9461009174311926,
+      "archived_glue_macro_f1": 0.9460889353669686
+    }
+  ]
+}

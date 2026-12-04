@@ -1,0 +1,65 @@
+{
+  "pool_sha256": "c0649daca41978a971b794e5a190068945eda3706c44338fc98c1aa0eaecaea3",
+  "budget": 6534,
+  "seeds": [
+    1709,
+    1811,
+    1901,
+    2003,
+    2111
+  ],
+  "selections": {
+    "1709": "5d522c96a5665d6e39c2c526e3997550c476cea6bec9522f552f89d8101b20d8",
+    "1811": "8aededd19f76c7590c9d2fdd84a3f1849565fcd3ab6c27cec10f80246ee3db5c",
+    "1901": "0d1bf049b979dbedbfe86a55955d9f0180f251dfc10e06f69deaef2b7a8935bf",
+    "2003": "54ece17b0a1e8958e9fa729b1c5f4bb7449dd21ba88f4086d223b8b126345e79",
+    "2111": "4f81125baa7fb39d60975544a760c3dc3a4b8a816a339890d2e9945eedbe0d5a"
+  },
+  "details": {
+    "1709": {
+      "random_sha256": "5d522c96a5665d6e39c2c526e3997550c476cea6bec9522f552f89d8101b20d8",
+      "lexical_sha256": "bdd336f174f54d3f2f11f8f317106d1b88a66b17c60c8b1a89136cdce705c270",
+      "class_quotas": {
+        "0": 3138,
+        "1": 3396
+      },
+      "overlap_with_lexical": 652
+    },
+    "1811": {
+      "random_sha256": "8aededd19f76c7590c9d2fdd84a3f1849565fcd3ab6c27cec10f80246ee3db5c",
+      "lexical_sha256": "b4b587df29089dc7fcfddf06ea50342d70f68723b66eeba07797af83b7e65ce8",
+      "class_quotas": {
+        "0": 3129,
+        "1": 3405
+      },
+      "overlap_with_lexical": 620
+    },
+    "1901": {
+      "random_sha256": "0d1bf049b979dbedbfe86a55955d9f0180f251dfc10e06f69deaef2b7a8935bf",
+      "lexical_sha256": "00b0b6139b217195d5ac50ce0ad462b40e92972d195dcb5d815e7b1a94e78e86",
+      "class_quotas": {
+        "0": 3141,
+        "1": 3393
+      },
+      "overlap_with_lexical": 624
+    },
+    "2003": {
+      "random_sha256": "54ece17b0a1e8958e9fa729b1c5f4bb7449dd21ba88f4086d223b8b126345e79",
+      "lexical_sha256": "3c51fa9eea24cd3d934247a4630931ed327c98bcec574b036b7c7b30c3795841",
+      "class_quotas": {
+        "0": 3136,
+        "1": 3398
+      },
+      "overlap_with_lexical": 668
+    },
+    "2111": {
+      "random_sha256": "4f81125baa7fb39d60975544a760c3dc3a4b8a816a339890d2e9945eedbe0d5a",
+      "lexical_sha256": "6aef97ec1d9edd3ff241fd3d310bd608a11a897a489ee18900c439d9e190d3ca",
+      "class_quotas": {
+        "0": 3136,
+        "1": 3398
+      },
+      "overlap_with_lexical": 699
+    }
+  }
+}

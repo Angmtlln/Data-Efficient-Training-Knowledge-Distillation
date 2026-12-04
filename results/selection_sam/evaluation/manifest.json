@@ -1,0 +1,56 @@
+{
+  "glue_data_sha256": "c2e72ac53c21130e2791d7703fa43ac06052fb8ebd01452e9a1870100ed00221",
+  "sst_data_sha256": "4469710d9b7941cf97a3103ea6b34b177a77d0526150b6818fbe58120140cd82",
+  "sst_source_sha256": "6a80dc9b9a0db2d3b37f2f809304febad31c90ab67a5b4157b7d9f881c53ef5b",
+  "input_sha256": {
+    "glue": "f1a34bc0e8a028354fee615a305aafdf1be3e3256559d3d6148661f432e26148",
+    "sst": "2d6660af6378010a49c29b739d3941b3db4867db6d9657a5552e592a846353e8"
+  },
+  "n_eval": {
+    "glue": 872,
+    "sst": 1821
+  },
+  "truncated": {
+    "glue": 0,
+    "sst": 1
+  },
+  "sst_overlap": {
+    "exact_ids": [
+      152,
+      1450
+    ],
+    "shared_8gram_ids": [
+      664,
+      1022,
+      1504
+    ],
+    "removed_ids": [
+      152,
+      664,
+      1022,
+      1450,
+      1504
+    ]
+  },
+  "training_reference_rows": 30641,
+  "max_length": 64,
+  "batch_size": 32,
+  "decision": "binary_logit_argmax",
+  "pad_token_id": 50283,
+  "plan_sha256": "fcc1551068abde54fa8ea9feb18f2be4ed6fa667b63fc0fbd9add9bce0a65807",
+  "selection_sha256": {
+    "random__s1709": "5d522c96a5665d6e39c2c526e3997550c476cea6bec9522f552f89d8101b20d8",
+    "random__s1811": "8aededd19f76c7590c9d2fdd84a3f1849565fcd3ab6c27cec10f80246ee3db5c",
+    "random__s1901": "0d1bf049b979dbedbfe86a55955d9f0180f251dfc10e06f69deaef2b7a8935bf",
+    "random__s2003": "54ece17b0a1e8958e9fa729b1c5f4bb7449dd21ba88f4086d223b8b126345e79",
+    "random__s2111": "4f81125baa7fb39d60975544a760c3dc3a4b8a816a339890d2e9945eedbe0d5a",
+    "root__s1709": "bdd336f174f54d3f2f11f8f317106d1b88a66b17c60c8b1a89136cdce705c270",
+    "root__s1811": "b4b587df29089dc7fcfddf06ea50342d70f68723b66eeba07797af83b7e65ce8",
+    "root__s1901": "00b0b6139b217195d5ac50ce0ad462b40e92972d195dcb5d815e7b1a94e78e86",
+    "root__s2003": "3c51fa9eea24cd3d934247a4630931ed327c98bcec574b036b7c7b30c3795841",
+    "root__s2111": "6aef97ec1d9edd3ff241fd3d310bd608a11a897a489ee18900c439d9e190d3ca"
+  },
+  "root_selection_provenance_sha256": "a9c65085e192d18ed1c9878afea8ac8a6fa154f46bf7ede9cb2779f4e609335e",
+  "random_selection_provenance_sha256": "8c21cd9e1851cce352b1f5d8230d4d2b46c3dbff81732cb878384b28f5c10bf2",
+  "mask_definition": "exclude exact and shared 8-gram overlaps against union of all root and random training selections"
+}

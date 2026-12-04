@@ -1,0 +1,126 @@
+{
+  "dev": {
+    "n": 46,
+    "same_words_opposite_labels_n": 3,
+    "tree_ids": [
+      147,
+      1009,
+      1068
+    ],
+    "mean_words": {
+      "root": 25.434782608695652,
+      "opposite": 16.456521739130434,
+      "same": 22.282608695652176
+    },
+    "root_label_counts": {
+      "1": 22,
+      "0": 24
+    },
+    "examples": [
+      {
+        "tree_id": 147,
+        "root": "The continued good chemistry between Carmen and Juni is what keeps this slightly disappointing sequel going , with enough amusing banter -- blessedly curse-free -- to keep both kids and parents entertained .",
+        "root_label": 1,
+        "opposite": "is what keeps this slightly disappointing sequel going , with enough amusing banter -- blessedly curse-free -- to keep both kids and parents entertained .",
+        "opposite_label": 0,
+        "same": "is what keeps this slightly disappointing sequel going , with enough amusing banter -- blessedly curse-free -- to keep both kids and parents entertained",
+        "same_label": 1
+      },
+      {
+        "tree_id": 1009,
+        "root": "Something akin to a Japanese Alice Through the Looking Glass , except that it seems to take itself far more seriously .",
+        "root_label": 1,
+        "opposite": "except that it seems to take itself far more seriously .",
+        "opposite_label": 0,
+        "same": ", except that it seems to take itself far more seriously .",
+        "same_label": 1
+      },
+      {
+        "tree_id": 1068,
+        "root": "It 's played in the most straight-faced fashion , with little humor to lighten things up .",
+        "root_label": 0,
+        "opposite": "'s played in the most straight-faced fashion , with little humor to lighten things up",
+        "opposite_label": 1,
+        "same": "'s played in the most straight-faced fashion , with little humor to lighten things up .",
+        "same_label": 0
+      }
+    ]
+  },
+  "test": {
+    "n": 86,
+    "same_words_opposite_labels_n": 6,
+    "tree_ids": [
+      124,
+      554,
+      649,
+      1728,
+      1855,
+      2016
+    ],
+    "mean_words": {
+      "root": 24.023255813953487,
+      "opposite": 16.27906976744186,
+      "same": 20.476744186046513
+    },
+    "root_label_counts": {
+      "1": 34,
+      "0": 52
+    },
+    "examples": [
+      {
+        "tree_id": 124,
+        "root": "In Fessenden 's horror trilogy , this theme has proved important to him and is especially so in the finale .",
+        "root_label": 1,
+        "opposite": "has proved important to him and is especially so in the finale .",
+        "opposite_label": 0,
+        "same": "has proved important to him and is especially so in the finale",
+        "same_label": 1
+      },
+      {
+        "tree_id": 554,
+        "root": "A Generation X artifact , capturing a brief era of insanity in the sports arena that surely can not last .",
+        "root_label": 0,
+        "opposite": "artifact , capturing a brief era of insanity in the sports arena that surely can not last .",
+        "opposite_label": 1,
+        "same": "artifact , capturing a brief era of insanity in the sports arena that surely can not last",
+        "same_label": 0
+      },
+      {
+        "tree_id": 649,
+        "root": "Not so much a movie as a picture book for the big screen .",
+        "root_label": 0,
+        "opposite": "so much a movie as a picture book for the big screen",
+        "opposite_label": 1,
+        "same": "so much a movie as a picture book for the big screen .",
+        "same_label": 0
+      },
+      {
+        "tree_id": 1728,
+        "root": "I did n't believe for a moment in these villains or their plot .",
+        "root_label": 0,
+        "opposite": "did n't believe for a moment in these villains or their plot .",
+        "opposite_label": 1,
+        "same": "did n't believe for a moment in these villains or their plot",
+        "same_label": 0
+      },
+      {
+        "tree_id": 1855,
+        "root": "Jolie 's performance vanishes somewhere between her hair and her lips .",
+        "root_label": 0,
+        "opposite": "vanishes somewhere between her hair and her lips .",
+        "opposite_label": 1,
+        "same": "vanishes somewhere between her hair and her lips",
+        "same_label": 0
+      },
+      {
+        "tree_id": 2016,
+        "root": "Going to the website may be just as fun -LRB- and scary -RRB- as going to the film .",
+        "root_label": 0,
+        "opposite": "may be just as fun -LRB- and scary -RRB- as going to the film",
+        "opposite_label": 1,
+        "same": "may be just as fun -LRB- and scary -RRB- as going to the film .",
+        "same_label": 0
+      }
+    ]
+  }
+}

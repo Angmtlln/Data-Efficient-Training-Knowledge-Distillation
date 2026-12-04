@@ -1,0 +1,34 @@
+{
+  "runid": "matched_fragments__ss1401__ts1401",
+  "method": "matched_fragments",
+  "seed": 1401,
+  "selection_sha256": "11ca92dbb1a3a97444ef0b047587db6a2297630b10ed6967498407fa130db86a",
+  "validation_selection_sha256": "9581cc755186b41aa0e7a7e607a404d87aff847d54388ea1d0b861097ba63977",
+  "training_metrics_sha256": "60ed6638a878ef211c83e5862fb9aa7eeece01c56e1cd6661994a505a2959211",
+  "checkpoint_sha256": "b3aaf721136bd4c33953473960d1ed41734ccb7dbda2a5a0faf576e69fd88999",
+  "checkpoint_config_sha256": "0e94421bd71fdd460fbed2abdd381f778a118a3861c01a756c5875eb8fe6b72c",
+  "archive_sha256": "33001cf394618aa38f9530c43ca87072b92f5ee609a02afa2d168d25560cedfd",
+  "max_length": 64,
+  "batch_size": 64,
+  "threshold": 0.5,
+  "dataset": "round2",
+  "input_sha256": "9b49d7f0a858abcf328185a3873b2864a50598f0d3c5db69d061ddcca8151f1f",
+  "prediction_sha256": "1346c01de25aa6eca10a3e68af8ddc828634f2098dd85727adbc41b4c671c734",
+  "device": "mps",
+  "torch": "2.15.0",
+  "seconds": 0.7652257500012638,
+  "scores": {
+    "all": {
+      "n": 480,
+      "correct": 359,
+      "accuracy": 0.7479166666666667,
+      "macro_f1": 0.7478280124522945
+    },
+    "clean": {
+      "n": 480,
+      "correct": 359,
+      "accuracy": 0.7479166666666667,
+      "macro_f1": 0.7478280124522945
+    }
+  }
+}

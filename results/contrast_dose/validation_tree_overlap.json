@@ -1,0 +1,176 @@
+{
+  "tree_sha256": "4e55a3cf2c4de55a121b51af013250841c92f0abf1aae93e289b09df01814144",
+  "validation_sha256": "b288cf10da839ac7de62a900467275a886390ff0998a8e63e89216a7f5b968cc",
+  "val_matching_any_training_tree": 1779,
+  "val_with_unique_source_tree": 1655,
+  "runs": [
+    {
+      "seed": 1103,
+      "count": 0,
+      "selection_sha256": "e510a9ec4e18f3d8ad7731ec00b5238fb12a8aefdcf6bfd3b6688805c6eca696",
+      "unique_train_roots": 6526,
+      "val_unique_source_and_selected_root": 1563,
+      "validation_n": 2000
+    },
+    {
+      "seed": 1103,
+      "count": 62,
+      "selection_sha256": "46ea3c90a5e4f70aec0efd95d5710e3d871b2e366f3acc63ceddb37bdebf2d8b",
+      "unique_train_roots": 6465,
+      "val_unique_source_and_selected_root": 1550,
+      "validation_n": 2000
+    },
+    {
+      "seed": 1103,
+      "count": 111,
+      "selection_sha256": "bcb73b15a19c1b01cf9e63fec00e2d31f178edbfdc5417d9705e52a8f6fbc4a6",
+      "unique_train_roots": 6416,
+      "val_unique_source_and_selected_root": 1535,
+      "validation_n": 2000
+    },
+    {
+      "seed": 1201,
+      "count": 0,
+      "selection_sha256": "8832a2cb32c9f4ea839ba6627b0130b7ca875379efd73df67f9c22997ddab61c",
+      "unique_train_roots": 6526,
+      "val_unique_source_and_selected_root": 1562,
+      "validation_n": 2000
+    },
+    {
+      "seed": 1201,
+      "count": 62,
+      "selection_sha256": "51959ec99b929dd5aafae92182e3206cc209bc4ab9dc8cd8d86dec8d74c04b8c",
+      "unique_train_roots": 6465,
+      "val_unique_source_and_selected_root": 1549,
+      "validation_n": 2000
+    },
+    {
+      "seed": 1201,
+      "count": 111,
+      "selection_sha256": "62d0453c6a9a43cdc3642c99a0b0e43fb975cf90e9492cb6912f346345e6c0b1",
+      "unique_train_roots": 6416,
+      "val_unique_source_and_selected_root": 1534,
+      "validation_n": 2000
+    },
+    {
+      "seed": 1301,
+      "count": 0,
+      "selection_sha256": "fe20d78fd2db6381c9eabd1a9e068a8784653899731118002cb3381bf685fe51",
+      "unique_train_roots": 6526,
+      "val_unique_source_and_selected_root": 1565,
+      "validation_n": 2000
+    },
+    {
+      "seed": 1301,
+      "count": 62,
+      "selection_sha256": "fb73a31e8e45efbb52fbe05d13ab67a76618d9bb04bebcb6eb752dd6e23f71f2",
+      "unique_train_roots": 6465,
+      "val_unique_source_and_selected_root": 1553,
+      "validation_n": 2000
+    },
+    {
+      "seed": 1301,
+      "count": 111,
+      "selection_sha256": "c11a63d4d214071e27880efa17596152fc40f4116615206623bdec5bc0579aa1",
+      "unique_train_roots": 6416,
+      "val_unique_source_and_selected_root": 1536,
+      "validation_n": 2000
+    },
+    {
+      "seed": 1401,
+      "count": 0,
+      "selection_sha256": "218f88661a5c03943cc27dc9dcefaaa2ab9c8e237740a1106031385c17f52861",
+      "unique_train_roots": 6526,
+      "val_unique_source_and_selected_root": 1553,
+      "validation_n": 2000
+    },
+    {
+      "seed": 1401,
+      "count": 62,
+      "selection_sha256": "c216b2c4c0eecb8f7717830189e326a09ce344f4a6801cf3146d7f7a2b614347",
+      "unique_train_roots": 6465,
+      "val_unique_source_and_selected_root": 1540,
+      "validation_n": 2000
+    },
+    {
+      "seed": 1401,
+      "count": 111,
+      "selection_sha256": "81a52648d5d52596d9fba443420df288740008661c1e7736074ca0ac52b2ff97",
+      "unique_train_roots": 6416,
+      "val_unique_source_and_selected_root": 1525,
+      "validation_n": 2000
+    },
+    {
+      "seed": 1501,
+      "count": 0,
+      "selection_sha256": "2bccc098be58934308d8605a1e131d8f8703ba9ca52544a3c04620684f4f0031",
+      "unique_train_roots": 6526,
+      "val_unique_source_and_selected_root": 1568,
+      "validation_n": 2000
+    },
+    {
+      "seed": 1501,
+      "count": 62,
+      "selection_sha256": "dce61dc1778593596d97c91228b37d0c3266fd83f01658d958243e8e02290f22",
+      "unique_train_roots": 6465,
+      "val_unique_source_and_selected_root": 1555,
+      "validation_n": 2000
+    },
+    {
+      "seed": 1501,
+      "count": 111,
+      "selection_sha256": "5ccf2eb336a3a5cd3fe90eb03fb0359d069156755ec3571a8c18fe720ca7fc2e",
+      "unique_train_roots": 6416,
+      "val_unique_source_and_selected_root": 1540,
+      "validation_n": 2000
+    }
+  ],
+  "examples": [
+    {
+      "tree_id": 2,
+      "val_index": 1325,
+      "val_text": "more simply intrusive to the story ",
+      "val_label": 0,
+      "pool_index": 19481,
+      "root_text": "singer/composer bryan adams contributes a slew of songs -- a few potential hits , a few more simply intrusive to the story -- but the whole package certainly captures the intended , er , spirit of the piece . ",
+      "root_label": 1
+    },
+    {
+      "tree_id": 4,
+      "val_index": 1705,
+      "val_text": "is still charming ",
+      "val_label": 1,
+      "pool_index": 51237,
+      "root_text": "yet the act is still charming here . ",
+      "root_label": 1
+    },
+    {
+      "tree_id": 5,
+      "val_index": 1173,
+      "val_text": "'' derrida is an undeniably fascinating and playful fellow . ",
+      "val_label": 1,
+      "pool_index": 27289,
+      "root_text": "whether or not you 're enlightened by any of derrida 's lectures on `` the other '' and `` the self , '' derrida is an undeniably fascinating and playful fellow . ",
+      "root_label": 1
+    },
+    {
+      "tree_id": 15,
+      "val_index": 223,
+      "val_text": "award-winning english cinematographer giles nuttgens ",
+      "val_label": 1,
+      "pool_index": 59063,
+      "root_text": "australian actor/director john polson and award-winning english cinematographer giles nuttgens make a terrific effort at disguising the obvious with energy and innovation . ",
+      "root_label": 1
+    },
+    {
+      "tree_id": 15,
+      "val_index": 1591,
+      "val_text": "energy and innovation ",
+      "val_label": 1,
+      "pool_index": 59063,
+      "root_text": "australian actor/director john polson and award-winning english cinematographer giles nuttgens make a terrific effort at disguising the obvious with energy and innovation . ",
+      "root_label": 1
+    }
+  ],
+  "caveat": "Exact text and binary label match to one tree in this source; duplicated source trees, ambiguous text/labels or alternative tree versions are excluded, not resolved. A shared source is not independent validation."
+}

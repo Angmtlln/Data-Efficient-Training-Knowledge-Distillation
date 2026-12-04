@@ -1,0 +1,104 @@
+{
+  "tree_sha256": "4e55a3cf2c4de55a121b51af013250841c92f0abf1aae93e289b09df01814144",
+  "candidate_groups": 145,
+  "groups_by_source_relationship": {
+    "both_labels_in_same_tree": 139,
+    "labels_only_in_different_trees": 6
+  },
+  "groups_at_least_8_words_by_source_relationship": {
+    "both_labels_in_same_tree": 92
+  },
+  "examples": [
+    {
+      "words": "s a boring movie about a boring man made watchable by a bravura performance from a consummate actor incapable of being boring",
+      "shared_tree_ids": [
+        6175
+      ],
+      "entries": [
+        {
+          "pool_index": 62,
+          "label": 0,
+          "text": "'s a boring movie about a boring man , made watchable by a bravura performance from a consummate actor incapable of being boring . "
+        },
+        {
+          "pool_index": 38141,
+          "label": 1,
+          "text": "'s a boring movie about a boring man , made watchable by a bravura performance from a consummate actor incapable of being boring "
+        }
+      ]
+    },
+    {
+      "words": "romantic comedy with a fresh point of view just does n t figure in the present hollywood program",
+      "shared_tree_ids": [
+        6976
+      ],
+      "entries": [
+        {
+          "pool_index": 80,
+          "label": 1,
+          "text": "romantic comedy with a fresh point of view just does n't figure in the present hollywood program . "
+        },
+        {
+          "pool_index": 37960,
+          "label": 0,
+          "text": ", romantic comedy with a fresh point of view just does n't figure in the present hollywood program . "
+        }
+      ]
+    },
+    {
+      "words": "downbeat period perfect biopic hammers home a heavy handed moralistic message",
+      "shared_tree_ids": [
+        5619
+      ],
+      "entries": [
+        {
+          "pool_index": 157,
+          "label": 0,
+          "text": "downbeat , period-perfect biopic hammers home a heavy-handed moralistic message "
+        },
+        {
+          "pool_index": 2248,
+          "label": 1,
+          "text": "downbeat , period-perfect biopic hammers home a heavy-handed moralistic message . "
+        }
+      ]
+    },
+    {
+      "words": "shows excess in business and pleasure allowing us to find the small human moments and leaving off with a grand whimper",
+      "shared_tree_ids": [
+        2232
+      ],
+      "entries": [
+        {
+          "pool_index": 414,
+          "label": 0,
+          "text": "shows excess in business and pleasure , allowing us to find the small , human moments , and leaving off with a grand whimper . "
+        },
+        {
+          "pool_index": 13776,
+          "label": 1,
+          "text": "shows excess in business and pleasure , allowing us to find the small , human moments , and leaving off with a grand whimper "
+        }
+      ]
+    },
+    {
+      "words": "some writer dude i think his name was uh michael zaidan was supposed to have like written the screenplay or something but dude",
+      "shared_tree_ids": [
+        8081
+      ],
+      "entries": [
+        {
+          "pool_index": 423,
+          "label": 0,
+          "text": "some writer dude , i think his name was , uh , michael zaidan , was supposed to have like written the screenplay or something , but , dude , "
+        },
+        {
+          "pool_index": 61375,
+          "label": 1,
+          "text": "some writer dude , i think his name was , uh , michael zaidan , was supposed to have like written the screenplay or something , but , dude "
+        }
+      ]
+    }
+  ],
+  "caveat": "Token normalization removes punctuation; matching opposite labels within one tree is a warning for review, not proof of incorrect sentiment."
+}

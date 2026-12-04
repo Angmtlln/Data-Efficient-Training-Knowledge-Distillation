@@ -1,0 +1,15 @@
+{
+  "regime": "dose",
+  "dose": 62,
+  "seed": 1501,
+  "checkpoint_sha256": "289ccdf7453255a35c9b2429534f14ac7238273cd3af85ba3b50245c739fffc9",
+  "selection_sha256": "dce61dc1778593596d97c91228b37d0c3266fd83f01658d958243e8e02290f22",
+  "prediction_sha256": "db5ef1e58014c4042fcf925d6ca38d1b2d8085245f4f9781d1a16773b6ccb52a",
+  "datasets": {
+    "opposite_64": "a5459e7dfea7b1b59cda70ebed151efef261ec89c562f8a6bb43a923c12167ec",
+    "opposite_512": "c705e4a5c870b80d62546a5a55c76cece49edbfad46bcb904d0fa5ce182dfde3",
+    "same_64": "e4610dcfc30205c4926ee3fcbc9a8bd80e911a311b0dface5e75aea03df38f64",
+    "same_512": "0ee0632e1b6a8ba7999bfafc4344871789935b7a89de2cc1701b7f5064d36605"
+  },
+  "device": "mps"
+}

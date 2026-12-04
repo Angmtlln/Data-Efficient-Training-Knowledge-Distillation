@@ -1,0 +1,15 @@
+{
+  "seeds": [1709, 1811, 1901, 2003, 2111],
+  "budget": 6534,
+  "reference": {"correct": [826, 827, 825], "n": 872},
+  "training": {
+    "epochs": 3,
+    "shared_epochs": 2,
+    "batch_size": 32,
+    "learning_rate": 5e-5,
+    "weight_decay": 0.01,
+    "warmup_steps": 36,
+    "max_length": 64
+  },
+  "sam": {"rho": 0.05, "start_epoch": 3}
+}

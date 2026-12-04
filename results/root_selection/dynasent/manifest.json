@@ -1,0 +1,73 @@
+{
+  "source": {
+    "name": "DynaSent",
+    "version": "1.1",
+    "publication": "https://aclanthology.org/2021.acl-long.186/",
+    "license": "CC BY 4.0",
+    "upstream_commit": "707b6208978bfe7ff251a0c3263c9f0552c27b48",
+    "url": "https://raw.githubusercontent.com/cgpotts/dynasent/707b6208978bfe7ff251a0c3263c9f0552c27b48/dynasent-v1.1.zip",
+    "archive_sha256": "33001cf394618aa38f9530c43ca87072b92f5ee609a02afa2d168d25560cedfd",
+    "archive_git_blob_sha1": "f574668db50182045f95b5f8b92e1038efdc0268",
+    "member_sha256": {
+      "dynasent-v1.1/dynasent-v1.1-round01-yelp-test.jsonl": "519f507ff6a030744abb29135397f14c9139f7ce371882cc057ccf73f914e291",
+      "dynasent-v1.1/dynasent-v1.1-round02-dynabench-test.jsonl": "8924060e3abe8ac757517ff6b1c1557157ceb4fde07be902ab1b0ff54fb94832"
+    }
+  },
+  "max_length": 64,
+  "batch_size": 64,
+  "threshold": 0.5,
+  "pad_token_id": 50283,
+  "reference_rows": 9740,
+  "selection_hashes": {
+    "validation__s1103.json": "9219846cd33c45d0802dc831a0cd459a7957ad487831b0429753183915687aa8",
+    "roots__s1103.json": "a9000de18134acd2a716b06cab782e6a2b419706a40e2b0b01c95c80dd520eb5",
+    "matched_fragments__s1103.json": "eb89ebb98354ebc8b6ba8be56c5b359506a0387a39431a046a62c1f9cbbe1699",
+    "strong_fragments__s1103.json": "13ec4bbac689dafc66b809465d84ccf70345be7c9b523c091809c5b1c256791c",
+    "validation__s1201.json": "eb149a4ce4c7b9c6490e30dd391b842997d844af2f3a8973d6e37067df4276a8",
+    "roots__s1201.json": "c8e736659e726e01926ed034c8ad817a81ba69f020553aaaaa1b7ee02ad57ce0",
+    "matched_fragments__s1201.json": "be6ba6f7c2c06c7193c114128902f1a6afcacb7b9daf92595ea030a19f98a2a7",
+    "strong_fragments__s1201.json": "1b59a13f2d0a9e2974ba33081fb3cbc6057637f7fa94a3b46d2ac5d935bb905d",
+    "validation__s1301.json": "e079d31b870f5c44f5df5614c66f7a12f020a90b878cd0c5fe443608cef6fcbc",
+    "roots__s1301.json": "47a6193c68618b3ee6bed8b93be7a3c8ca97f74a57f415448651c759083a2c66",
+    "matched_fragments__s1301.json": "d416a925a98e2d91fee4181d2ca820f8671409e42d3981ace75503a1fcf92423",
+    "strong_fragments__s1301.json": "d6ce4eda2d0de1dff4114f7d3f7f22de54f251da982bdc014bb1c14f36004955",
+    "validation__s1401.json": "9581cc755186b41aa0e7a7e607a404d87aff847d54388ea1d0b861097ba63977",
+    "roots__s1401.json": "56fc422c5445f56cc40b858eb80b020260a57a5be1074419d4fcc75217fe2537",
+    "matched_fragments__s1401.json": "11ca92dbb1a3a97444ef0b047587db6a2297630b10ed6967498407fa130db86a",
+    "strong_fragments__s1401.json": "88051e8887cee9eecb4e3e80cb2f6c92663ebab4886106853cfbf6c348ada9d1",
+    "validation__s1501.json": "9fc53674e925f835577ad2415572258d6d29ed283fa86ad5114494f254a96e74",
+    "roots__s1501.json": "973fcc0a6e2ccdbcf718a003c5fa76baf603cd7816fa6e9ae3a94c6a0885cf68",
+    "matched_fragments__s1501.json": "32a9fb35137ffbf0fa26ace1364fae39bd00fb152b0517829882d77f2d7c096b",
+    "strong_fragments__s1501.json": "0e2e3930c395cafbc34baff8a0481fbdc2096011840786eded32b36f0d9938d7"
+  },
+  "datasets": {
+    "round1": {
+      "member": "dynasent-v1.1/dynasent-v1.1-round01-yelp-test.jsonl",
+      "n": 2400,
+      "n_clean": 2400,
+      "truncated": 11,
+      "label_counts": {
+        "0": 1200,
+        "1": 1200
+      },
+      "array_sha256": "fad2662d3a398b8c830d51fa343daa28b883f7d762a4fd2a2bc5ba56b3ab2a5f",
+      "exact_source_rows": [],
+      "shared_8gram_source_rows": [],
+      "excluded_source_rows": []
+    },
+    "round2": {
+      "member": "dynasent-v1.1/dynasent-v1.1-round02-dynabench-test.jsonl",
+      "n": 480,
+      "n_clean": 480,
+      "truncated": 0,
+      "label_counts": {
+        "0": 240,
+        "1": 240
+      },
+      "array_sha256": "9b49d7f0a858abcf328185a3873b2864a50598f0d3c5db69d061ddcca8151f1f",
+      "exact_source_rows": [],
+      "shared_8gram_source_rows": [],
+      "excluded_source_rows": []
+    }
+  }
+}

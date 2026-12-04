@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "seed": 2423,
+  "plan_sha256": "7f4a674c8eb13eb42b90ab43e4551a53316ee148cae020778d08a44273b6ce47",
+  "base_config_sha256": "5c8b870dbd75f65736602fd3cf904754a973aa9463896c274f339320f18239ea",
+  "trainer_sha256": "7f76c4b97b2d71e31909ffe319b6e74e045d87e5f17f4a78b907064f2e3040e0",
+  "model_revision": "8949b909ec900327062f0ebf497f51aef5e6f0c8",
+  "order_sha256": "c4f507e6a9de2151561ecd1ea3a0b05abaa9f034a2e199784a63148dbb623be1",
+  "selection_sha256": "8ceab04123fd601a1c5f709113c0aa1a62dc552e2d7e169069da525bd5105453",
+  "trainer_source_sha256": "4d4c5f4cb2ed7b69032e2cc76577b894145304a659e70ca6f6e09ac789f13cc7",
+  "selector_source_sha256": "41799d4163a71ae2cc5483a514a9a219921594a40e87df320172a73f596d33f0",
+  "arms": {
+    "adamw": {
+      "receipt_sha256": "bbea281a6876dbedc5019d7b1187b1c58f118df8f984821362a61c546a02f3b4",
+      "weight_sha256": "882137e982264e46284c21ffd57e2cb00f539f07344eb8835ac0c08d40562864",
+      "config_sha256": "a96bc441906c7824870a992c19524df90024298d815ad1a373b5705a38fa7f09",
+      "trainer_state_sha256": "cdcf359e9ab526ff09aa6065d0962e81cdef4b4645934780aa791e6c2cc5c4e5",
+      "evaluation_sha256": "981f43efaee020c2835acc61711debe73857f4b07e02251cb83ae1f9c67e6ca7",
+      "predictions_sha256": "2dacb23cff039ef95be32ba979c8019a19d48066fbc93f773a5d8574723993c5"
+    },
+    "late_sam": {
+      "receipt_sha256": "f0610755bf9249ce574b8fbc7f636dc9f7e3b68623ef407874f95a890cf28b9c",
+      "weight_sha256": "4f67dd711343e69e89a3742a9c965e5715d3d59aad2305dd62cc12a9cc09ab93",
+      "config_sha256": "a96bc441906c7824870a992c19524df90024298d815ad1a373b5705a38fa7f09",
+      "trainer_state_sha256": "cdcf359e9ab526ff09aa6065d0962e81cdef4b4645934780aa791e6c2cc5c4e5",
+      "evaluation_sha256": "36d9cd5f18af2e30df3637910df4f60b32006f32359a0542c1b3ad97fd2edfe2",
+      "predictions_sha256": "841c08993c8de17796c859ad8271d72685f1bc68895dd80ebfaab90295f3f9fc"
+    }
+  },
+  "prefix_sha256": "cdec663391ad2de2ee3fcdcd9aeb3465b34cb10297eec34e48dceb9b82e012a3",
+  "environment": {
+    "torch": "2.15.0",
+    "transformers": "4.57.1",
+    "platform": "macOS-15.6.1-arm64-arm-64bit"
+  },
+  "manifest_sha256": "8e72494cf1e4e77282e77f237b22b32367afcab1f752863b883512e3c253c60f"
+}

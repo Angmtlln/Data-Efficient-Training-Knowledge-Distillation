@@ -1,0 +1,1236 @@
+{
+  "metrics": {
+    "glue": {
+      "old": {
+        "0": {
+          "1103": {
+            "full": {
+              "accuracy": 0.944954128440367,
+              "macro_f1": 0.9449437019888456
+            },
+            "clean": {
+              "accuracy": 0.9457900807381776,
+              "macro_f1": 0.9457828680302666
+            }
+          },
+          "1201": {
+            "full": {
+              "accuracy": 0.9380733944954128,
+              "macro_f1": 0.9380652493015769
+            },
+            "clean": {
+              "accuracy": 0.9388696655132641,
+              "macro_f1": 0.9388644603359388
+            }
+          },
+          "1301": {
+            "full": {
+              "accuracy": 0.9357798165137615,
+              "macro_f1": 0.9357389130148703
+            },
+            "clean": {
+              "accuracy": 0.936562860438293,
+              "macro_f1": 0.9365290853453199
+            }
+          }
+        },
+        "111": {
+          "1103": {
+            "full": {
+              "accuracy": 0.9518348623853211,
+              "macro_f1": 0.9518143304475962
+            },
+            "clean": {
+              "accuracy": 0.9527104959630911,
+              "macro_f1": 0.9526943852612275
+            }
+          },
+          "1201": {
+            "full": {
+              "accuracy": 0.9403669724770642,
+              "macro_f1": 0.9403415519827383
+            },
+            "clean": {
+              "accuracy": 0.9411764705882353,
+              "macro_f1": 0.9411564304468928
+            }
+          },
+          "1301": {
+            "full": {
+              "accuracy": 0.944954128440367,
+              "macro_f1": 0.9449437019888456
+            },
+            "clean": {
+              "accuracy": 0.9457900807381776,
+              "macro_f1": 0.9457828680302666
+            }
+          }
+        }
+      },
+      "group": {
+        "0": {
+          "1103": {
+            "full": {
+              "accuracy": 0.9415137614678899,
+              "macro_f1": 0.9414859813453014
+            },
+            "clean": {
+              "accuracy": 0.9434832756632064,
+              "macro_f1": 0.9434589047932762
+            }
+          },
+          "1201": {
+            "full": {
+              "accuracy": 0.9392201834862385,
+              "macro_f1": 0.9391849125526519
+            },
+            "clean": {
+              "accuracy": 0.9400230680507498,
+              "macro_f1": 0.9399942501810128
+            }
+          },
+          "1301": {
+            "full": {
+              "accuracy": 0.9415137614678899,
+              "macro_f1": 0.9414964500847849
+            },
+            "clean": {
+              "accuracy": 0.9423298731257209,
+              "macro_f1": 0.9423169044070684
+            }
+          }
+        },
+        "111": {
+          "1103": {
+            "full": {
+              "accuracy": 0.944954128440367,
+              "macro_f1": 0.9449306633686814
+            },
+            "clean": {
+              "accuracy": 0.9457900807381776,
+              "macro_f1": 0.9457716123726267
+            }
+          },
+          "1201": {
+            "full": {
+              "accuracy": 0.9392201834862385,
+              "macro_f1": 0.9392194640802236
+            },
+            "clean": {
+              "accuracy": 0.9400230680507498,
+              "macro_f1": 0.9400229882610871
+            }
+          },
+          "1301": {
+            "full": {
+              "accuracy": 0.9472477064220184,
+              "macro_f1": 0.947237714405977
+            },
+            "clean": {
+              "accuracy": 0.9480968858131488,
+              "macro_f1": 0.9480899800289786
+            }
+          }
+        }
+      }
+    },
+    "original_sst": {
+      "old": {
+        "0": {
+          "1103": {
+            "full": {
+              "accuracy": 0.9494783086216365,
+              "macro_f1": 0.9494739051654044
+            },
+            "clean": {
+              "accuracy": 0.9493670886075949,
+              "macro_f1": 0.9493636376854442
+            }
+          },
+          "1201": {
+            "full": {
+              "accuracy": 0.9456342668863262,
+              "macro_f1": 0.945634004568723
+            },
+            "clean": {
+              "accuracy": 0.945514584479912,
+              "macro_f1": 0.94551451846669
+            }
+          },
+          "1301": {
+            "full": {
+              "accuracy": 0.942339373970346,
+              "macro_f1": 0.9423192659775528
+            },
+            "clean": {
+              "accuracy": 0.9422124380847551,
+              "macro_f1": 0.9421945089555562
+            }
+          }
+        },
+        "111": {
+          "1103": {
+            "full": {
+              "accuracy": 0.9395936298736958,
+              "macro_f1": 0.939576118826695
+            },
+            "clean": {
+              "accuracy": 0.9394606494221244,
+              "macro_f1": 0.9394452240893303
+            }
+          },
+          "1201": {
+            "full": {
+              "accuracy": 0.9483800109829764,
+              "macro_f1": 0.9483609346642468
+            },
+            "clean": {
+              "accuracy": 0.9482663731425427,
+              "macro_f1": 0.948249303114774
+            }
+          },
+          "1301": {
+            "full": {
+              "accuracy": 0.9412410763316859,
+              "macro_f1": 0.9412410054531961
+            },
+            "clean": {
+              "accuracy": 0.9411117226197028,
+              "macro_f1": 0.9411114372281706
+            }
+          }
+        }
+      },
+      "group": {
+        "0": {
+          "1103": {
+            "full": {
+              "accuracy": 0.942888522789676,
+              "macro_f1": 0.9428809265291349
+            },
+            "clean": {
+              "accuracy": 0.9427627958172813,
+              "macro_f1": 0.942756536553566
+            }
+          },
+          "1201": {
+            "full": {
+              "accuracy": 0.943437671609006,
+              "macro_f1": 0.9434015555572319
+            },
+            "clean": {
+              "accuracy": 0.9433131535498074,
+              "macro_f1": 0.9432798927612316
+            }
+          },
+          "1301": {
+            "full": {
+              "accuracy": 0.943437671609006,
+              "macro_f1": 0.9434333046322364
+            },
+            "clean": {
+              "accuracy": 0.9433131535498074,
+              "macro_f1": 0.9433097880133633
+            }
+          }
+        },
+        "111": {
+          "1103": {
+            "full": {
+              "accuracy": 0.9368478857770456,
+              "macro_f1": 0.9368329514122133
+            },
+            "clean": {
+              "accuracy": 0.9367088607594937,
+              "macro_f1": 0.936695898858857
+            }
+          },
+          "1201": {
+            "full": {
+              "accuracy": 0.942339373970346,
+              "macro_f1": 0.9423387479813812
+            },
+            "clean": {
+              "accuracy": 0.9422124380847551,
+              "macro_f1": 0.942212158027644
+            }
+          },
+          "1301": {
+            "full": {
+              "accuracy": 0.9401427786930258,
+              "macro_f1": 0.9401427064897044
+            },
+            "clean": {
+              "accuracy": 0.9400110071546505,
+              "macro_f1": 0.9400110071546505
+            }
+          }
+        }
+      }
+    },
+    "imdb": {
+      "old": {
+        "0": {
+          "1103": {
+            "full": {
+              "accuracy": 0.819,
+              "macro_f1": 0.8187518713118259
+            },
+            "clean": {
+              "accuracy": 0.8187280921382073,
+              "macro_f1": 0.8184986673254719
+            }
+          },
+          "1201": {
+            "full": {
+              "accuracy": 0.807,
+              "macro_f1": 0.806279164772117
+            },
+            "clean": {
+              "accuracy": 0.8067100650976464,
+              "macro_f1": 0.8060212670439333
+            }
+          },
+          "1301": {
+            "full": {
+              "accuracy": 0.8205,
+              "macro_f1": 0.8203921904122949
+            },
+            "clean": {
+              "accuracy": 0.8202303455182774,
+              "macro_f1": 0.820134910796652
+            }
+          }
+        },
+        "111": {
+          "1103": {
+            "full": {
+              "accuracy": 0.8165,
+              "macro_f1": 0.8163806014861164
+            },
+            "clean": {
+              "accuracy": 0.8162243365047571,
+              "macro_f1": 0.8161181020672629
+            }
+          },
+          "1201": {
+            "full": {
+              "accuracy": 0.823,
+              "macro_f1": 0.8228405565008508
+            },
+            "clean": {
+              "accuracy": 0.8227341011517276,
+              "macro_f1": 0.8225895662474025
+            }
+          },
+          "1301": {
+            "full": {
+              "accuracy": 0.812,
+              "macro_f1": 0.8113432859784911
+            },
+            "clean": {
+              "accuracy": 0.8117175763645468,
+              "macro_f1": 0.8110911184104596
+            }
+          }
+        }
+      },
+      "group": {
+        "0": {
+          "1103": {
+            "full": {
+              "accuracy": 0.8045,
+              "macro_f1": 0.8038286526063823
+            },
+            "clean": {
+              "accuracy": 0.8042063094641962,
+              "macro_f1": 0.8035661770162765
+            }
+          },
+          "1201": {
+            "full": {
+              "accuracy": 0.818,
+              "macro_f1": 0.8178768847741072
+            },
+            "clean": {
+              "accuracy": 0.8177265898848273,
+              "macro_f1": 0.8176167851931249
+            }
+          },
+          "1301": {
+            "full": {
+              "accuracy": 0.822,
+              "macro_f1": 0.8218701433344908
+            },
+            "clean": {
+              "accuracy": 0.8217325988983475,
+              "macro_f1": 0.8216162561022611
+            }
+          }
+        },
+        "111": {
+          "1103": {
+            "full": {
+              "accuracy": 0.803,
+              "macro_f1": 0.8025062656641604
+            },
+            "clean": {
+              "accuracy": 0.8027040560841262,
+              "macro_f1": 0.8022374704669984
+            }
+          },
+          "1201": {
+            "full": {
+              "accuracy": 0.8125,
+              "macro_f1": 0.8118338447689433
+            },
+            "clean": {
+              "accuracy": 0.8122183274912369,
+              "macro_f1": 0.8115825855133898
+            }
+          },
+          "1301": {
+            "full": {
+              "accuracy": 0.815,
+              "macro_f1": 0.8147463878049049
+            },
+            "clean": {
+              "accuracy": 0.8147220831246871,
+              "macro_f1": 0.8144875881503442
+            }
+          }
+        }
+      }
+    }
+  },
+  "training": [
+    {
+      "seed": 1103,
+      "dose": 0,
+      "old_epoch": 3.0,
+      "group_epoch": 3.0,
+      "old_seconds": 382.5260670185089,
+      "group_seconds": 364.7991259098053,
+      "old_checkpoint_sha256": "8ff22baea5e1ee0c5af77709d299c8a9a9e456c4dd7016583c5dd67b0e1ca616",
+      "group_checkpoint_sha256": "8effab82a29fead5c0ff338c3fcea5f25e7c71f6ed9b17b5d2230f5615fe3332",
+      "weight_files_identical": false
+    },
+    {
+      "seed": 1103,
+      "dose": 111,
+      "old_epoch": 3.0,
+      "group_epoch": 3.0,
+      "old_seconds": 342.3938958644867,
+      "group_seconds": 365.21188402175903,
+      "old_checkpoint_sha256": "72c9dc5c990b24a50ed4096ff5c84a93f79d7fdfdfe09c4de04a776bd9bb3e7c",
+      "group_checkpoint_sha256": "388df2664213408d97afcbd7d08e79e3c0aa649faa82975fdba98cb5ac9e6c4c",
+      "weight_files_identical": false
+    },
+    {
+      "seed": 1201,
+      "dose": 0,
+      "old_epoch": 3.0,
+      "group_epoch": 3.0,
+      "old_seconds": 1058.4402358531952,
+      "group_seconds": 346.84213614463806,
+      "old_checkpoint_sha256": "e633f8b1e8b8a76de8f40eb0383d3ac11d94e2ff76395886f15b3848549b1f5d",
+      "group_checkpoint_sha256": "dd0eb497656002c03bafdb3711f3af9e944eff63fb56d773493bb179752e9dcf",
+      "weight_files_identical": false
+    },
+    {
+      "seed": 1201,
+      "dose": 111,
+      "old_epoch": 3.0,
+      "group_epoch": 2.0,
+      "old_seconds": 381.75025606155396,
+      "group_seconds": 357.93335723876953,
+      "old_checkpoint_sha256": "9c01d8f80bbac475541c27847e280ca177d7a89dbfb0bdddfcb2eb473eb0d184",
+      "group_checkpoint_sha256": "48b9617961ba4faa1ea12b9160d5534f5c22e3a6b165ede38fae1c1ab57edf9e",
+      "weight_files_identical": false
+    },
+    {
+      "seed": 1301,
+      "dose": 0,
+      "old_epoch": 3.0,
+      "group_epoch": 3.0,
+      "old_seconds": 353.22937989234924,
+      "group_seconds": 375.49014711380005,
+      "old_checkpoint_sha256": "de38cec4b7af7f15886ae948a04749b89a695745c910242a2ac510730cf54f11",
+      "group_checkpoint_sha256": "119ca03fa2964e42c50f449e415179e0cd7401228ebc1bb51fd5f6a569c5ccf5",
+      "weight_files_identical": false
+    },
+    {
+      "seed": 1301,
+      "dose": 111,
+      "old_epoch": 3.0,
+      "group_epoch": 3.0,
+      "old_seconds": 359.2958137989044,
+      "group_seconds": 357.1296248435974,
+      "old_checkpoint_sha256": "41e38853549835974b889b71452af886dc260e9447f437fda4e4fb4b27f08ad1",
+      "group_checkpoint_sha256": "82c2e28e904f9109dd189e9c1a9eed18ee195b5cedc7e62a95974717ec30868c",
+      "weight_files_identical": false
+    }
+  ],
+  "weight_comparison": [
+    {
+      "seed": 1103,
+      "dose": 0,
+      "same_epoch": true,
+      "tensor_count": 138,
+      "different_tensors": 138,
+      "identical_tensors": 0,
+      "different_tensor_names": [
+        "classifier.bias",
+        "classifier.weight",
+        "head.dense.weight",
+        "head.norm.weight",
+        "model.embeddings.norm.weight",
+        "model.embeddings.tok_embeddings.weight",
+        "model.final_norm.weight",
+        "model.layers.0.attn.Wo.weight",
+        "model.layers.0.attn.Wqkv.weight",
+        "model.layers.0.mlp.Wi.weight",
+        "model.layers.0.mlp.Wo.weight",
+        "model.layers.0.mlp_norm.weight",
+        "model.layers.1.attn.Wo.weight",
+        "model.layers.1.attn.Wqkv.weight",
+        "model.layers.1.attn_norm.weight",
+        "model.layers.1.mlp.Wi.weight",
+        "model.layers.1.mlp.Wo.weight",
+        "model.layers.1.mlp_norm.weight",
+        "model.layers.10.attn.Wo.weight",
+        "model.layers.10.attn.Wqkv.weight",
+        "model.layers.10.attn_norm.weight",
+        "model.layers.10.mlp.Wi.weight",
+        "model.layers.10.mlp.Wo.weight",
+        "model.layers.10.mlp_norm.weight",
+        "model.layers.11.attn.Wo.weight",
+        "model.layers.11.attn.Wqkv.weight",
+        "model.layers.11.attn_norm.weight",
+        "model.layers.11.mlp.Wi.weight",
+        "model.layers.11.mlp.Wo.weight",
+        "model.layers.11.mlp_norm.weight",
+        "model.layers.12.attn.Wo.weight",
+        "model.layers.12.attn.Wqkv.weight",
+        "model.layers.12.attn_norm.weight",
+        "model.layers.12.mlp.Wi.weight",
+        "model.layers.12.mlp.Wo.weight",
+        "model.layers.12.mlp_norm.weight",
+        "model.layers.13.attn.Wo.weight",
+        "model.layers.13.attn.Wqkv.weight",
+        "model.layers.13.attn_norm.weight",
+        "model.layers.13.mlp.Wi.weight",
+        "model.layers.13.mlp.Wo.weight",
+        "model.layers.13.mlp_norm.weight",
+        "model.layers.14.attn.Wo.weight",
+        "model.layers.14.attn.Wqkv.weight",
+        "model.layers.14.attn_norm.weight",
+        "model.layers.14.mlp.Wi.weight",
+        "model.layers.14.mlp.Wo.weight",
+        "model.layers.14.mlp_norm.weight",
+        "model.layers.15.attn.Wo.weight",
+        "model.layers.15.attn.Wqkv.weight",
+        "model.layers.15.attn_norm.weight",
+        "model.layers.15.mlp.Wi.weight",
+        "model.layers.15.mlp.Wo.weight",
+        "model.layers.15.mlp_norm.weight",
+        "model.layers.16.attn.Wo.weight",
+        "model.layers.16.attn.Wqkv.weight",
+        "model.layers.16.attn_norm.weight",
+        "model.layers.16.mlp.Wi.weight",
+        "model.layers.16.mlp.Wo.weight",
+        "model.layers.16.mlp_norm.weight",
+        "model.layers.17.attn.Wo.weight",
+        "model.layers.17.attn.Wqkv.weight",
+        "model.layers.17.attn_norm.weight",
+        "model.layers.17.mlp.Wi.weight",
+        "model.layers.17.mlp.Wo.weight",
+        "model.layers.17.mlp_norm.weight",
+        "model.layers.18.attn.Wo.weight",
+        "model.layers.18.attn.Wqkv.weight",
+        "model.layers.18.attn_norm.weight",
+        "model.layers.18.mlp.Wi.weight",
+        "model.layers.18.mlp.Wo.weight",
+        "model.layers.18.mlp_norm.weight",
+        "model.layers.19.attn.Wo.weight",
+        "model.layers.19.attn.Wqkv.weight",
+        "model.layers.19.attn_norm.weight",
+        "model.layers.19.mlp.Wi.weight",
+        "model.layers.19.mlp.Wo.weight",
+        "model.layers.19.mlp_norm.weight",
+        "model.layers.2.attn.Wo.weight",
+        "model.layers.2.attn.Wqkv.weight",
+        "model.layers.2.attn_norm.weight",
+        "model.layers.2.mlp.Wi.weight",
+        "model.layers.2.mlp.Wo.weight",
+        "model.layers.2.mlp_norm.weight",
+        "model.layers.20.attn.Wo.weight",
+        "model.layers.20.attn.Wqkv.weight",
+        "model.layers.20.attn_norm.weight",
+        "model.layers.20.mlp.Wi.weight",
+        "model.layers.20.mlp.Wo.weight",
+        "model.layers.20.mlp_norm.weight",
+        "model.layers.21.attn.Wo.weight",
+        "model.layers.21.attn.Wqkv.weight",
+        "model.layers.21.attn_norm.weight",
+        "model.layers.21.mlp.Wi.weight",
+        "model.layers.21.mlp.Wo.weight",
+        "model.layers.21.mlp_norm.weight",
+        "model.layers.3.attn.Wo.weight",
+        "model.layers.3.attn.Wqkv.weight",
+        "model.layers.3.attn_norm.weight",
+        "model.layers.3.mlp.Wi.weight",
+        "model.layers.3.mlp.Wo.weight",
+        "model.layers.3.mlp_norm.weight",
+        "model.layers.4.attn.Wo.weight",
+        "model.layers.4.attn.Wqkv.weight",
+        "model.layers.4.attn_norm.weight",
+        "model.layers.4.mlp.Wi.weight",
+        "model.layers.4.mlp.Wo.weight",
+        "model.layers.4.mlp_norm.weight",
+        "model.layers.5.attn.Wo.weight",
+        "model.layers.5.attn.Wqkv.weight",
+        "model.layers.5.attn_norm.weight",
+        "model.layers.5.mlp.Wi.weight",
+        "model.layers.5.mlp.Wo.weight",
+        "model.layers.5.mlp_norm.weight",
+        "model.layers.6.attn.Wo.weight",
+        "model.layers.6.attn.Wqkv.weight",
+        "model.layers.6.attn_norm.weight",
+        "model.layers.6.mlp.Wi.weight",
+        "model.layers.6.mlp.Wo.weight",
+        "model.layers.6.mlp_norm.weight",
+        "model.layers.7.attn.Wo.weight",
+        "model.layers.7.attn.Wqkv.weight",
+        "model.layers.7.attn_norm.weight",
+        "model.layers.7.mlp.Wi.weight",
+        "model.layers.7.mlp.Wo.weight",
+        "model.layers.7.mlp_norm.weight",
+        "model.layers.8.attn.Wo.weight",
+        "model.layers.8.attn.Wqkv.weight",
+        "model.layers.8.attn_norm.weight",
+        "model.layers.8.mlp.Wi.weight",
+        "model.layers.8.mlp.Wo.weight",
+        "model.layers.8.mlp_norm.weight",
+        "model.layers.9.attn.Wo.weight",
+        "model.layers.9.attn.Wqkv.weight",
+        "model.layers.9.attn_norm.weight",
+        "model.layers.9.mlp.Wi.weight",
+        "model.layers.9.mlp.Wo.weight",
+        "model.layers.9.mlp_norm.weight"
+      ],
+      "mean_absolute_parameter_difference": 0.00039508216167290157,
+      "max_absolute_parameter_difference": 0.00505487248301506,
+      "floating_parameter_count": 149606402
+    },
+    {
+      "seed": 1103,
+      "dose": 111,
+      "same_epoch": true,
+      "tensor_count": 138,
+      "different_tensors": 138,
+      "identical_tensors": 0,
+      "different_tensor_names": [
+        "classifier.bias",
+        "classifier.weight",
+        "head.dense.weight",
+        "head.norm.weight",
+        "model.embeddings.norm.weight",
+        "model.embeddings.tok_embeddings.weight",
+        "model.final_norm.weight",
+        "model.layers.0.attn.Wo.weight",
+        "model.layers.0.attn.Wqkv.weight",
+        "model.layers.0.mlp.Wi.weight",
+        "model.layers.0.mlp.Wo.weight",
+        "model.layers.0.mlp_norm.weight",
+        "model.layers.1.attn.Wo.weight",
+        "model.layers.1.attn.Wqkv.weight",
+        "model.layers.1.attn_norm.weight",
+        "model.layers.1.mlp.Wi.weight",
+        "model.layers.1.mlp.Wo.weight",
+        "model.layers.1.mlp_norm.weight",
+        "model.layers.10.attn.Wo.weight",
+        "model.layers.10.attn.Wqkv.weight",
+        "model.layers.10.attn_norm.weight",
+        "model.layers.10.mlp.Wi.weight",
+        "model.layers.10.mlp.Wo.weight",
+        "model.layers.10.mlp_norm.weight",
+        "model.layers.11.attn.Wo.weight",
+        "model.layers.11.attn.Wqkv.weight",
+        "model.layers.11.attn_norm.weight",
+        "model.layers.11.mlp.Wi.weight",
+        "model.layers.11.mlp.Wo.weight",
+        "model.layers.11.mlp_norm.weight",
+        "model.layers.12.attn.Wo.weight",
+        "model.layers.12.attn.Wqkv.weight",
+        "model.layers.12.attn_norm.weight",
+        "model.layers.12.mlp.Wi.weight",
+        "model.layers.12.mlp.Wo.weight",
+        "model.layers.12.mlp_norm.weight",
+        "model.layers.13.attn.Wo.weight",
+        "model.layers.13.attn.Wqkv.weight",
+        "model.layers.13.attn_norm.weight",
+        "model.layers.13.mlp.Wi.weight",
+        "model.layers.13.mlp.Wo.weight",
+        "model.layers.13.mlp_norm.weight",
+        "model.layers.14.attn.Wo.weight",
+        "model.layers.14.attn.Wqkv.weight",
+        "model.layers.14.attn_norm.weight",
+        "model.layers.14.mlp.Wi.weight",
+        "model.layers.14.mlp.Wo.weight",
+        "model.layers.14.mlp_norm.weight",
+        "model.layers.15.attn.Wo.weight",
+        "model.layers.15.attn.Wqkv.weight",
+        "model.layers.15.attn_norm.weight",
+        "model.layers.15.mlp.Wi.weight",
+        "model.layers.15.mlp.Wo.weight",
+        "model.layers.15.mlp_norm.weight",
+        "model.layers.16.attn.Wo.weight",
+        "model.layers.16.attn.Wqkv.weight",
+        "model.layers.16.attn_norm.weight",
+        "model.layers.16.mlp.Wi.weight",
+        "model.layers.16.mlp.Wo.weight",
+        "model.layers.16.mlp_norm.weight",
+        "model.layers.17.attn.Wo.weight",
+        "model.layers.17.attn.Wqkv.weight",
+        "model.layers.17.attn_norm.weight",
+        "model.layers.17.mlp.Wi.weight",
+        "model.layers.17.mlp.Wo.weight",
+        "model.layers.17.mlp_norm.weight",
+        "model.layers.18.attn.Wo.weight",
+        "model.layers.18.attn.Wqkv.weight",
+        "model.layers.18.attn_norm.weight",
+        "model.layers.18.mlp.Wi.weight",
+        "model.layers.18.mlp.Wo.weight",
+        "model.layers.18.mlp_norm.weight",
+        "model.layers.19.attn.Wo.weight",
+        "model.layers.19.attn.Wqkv.weight",
+        "model.layers.19.attn_norm.weight",
+        "model.layers.19.mlp.Wi.weight",
+        "model.layers.19.mlp.Wo.weight",
+        "model.layers.19.mlp_norm.weight",
+        "model.layers.2.attn.Wo.weight",
+        "model.layers.2.attn.Wqkv.weight",
+        "model.layers.2.attn_norm.weight",
+        "model.layers.2.mlp.Wi.weight",
+        "model.layers.2.mlp.Wo.weight",
+        "model.layers.2.mlp_norm.weight",
+        "model.layers.20.attn.Wo.weight",
+        "model.layers.20.attn.Wqkv.weight",
+        "model.layers.20.attn_norm.weight",
+        "model.layers.20.mlp.Wi.weight",
+        "model.layers.20.mlp.Wo.weight",
+        "model.layers.20.mlp_norm.weight",
+        "model.layers.21.attn.Wo.weight",
+        "model.layers.21.attn.Wqkv.weight",
+        "model.layers.21.attn_norm.weight",
+        "model.layers.21.mlp.Wi.weight",
+        "model.layers.21.mlp.Wo.weight",
+        "model.layers.21.mlp_norm.weight",
+        "model.layers.3.attn.Wo.weight",
+        "model.layers.3.attn.Wqkv.weight",
+        "model.layers.3.attn_norm.weight",
+        "model.layers.3.mlp.Wi.weight",
+        "model.layers.3.mlp.Wo.weight",
+        "model.layers.3.mlp_norm.weight",
+        "model.layers.4.attn.Wo.weight",
+        "model.layers.4.attn.Wqkv.weight",
+        "model.layers.4.attn_norm.weight",
+        "model.layers.4.mlp.Wi.weight",
+        "model.layers.4.mlp.Wo.weight",
+        "model.layers.4.mlp_norm.weight",
+        "model.layers.5.attn.Wo.weight",
+        "model.layers.5.attn.Wqkv.weight",
+        "model.layers.5.attn_norm.weight",
+        "model.layers.5.mlp.Wi.weight",
+        "model.layers.5.mlp.Wo.weight",
+        "model.layers.5.mlp_norm.weight",
+        "model.layers.6.attn.Wo.weight",
+        "model.layers.6.attn.Wqkv.weight",
+        "model.layers.6.attn_norm.weight",
+        "model.layers.6.mlp.Wi.weight",
+        "model.layers.6.mlp.Wo.weight",
+        "model.layers.6.mlp_norm.weight",
+        "model.layers.7.attn.Wo.weight",
+        "model.layers.7.attn.Wqkv.weight",
+        "model.layers.7.attn_norm.weight",
+        "model.layers.7.mlp.Wi.weight",
+        "model.layers.7.mlp.Wo.weight",
+        "model.layers.7.mlp_norm.weight",
+        "model.layers.8.attn.Wo.weight",
+        "model.layers.8.attn.Wqkv.weight",
+        "model.layers.8.attn_norm.weight",
+        "model.layers.8.mlp.Wi.weight",
+        "model.layers.8.mlp.Wo.weight",
+        "model.layers.8.mlp_norm.weight",
+        "model.layers.9.attn.Wo.weight",
+        "model.layers.9.attn.Wqkv.weight",
+        "model.layers.9.attn_norm.weight",
+        "model.layers.9.mlp.Wi.weight",
+        "model.layers.9.mlp.Wo.weight",
+        "model.layers.9.mlp_norm.weight"
+      ],
+      "mean_absolute_parameter_difference": 0.0004429385232539036,
+      "max_absolute_parameter_difference": 0.005724608898162842,
+      "floating_parameter_count": 149606402
+    },
+    {
+      "seed": 1201,
+      "dose": 0,
+      "same_epoch": true,
+      "tensor_count": 138,
+      "different_tensors": 138,
+      "identical_tensors": 0,
+      "different_tensor_names": [
+        "classifier.bias",
+        "classifier.weight",
+        "head.dense.weight",
+        "head.norm.weight",
+        "model.embeddings.norm.weight",
+        "model.embeddings.tok_embeddings.weight",
+        "model.final_norm.weight",
+        "model.layers.0.attn.Wo.weight",
+        "model.layers.0.attn.Wqkv.weight",
+        "model.layers.0.mlp.Wi.weight",
+        "model.layers.0.mlp.Wo.weight",
+        "model.layers.0.mlp_norm.weight",
+        "model.layers.1.attn.Wo.weight",
+        "model.layers.1.attn.Wqkv.weight",
+        "model.layers.1.attn_norm.weight",
+        "model.layers.1.mlp.Wi.weight",
+        "model.layers.1.mlp.Wo.weight",
+        "model.layers.1.mlp_norm.weight",
+        "model.layers.10.attn.Wo.weight",
+        "model.layers.10.attn.Wqkv.weight",
+        "model.layers.10.attn_norm.weight",
+        "model.layers.10.mlp.Wi.weight",
+        "model.layers.10.mlp.Wo.weight",
+        "model.layers.10.mlp_norm.weight",
+        "model.layers.11.attn.Wo.weight",
+        "model.layers.11.attn.Wqkv.weight",
+        "model.layers.11.attn_norm.weight",
+        "model.layers.11.mlp.Wi.weight",
+        "model.layers.11.mlp.Wo.weight",
+        "model.layers.11.mlp_norm.weight",
+        "model.layers.12.attn.Wo.weight",
+        "model.layers.12.attn.Wqkv.weight",
+        "model.layers.12.attn_norm.weight",
+        "model.layers.12.mlp.Wi.weight",
+        "model.layers.12.mlp.Wo.weight",
+        "model.layers.12.mlp_norm.weight",
+        "model.layers.13.attn.Wo.weight",
+        "model.layers.13.attn.Wqkv.weight",
+        "model.layers.13.attn_norm.weight",
+        "model.layers.13.mlp.Wi.weight",
+        "model.layers.13.mlp.Wo.weight",
+        "model.layers.13.mlp_norm.weight",
+        "model.layers.14.attn.Wo.weight",
+        "model.layers.14.attn.Wqkv.weight",
+        "model.layers.14.attn_norm.weight",
+        "model.layers.14.mlp.Wi.weight",
+        "model.layers.14.mlp.Wo.weight",
+        "model.layers.14.mlp_norm.weight",
+        "model.layers.15.attn.Wo.weight",
+        "model.layers.15.attn.Wqkv.weight",
+        "model.layers.15.attn_norm.weight",
+        "model.layers.15.mlp.Wi.weight",
+        "model.layers.15.mlp.Wo.weight",
+        "model.layers.15.mlp_norm.weight",
+        "model.layers.16.attn.Wo.weight",
+        "model.layers.16.attn.Wqkv.weight",
+        "model.layers.16.attn_norm.weight",
+        "model.layers.16.mlp.Wi.weight",
+        "model.layers.16.mlp.Wo.weight",
+        "model.layers.16.mlp_norm.weight",
+        "model.layers.17.attn.Wo.weight",
+        "model.layers.17.attn.Wqkv.weight",
+        "model.layers.17.attn_norm.weight",
+        "model.layers.17.mlp.Wi.weight",
+        "model.layers.17.mlp.Wo.weight",
+        "model.layers.17.mlp_norm.weight",
+        "model.layers.18.attn.Wo.weight",
+        "model.layers.18.attn.Wqkv.weight",
+        "model.layers.18.attn_norm.weight",
+        "model.layers.18.mlp.Wi.weight",
+        "model.layers.18.mlp.Wo.weight",
+        "model.layers.18.mlp_norm.weight",
+        "model.layers.19.attn.Wo.weight",
+        "model.layers.19.attn.Wqkv.weight",
+        "model.layers.19.attn_norm.weight",
+        "model.layers.19.mlp.Wi.weight",
+        "model.layers.19.mlp.Wo.weight",
+        "model.layers.19.mlp_norm.weight",
+        "model.layers.2.attn.Wo.weight",
+        "model.layers.2.attn.Wqkv.weight",
+        "model.layers.2.attn_norm.weight",
+        "model.layers.2.mlp.Wi.weight",
+        "model.layers.2.mlp.Wo.weight",
+        "model.layers.2.mlp_norm.weight",
+        "model.layers.20.attn.Wo.weight",
+        "model.layers.20.attn.Wqkv.weight",
+        "model.layers.20.attn_norm.weight",
+        "model.layers.20.mlp.Wi.weight",
+        "model.layers.20.mlp.Wo.weight",
+        "model.layers.20.mlp_norm.weight",
+        "model.layers.21.attn.Wo.weight",
+        "model.layers.21.attn.Wqkv.weight",
+        "model.layers.21.attn_norm.weight",
+        "model.layers.21.mlp.Wi.weight",
+        "model.layers.21.mlp.Wo.weight",
+        "model.layers.21.mlp_norm.weight",
+        "model.layers.3.attn.Wo.weight",
+        "model.layers.3.attn.Wqkv.weight",
+        "model.layers.3.attn_norm.weight",
+        "model.layers.3.mlp.Wi.weight",
+        "model.layers.3.mlp.Wo.weight",
+        "model.layers.3.mlp_norm.weight",
+        "model.layers.4.attn.Wo.weight",
+        "model.layers.4.attn.Wqkv.weight",
+        "model.layers.4.attn_norm.weight",
+        "model.layers.4.mlp.Wi.weight",
+        "model.layers.4.mlp.Wo.weight",
+        "model.layers.4.mlp_norm.weight",
+        "model.layers.5.attn.Wo.weight",
+        "model.layers.5.attn.Wqkv.weight",
+        "model.layers.5.attn_norm.weight",
+        "model.layers.5.mlp.Wi.weight",
+        "model.layers.5.mlp.Wo.weight",
+        "model.layers.5.mlp_norm.weight",
+        "model.layers.6.attn.Wo.weight",
+        "model.layers.6.attn.Wqkv.weight",
+        "model.layers.6.attn_norm.weight",
+        "model.layers.6.mlp.Wi.weight",
+        "model.layers.6.mlp.Wo.weight",
+        "model.layers.6.mlp_norm.weight",
+        "model.layers.7.attn.Wo.weight",
+        "model.layers.7.attn.Wqkv.weight",
+        "model.layers.7.attn_norm.weight",
+        "model.layers.7.mlp.Wi.weight",
+        "model.layers.7.mlp.Wo.weight",
+        "model.layers.7.mlp_norm.weight",
+        "model.layers.8.attn.Wo.weight",
+        "model.layers.8.attn.Wqkv.weight",
+        "model.layers.8.attn_norm.weight",
+        "model.layers.8.mlp.Wi.weight",
+        "model.layers.8.mlp.Wo.weight",
+        "model.layers.8.mlp_norm.weight",
+        "model.layers.9.attn.Wo.weight",
+        "model.layers.9.attn.Wqkv.weight",
+        "model.layers.9.attn_norm.weight",
+        "model.layers.9.mlp.Wi.weight",
+        "model.layers.9.mlp.Wo.weight",
+        "model.layers.9.mlp_norm.weight"
+      ],
+      "mean_absolute_parameter_difference": 0.00042602594280131197,
+      "max_absolute_parameter_difference": 0.005121991038322449,
+      "floating_parameter_count": 149606402
+    },
+    {
+      "seed": 1201,
+      "dose": 111,
+      "same_epoch": false
+    },
+    {
+      "seed": 1301,
+      "dose": 0,
+      "same_epoch": true,
+      "tensor_count": 138,
+      "different_tensors": 138,
+      "identical_tensors": 0,
+      "different_tensor_names": [
+        "classifier.bias",
+        "classifier.weight",
+        "head.dense.weight",
+        "head.norm.weight",
+        "model.embeddings.norm.weight",
+        "model.embeddings.tok_embeddings.weight",
+        "model.final_norm.weight",
+        "model.layers.0.attn.Wo.weight",
+        "model.layers.0.attn.Wqkv.weight",
+        "model.layers.0.mlp.Wi.weight",
+        "model.layers.0.mlp.Wo.weight",
+        "model.layers.0.mlp_norm.weight",
+        "model.layers.1.attn.Wo.weight",
+        "model.layers.1.attn.Wqkv.weight",
+        "model.layers.1.attn_norm.weight",
+        "model.layers.1.mlp.Wi.weight",
+        "model.layers.1.mlp.Wo.weight",
+        "model.layers.1.mlp_norm.weight",
+        "model.layers.10.attn.Wo.weight",
+        "model.layers.10.attn.Wqkv.weight",
+        "model.layers.10.attn_norm.weight",
+        "model.layers.10.mlp.Wi.weight",
+        "model.layers.10.mlp.Wo.weight",
+        "model.layers.10.mlp_norm.weight",
+        "model.layers.11.attn.Wo.weight",
+        "model.layers.11.attn.Wqkv.weight",
+        "model.layers.11.attn_norm.weight",
+        "model.layers.11.mlp.Wi.weight",
+        "model.layers.11.mlp.Wo.weight",
+        "model.layers.11.mlp_norm.weight",
+        "model.layers.12.attn.Wo.weight",
+        "model.layers.12.attn.Wqkv.weight",
+        "model.layers.12.attn_norm.weight",
+        "model.layers.12.mlp.Wi.weight",
+        "model.layers.12.mlp.Wo.weight",
+        "model.layers.12.mlp_norm.weight",
+        "model.layers.13.attn.Wo.weight",
+        "model.layers.13.attn.Wqkv.weight",
+        "model.layers.13.attn_norm.weight",
+        "model.layers.13.mlp.Wi.weight",
+        "model.layers.13.mlp.Wo.weight",
+        "model.layers.13.mlp_norm.weight",
+        "model.layers.14.attn.Wo.weight",
+        "model.layers.14.attn.Wqkv.weight",
+        "model.layers.14.attn_norm.weight",
+        "model.layers.14.mlp.Wi.weight",
+        "model.layers.14.mlp.Wo.weight",
+        "model.layers.14.mlp_norm.weight",
+        "model.layers.15.attn.Wo.weight",
+        "model.layers.15.attn.Wqkv.weight",
+        "model.layers.15.attn_norm.weight",
+        "model.layers.15.mlp.Wi.weight",
+        "model.layers.15.mlp.Wo.weight",
+        "model.layers.15.mlp_norm.weight",
+        "model.layers.16.attn.Wo.weight",
+        "model.layers.16.attn.Wqkv.weight",
+        "model.layers.16.attn_norm.weight",
+        "model.layers.16.mlp.Wi.weight",
+        "model.layers.16.mlp.Wo.weight",
+        "model.layers.16.mlp_norm.weight",
+        "model.layers.17.attn.Wo.weight",
+        "model.layers.17.attn.Wqkv.weight",
+        "model.layers.17.attn_norm.weight",
+        "model.layers.17.mlp.Wi.weight",
+        "model.layers.17.mlp.Wo.weight",
+        "model.layers.17.mlp_norm.weight",
+        "model.layers.18.attn.Wo.weight",
+        "model.layers.18.attn.Wqkv.weight",
+        "model.layers.18.attn_norm.weight",
+        "model.layers.18.mlp.Wi.weight",
+        "model.layers.18.mlp.Wo.weight",
+        "model.layers.18.mlp_norm.weight",
+        "model.layers.19.attn.Wo.weight",
+        "model.layers.19.attn.Wqkv.weight",
+        "model.layers.19.attn_norm.weight",
+        "model.layers.19.mlp.Wi.weight",
+        "model.layers.19.mlp.Wo.weight",
+        "model.layers.19.mlp_norm.weight",
+        "model.layers.2.attn.Wo.weight",
+        "model.layers.2.attn.Wqkv.weight",
+        "model.layers.2.attn_norm.weight",
+        "model.layers.2.mlp.Wi.weight",
+        "model.layers.2.mlp.Wo.weight",
+        "model.layers.2.mlp_norm.weight",
+        "model.layers.20.attn.Wo.weight",
+        "model.layers.20.attn.Wqkv.weight",
+        "model.layers.20.attn_norm.weight",
+        "model.layers.20.mlp.Wi.weight",
+        "model.layers.20.mlp.Wo.weight",
+        "model.layers.20.mlp_norm.weight",
+        "model.layers.21.attn.Wo.weight",
+        "model.layers.21.attn.Wqkv.weight",
+        "model.layers.21.attn_norm.weight",
+        "model.layers.21.mlp.Wi.weight",
+        "model.layers.21.mlp.Wo.weight",
+        "model.layers.21.mlp_norm.weight",
+        "model.layers.3.attn.Wo.weight",
+        "model.layers.3.attn.Wqkv.weight",
+        "model.layers.3.attn_norm.weight",
+        "model.layers.3.mlp.Wi.weight",
+        "model.layers.3.mlp.Wo.weight",
+        "model.layers.3.mlp_norm.weight",
+        "model.layers.4.attn.Wo.weight",
+        "model.layers.4.attn.Wqkv.weight",
+        "model.layers.4.attn_norm.weight",
+        "model.layers.4.mlp.Wi.weight",
+        "model.layers.4.mlp.Wo.weight",
+        "model.layers.4.mlp_norm.weight",
+        "model.layers.5.attn.Wo.weight",
+        "model.layers.5.attn.Wqkv.weight",
+        "model.layers.5.attn_norm.weight",
+        "model.layers.5.mlp.Wi.weight",
+        "model.layers.5.mlp.Wo.weight",
+        "model.layers.5.mlp_norm.weight",
+        "model.layers.6.attn.Wo.weight",
+        "model.layers.6.attn.Wqkv.weight",
+        "model.layers.6.attn_norm.weight",
+        "model.layers.6.mlp.Wi.weight",
+        "model.layers.6.mlp.Wo.weight",
+        "model.layers.6.mlp_norm.weight",
+        "model.layers.7.attn.Wo.weight",
+        "model.layers.7.attn.Wqkv.weight",
+        "model.layers.7.attn_norm.weight",
+        "model.layers.7.mlp.Wi.weight",
+        "model.layers.7.mlp.Wo.weight",
+        "model.layers.7.mlp_norm.weight",
+        "model.layers.8.attn.Wo.weight",
+        "model.layers.8.attn.Wqkv.weight",
+        "model.layers.8.attn_norm.weight",
+        "model.layers.8.mlp.Wi.weight",
+        "model.layers.8.mlp.Wo.weight",
+        "model.layers.8.mlp_norm.weight",
+        "model.layers.9.attn.Wo.weight",
+        "model.layers.9.attn.Wqkv.weight",
+        "model.layers.9.attn_norm.weight",
+        "model.layers.9.mlp.Wi.weight",
+        "model.layers.9.mlp.Wo.weight",
+        "model.layers.9.mlp_norm.weight"
+      ],
+      "mean_absolute_parameter_difference": 0.0004218323261978089,
+      "max_absolute_parameter_difference": 0.0056142657995224,
+      "floating_parameter_count": 149606402
+    },
+    {
+      "seed": 1301,
+      "dose": 111,
+      "same_epoch": true,
+      "tensor_count": 138,
+      "different_tensors": 138,
+      "identical_tensors": 0,
+      "different_tensor_names": [
+        "classifier.bias",
+        "classifier.weight",
+        "head.dense.weight",
+        "head.norm.weight",
+        "model.embeddings.norm.weight",
+        "model.embeddings.tok_embeddings.weight",
+        "model.final_norm.weight",
+        "model.layers.0.attn.Wo.weight",
+        "model.layers.0.attn.Wqkv.weight",
+        "model.layers.0.mlp.Wi.weight",
+        "model.layers.0.mlp.Wo.weight",
+        "model.layers.0.mlp_norm.weight",
+        "model.layers.1.attn.Wo.weight",
+        "model.layers.1.attn.Wqkv.weight",
+        "model.layers.1.attn_norm.weight",
+        "model.layers.1.mlp.Wi.weight",
+        "model.layers.1.mlp.Wo.weight",
+        "model.layers.1.mlp_norm.weight",
+        "model.layers.10.attn.Wo.weight",
+        "model.layers.10.attn.Wqkv.weight",
+        "model.layers.10.attn_norm.weight",
+        "model.layers.10.mlp.Wi.weight",
+        "model.layers.10.mlp.Wo.weight",
+        "model.layers.10.mlp_norm.weight",
+        "model.layers.11.attn.Wo.weight",
+        "model.layers.11.attn.Wqkv.weight",
+        "model.layers.11.attn_norm.weight",
+        "model.layers.11.mlp.Wi.weight",
+        "model.layers.11.mlp.Wo.weight",
+        "model.layers.11.mlp_norm.weight",
+        "model.layers.12.attn.Wo.weight",
+        "model.layers.12.attn.Wqkv.weight",
+        "model.layers.12.attn_norm.weight",
+        "model.layers.12.mlp.Wi.weight",
+        "model.layers.12.mlp.Wo.weight",
+        "model.layers.12.mlp_norm.weight",
+        "model.layers.13.attn.Wo.weight",
+        "model.layers.13.attn.Wqkv.weight",
+        "model.layers.13.attn_norm.weight",
+        "model.layers.13.mlp.Wi.weight",
+        "model.layers.13.mlp.Wo.weight",
+        "model.layers.13.mlp_norm.weight",
+        "model.layers.14.attn.Wo.weight",
+        "model.layers.14.attn.Wqkv.weight",
+        "model.layers.14.attn_norm.weight",
+        "model.layers.14.mlp.Wi.weight",
+        "model.layers.14.mlp.Wo.weight",
+        "model.layers.14.mlp_norm.weight",
+        "model.layers.15.attn.Wo.weight",
+        "model.layers.15.attn.Wqkv.weight",
+        "model.layers.15.attn_norm.weight",
+        "model.layers.15.mlp.Wi.weight",
+        "model.layers.15.mlp.Wo.weight",
+        "model.layers.15.mlp_norm.weight",
+        "model.layers.16.attn.Wo.weight",
+        "model.layers.16.attn.Wqkv.weight",
+        "model.layers.16.attn_norm.weight",
+        "model.layers.16.mlp.Wi.weight",
+        "model.layers.16.mlp.Wo.weight",
+        "model.layers.16.mlp_norm.weight",
+        "model.layers.17.attn.Wo.weight",
+        "model.layers.17.attn.Wqkv.weight",
+        "model.layers.17.attn_norm.weight",
+        "model.layers.17.mlp.Wi.weight",
+        "model.layers.17.mlp.Wo.weight",
+        "model.layers.17.mlp_norm.weight",
+        "model.layers.18.attn.Wo.weight",
+        "model.layers.18.attn.Wqkv.weight",
+        "model.layers.18.attn_norm.weight",
+        "model.layers.18.mlp.Wi.weight",
+        "model.layers.18.mlp.Wo.weight",
+        "model.layers.18.mlp_norm.weight",
+        "model.layers.19.attn.Wo.weight",
+        "model.layers.19.attn.Wqkv.weight",
+        "model.layers.19.attn_norm.weight",
+        "model.layers.19.mlp.Wi.weight",
+        "model.layers.19.mlp.Wo.weight",
+        "model.layers.19.mlp_norm.weight",
+        "model.layers.2.attn.Wo.weight",
+        "model.layers.2.attn.Wqkv.weight",
+        "model.layers.2.attn_norm.weight",
+        "model.layers.2.mlp.Wi.weight",
+        "model.layers.2.mlp.Wo.weight",
+        "model.layers.2.mlp_norm.weight",
+        "model.layers.20.attn.Wo.weight",
+        "model.layers.20.attn.Wqkv.weight",
+        "model.layers.20.attn_norm.weight",
+        "model.layers.20.mlp.Wi.weight",
+        "model.layers.20.mlp.Wo.weight",
+        "model.layers.20.mlp_norm.weight",
+        "model.layers.21.attn.Wo.weight",
+        "model.layers.21.attn.Wqkv.weight",
+        "model.layers.21.attn_norm.weight",
+        "model.layers.21.mlp.Wi.weight",
+        "model.layers.21.mlp.Wo.weight",
+        "model.layers.21.mlp_norm.weight",
+        "model.layers.3.attn.Wo.weight",
+        "model.layers.3.attn.Wqkv.weight",
+        "model.layers.3.attn_norm.weight",
+        "model.layers.3.mlp.Wi.weight",
+        "model.layers.3.mlp.Wo.weight",
+        "model.layers.3.mlp_norm.weight",
+        "model.layers.4.attn.Wo.weight",
+        "model.layers.4.attn.Wqkv.weight",
+        "model.layers.4.attn_norm.weight",
+        "model.layers.4.mlp.Wi.weight",
+        "model.layers.4.mlp.Wo.weight",
+        "model.layers.4.mlp_norm.weight",
+        "model.layers.5.attn.Wo.weight",
+        "model.layers.5.attn.Wqkv.weight",
+        "model.layers.5.attn_norm.weight",
+        "model.layers.5.mlp.Wi.weight",
+        "model.layers.5.mlp.Wo.weight",
+        "model.layers.5.mlp_norm.weight",
+        "model.layers.6.attn.Wo.weight",
+        "model.layers.6.attn.Wqkv.weight",
+        "model.layers.6.attn_norm.weight",
+        "model.layers.6.mlp.Wi.weight",
+        "model.layers.6.mlp.Wo.weight",
+        "model.layers.6.mlp_norm.weight",
+        "model.layers.7.attn.Wo.weight",
+        "model.layers.7.attn.Wqkv.weight",
+        "model.layers.7.attn_norm.weight",
+        "model.layers.7.mlp.Wi.weight",
+        "model.layers.7.mlp.Wo.weight",
+        "model.layers.7.mlp_norm.weight",
+        "model.layers.8.attn.Wo.weight",
+        "model.layers.8.attn.Wqkv.weight",
+        "model.layers.8.attn_norm.weight",
+        "model.layers.8.mlp.Wi.weight",
+        "model.layers.8.mlp.Wo.weight",
+        "model.layers.8.mlp_norm.weight",
+        "model.layers.9.attn.Wo.weight",
+        "model.layers.9.attn.Wqkv.weight",
+        "model.layers.9.attn_norm.weight",
+        "model.layers.9.mlp.Wi.weight",
+        "model.layers.9.mlp.Wo.weight",
+        "model.layers.9.mlp_norm.weight"
+      ],
+      "mean_absolute_parameter_difference": 0.00039495691109354974,
+      "max_absolute_parameter_difference": 0.004961080849170685,
+      "floating_parameter_count": 149606402
+    }
+  ]
+}

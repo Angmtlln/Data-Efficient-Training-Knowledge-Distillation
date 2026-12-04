@@ -1,0 +1,50 @@
+{
+  "training_selection_sha256": [
+    "e510a9ec4e18f3d8ad7731ec00b5238fb12a8aefdcf6bfd3b6688805c6eca696",
+    "bcb73b15a19c1b01cf9e63fec00e2d31f178edbfdc5417d9705e52a8f6fbc4a6",
+    "8832a2cb32c9f4ea839ba6627b0130b7ca875379efd73df67f9c22997ddab61c",
+    "62d0453c6a9a43cdc3642c99a0b0e43fb975cf90e9492cb6912f346345e6c0b1",
+    "fe20d78fd2db6381c9eabd1a9e068a8784653899731118002cb3381bf685fe51",
+    "c11a63d4d214071e27880efa17596152fc40f4116615206623bdec5bc0579aa1"
+  ],
+  "group_validation_sha256": [
+    "0c5d83e7f78327b73fbe4a6926cb0d4ef58ecb45523c5b09a4b394e4799cc67b",
+    "a165e3acb26d0c628c4abf6a4fc9e729036d8b9383149db34d9986affd8baba5",
+    "2b64d4e68dee6c74343c43582a8c392c9f9c91ab657d964634e201fd190409d0"
+  ],
+  "original_validation_sha256": "b288cf10da839ac7de62a900467275a886390ff0998a8e63e89216a7f5b968cc",
+  "union_pool_rows": 10481,
+  "masks": {
+    "original_sst": {
+      "data_sha256": "4469710d9b7941cf97a3103ea6b34b177a77d0526150b6818fbe58120140cd82",
+      "n": 1821,
+      "excluded_indices": [
+        664,
+        1022,
+        1450,
+        1504
+      ]
+    },
+    "imdb": {
+      "data_sha256": "c203a5ba4cb7895009a773e9af002d3b60b7b23a517894d858c1b78e1f7b6f84",
+      "n": 2000,
+      "excluded_indices": [
+        390,
+        428,
+        611
+      ]
+    },
+    "glue": {
+      "data_sha256": "c2e72ac53c21130e2791d7703fa43ac06052fb8ebd01452e9a1870100ed00221",
+      "n": 872,
+      "excluded_indices": [
+        120,
+        289,
+        363,
+        557,
+        561
+      ]
+    }
+  },
+  "note": "Both old and new validation samples included; exact word sequence and shared 8-grams are incomplete proxies for overlap."
+}

@@ -1,0 +1,44 @@
+{
+  "identity": {
+    "seed": 2207,
+    "selection_sha256": "f75cd3c18bf544d0c1bbc0814de77558af118cc52bc2c9a1b6faae905fea7e78",
+    "plan_sha256": "7f4a674c8eb13eb42b90ab43e4551a53316ee148cae020778d08a44273b6ce47",
+    "base_config_sha256": "5c8b870dbd75f65736602fd3cf904754a973aa9463896c274f339320f18239ea",
+    "trainer_sha256": "7f76c4b97b2d71e31909ffe319b6e74e045d87e5f17f4a78b907064f2e3040e0",
+    "model_revision": "8949b909ec900327062f0ebf497f51aef5e6f0c8",
+    "torch": "2.15.0",
+    "transformers": "4.57.1",
+    "platform": "macOS-15.6.1-arm64-arm-64bit",
+    "device": "mps",
+    "method": "late_sam",
+    "recipe": {
+      "steps": [
+        615
+      ]
+    },
+    "prefix_sha256": "3be44cb09a0b7b5866db61df0d2d672f8366bbc235f9c50db6af1e60268bae7d",
+    "order_sha256": "41f4650d6ed8e7922e9243e5e11fa98954af8dc6bc0a6b3469900ac7bbbec89f"
+  },
+  "weight_sha256": {
+    "615": "7b5603ceac17f50c10d6e56c79a2e5032aab9394499721eca08f18ee1ba6f676"
+  },
+  "seconds_final_epoch": 193.76987041698885,
+  "log_history": [
+    {
+      "epoch": 1,
+      "loss": 0.35311908256716845,
+      "steps": 205
+    },
+    {
+      "epoch": 2,
+      "loss": 0.10176434400604992,
+      "steps": 205
+    },
+    {
+      "epoch": 3,
+      "rho": 0.05,
+      "loss": 0.014509696495242235,
+      "steps": 205
+    }
+  ]
+}

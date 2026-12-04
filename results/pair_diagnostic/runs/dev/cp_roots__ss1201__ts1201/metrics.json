@@ -1,0 +1,13 @@
+{
+  "runid": "cp_roots__ss1201__ts1201",
+  "selection_sha256": "f1de63801046bee12f84d293de17b1cb86f6e3700619cc67c46b10f3db67b241",
+  "checkpoint_sha256": "5f0642ee8d96cb0eb6792ce46e18de4fd9fa75b59838164eab67bd30592cfa38",
+  "data_sha256": "c9086d0a4003745ae1bf0da0a68f05bff125a543c62fa4470873daf87332d325",
+  "n": 46,
+  "root_accuracy": 0.782608695652174,
+  "opposite_accuracy": 0.717391304347826,
+  "same_accuracy": 0.7391304347826086,
+  "opposite_pair_both_correct": 0.5,
+  "same_pair_both_correct": 0.6956521739130435,
+  "seconds": 0.995819091796875
+}

@@ -1,0 +1,290 @@
+{
+  "baseline": "roots",
+  "seeds": [
+    1103,
+    1201,
+    1301,
+    1401,
+    1501
+  ],
+  "primary": "sst",
+  "plan_sha256": "288253f612fad564067a8f44c6c775bd391b7617cbc65b04c1aa254ab275eb84",
+  "train_environments": [
+    {
+      "device": "mps",
+      "torch": "2.15.0",
+      "transformers": "4.57.1",
+      "model_revision": "8949b909ec900327062f0ebf497f51aef5e6f0c8"
+    }
+  ],
+  "evaluation_devices": [
+    "mps"
+  ],
+  "overlap": {
+    "exact_ids": [],
+    "shared_8gram_ids": [
+      664,
+      1022,
+      1504
+    ],
+    "removed_ids": [
+      664,
+      1022,
+      1504
+    ]
+  },
+  "datasets": {
+    "sst": {
+      "methods": {
+        "roots": {
+          "mean_accuracy": 0.9429983525535419,
+          "sd_accuracy": 0.0008145193286211325,
+          "mean_macro_f1": 0.9429886104647061,
+          "n_eval": 1821
+        },
+        "matched_fragments": {
+          "mean_accuracy": 0.9422295442064799,
+          "sd_accuracy": 0.002783919133582977,
+          "mean_macro_f1": 0.9422172082173997,
+          "n_eval": 1821
+        },
+        "strong_fragments": {
+          "mean_accuracy": 0.9421197144426138,
+          "sd_accuracy": 0.002148007382274373,
+          "mean_macro_f1": 0.9421055119340321,
+          "n_eval": 1821
+        }
+      },
+      "comparisons": [
+        {
+          "method": "strong_fragments",
+          "control": "roots",
+          "mean_delta_accuracy": -0.0008786381109280761,
+          "seed_t_interval_95": [
+            -0.0037554015086905344,
+            0.0019981252868343817
+          ],
+          "wins": 2,
+          "ties": 1,
+          "losses": 2,
+          "delta_by_seed": {
+            "1103": 0.0005491488193301031,
+            "1201": -0.0027457440966502933,
+            "1301": -0.0038440417353102774,
+            "1401": 0.0,
+            "1501": 0.0016474464579900872
+          }
+        },
+        {
+          "method": "matched_fragments",
+          "control": "roots",
+          "mean_delta_accuracy": -0.0007688083470620777,
+          "seed_t_interval_95": [
+            -0.004396140796222012,
+            0.0028585241020978565
+          ],
+          "wins": 2,
+          "ties": 0,
+          "losses": 3,
+          "delta_by_seed": {
+            "1103": 0.0010982976386600951,
+            "1201": -0.0027457440966502933,
+            "1301": -0.0016474464579900872,
+            "1401": -0.0038440417353102774,
+            "1501": 0.0032948929159801743
+          }
+        },
+        {
+          "method": "strong_fragments",
+          "control": "matched_fragments",
+          "mean_delta_accuracy": -0.0001098297638659984,
+          "seed_t_interval_95": [
+            -0.0030584235535745137,
+            0.002838764025842517
+          ],
+          "wins": 1,
+          "ties": 1,
+          "losses": 3,
+          "delta_by_seed": {
+            "1103": -0.000549148819329992,
+            "1201": 0.0,
+            "1301": -0.0021965952773201902,
+            "1401": 0.0038440417353102774,
+            "1501": -0.0016474464579900872
+          }
+        }
+      ],
+      "top_mean_methods": [
+        "roots"
+      ]
+    },
+    "sst_clean": {
+      "methods": {
+        "roots": {
+          "mean_accuracy": 0.9429042904290428,
+          "sd_accuracy": 0.0008158634199224976,
+          "mean_macro_f1": 0.942895282673096,
+          "n_eval": 1818
+        },
+        "matched_fragments": {
+          "mean_accuracy": 0.9421342134213422,
+          "sd_accuracy": 0.002788513059545994,
+          "mean_macro_f1": 0.9421226998513876,
+          "n_eval": 1818
+        },
+        "strong_fragments": {
+          "mean_accuracy": 0.942024202420242,
+          "sd_accuracy": 0.002151551948911777,
+          "mean_macro_f1": 0.942010896191068,
+          "n_eval": 1818
+        }
+      },
+      "comparisons": [
+        {
+          "method": "strong_fragments",
+          "control": "roots",
+          "mean_delta_accuracy": -0.0008800880088009055,
+          "seed_t_interval_95": [
+            -0.0037615985408830824,
+            0.0020014225232812713
+          ],
+          "wins": 2,
+          "ties": 1,
+          "losses": 2,
+          "delta_by_seed": {
+            "1103": 0.0005500550055005382,
+            "1201": -0.002750275027502802,
+            "1301": -0.0038503850385038785,
+            "1401": 0.0,
+            "1501": 0.0016501650165016146
+          }
+        },
+        {
+          "method": "matched_fragments",
+          "control": "roots",
+          "mean_delta_accuracy": -0.0007700770077007979,
+          "seed_t_interval_95": [
+            -0.004403395153971537,
+            0.0028632411385699414
+          ],
+          "wins": 2,
+          "ties": 0,
+          "losses": 3,
+          "delta_by_seed": {
+            "1103": 0.0011001100110010764,
+            "1201": -0.002750275027502802,
+            "1301": -0.0016501650165016146,
+            "1401": -0.0038503850385038785,
+            "1501": 0.0033003300330032292
+          }
+        },
+        {
+          "method": "strong_fragments",
+          "control": "matched_fragments",
+          "mean_delta_accuracy": -0.00011001100110010764,
+          "seed_t_interval_95": [
+            -0.0030634704571282922,
+            0.002843448454928077
+          ],
+          "wins": 1,
+          "ties": 1,
+          "losses": 3,
+          "delta_by_seed": {
+            "1103": -0.0005500550055005382,
+            "1201": 0.0,
+            "1301": -0.002200220022002264,
+            "1401": 0.0038503850385038785,
+            "1501": -0.0016501650165016146
+          }
+        }
+      ],
+      "top_mean_methods": [
+        "roots"
+      ]
+    },
+    "glue": {
+      "methods": {
+        "roots": {
+          "mean_accuracy": 0.9401376146788991,
+          "sd_accuracy": 0.006507459155555537,
+          "mean_macro_f1": 0.9401140689991697,
+          "n_eval": 872
+        },
+        "matched_fragments": {
+          "mean_accuracy": 0.9392201834862386,
+          "sd_accuracy": 0.003888950678397497,
+          "mean_macro_f1": 0.9391944056695806,
+          "n_eval": 872
+        },
+        "strong_fragments": {
+          "mean_accuracy": 0.9431192660550458,
+          "sd_accuracy": 0.002378032265289861,
+          "mean_macro_f1": 0.9431036512118676,
+          "n_eval": 872
+        }
+      },
+      "comparisons": [
+        {
+          "method": "strong_fragments",
+          "control": "roots",
+          "mean_delta_accuracy": 0.0029816513761467657,
+          "seed_t_interval_95": [
+            -0.005830602309914712,
+            0.011793905062208242
+          ],
+          "wins": 3,
+          "ties": 0,
+          "losses": 2,
+          "delta_by_seed": {
+            "1103": 0.004587155963302725,
+            "1201": 0.005733944954128378,
+            "1301": 0.012614678899082521,
+            "1401": -0.004587155963302725,
+            "1501": -0.0034403669724770714
+          }
+        },
+        {
+          "method": "matched_fragments",
+          "control": "roots",
+          "mean_delta_accuracy": -0.000917431192660545,
+          "seed_t_interval_95": [
+            -0.0069080851973879,
+            0.005073222812066809
+          ],
+          "wins": 2,
+          "ties": 0,
+          "losses": 3,
+          "delta_by_seed": {
+            "1103": 0.002293577981651418,
+            "1201": 0.004587155963302725,
+            "1301": -0.0011467889908256534,
+            "1401": -0.008027522935779796,
+            "1501": -0.002293577981651418
+          }
+        },
+        {
+          "method": "strong_fragments",
+          "control": "matched_fragments",
+          "mean_delta_accuracy": 0.0038990825688073106,
+          "seed_t_interval_95": [
+            -0.0032631408563265686,
+            0.01106130599394119
+          ],
+          "wins": 4,
+          "ties": 0,
+          "losses": 1,
+          "delta_by_seed": {
+            "1103": 0.002293577981651307,
+            "1201": 0.0011467889908256534,
+            "1301": 0.013761467889908174,
+            "1401": 0.0034403669724770714,
+            "1501": -0.0011467889908256534
+          }
+        }
+      ],
+      "top_mean_methods": [
+        "strong_fragments"
+      ]
+    }
+  }
+}

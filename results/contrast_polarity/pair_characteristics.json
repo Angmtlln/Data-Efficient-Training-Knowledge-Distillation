@@ -1,0 +1,26 @@
+{
+  "groups": {
+    "root": {
+      "n": 62,
+      "mean_words": 23.93548387096774,
+      "mean_tokens": 31.20967741935484,
+      "negation_marker_count": 42,
+      "contrast_marker_count": 37
+    },
+    "opposite": {
+      "n": 62,
+      "mean_words": 14.870967741935484,
+      "mean_tokens": 20.887096774193548,
+      "negation_marker_count": 15,
+      "contrast_marker_count": 0
+    },
+    "same": {
+      "n": 62,
+      "mean_words": 20.225806451612904,
+      "mean_tokens": 27.048387096774192,
+      "negation_marker_count": 41,
+      "contrast_marker_count": 33
+    }
+  },
+  "caveat": "Marker counts are literal lexical heuristics, not semantic annotations."
+}

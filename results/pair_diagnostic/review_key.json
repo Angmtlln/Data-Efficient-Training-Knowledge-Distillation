@@ -1,0 +1,545 @@
+{
+  "seed": 20261127,
+  "entries": [
+    {
+      "id": "R001",
+      "tree_id": 962,
+      "role": "same",
+      "sst_label": 1
+    },
+    {
+      "id": "R002",
+      "tree_id": 1004,
+      "role": "same",
+      "sst_label": 1
+    },
+    {
+      "id": "R003",
+      "tree_id": 124,
+      "role": "opposite",
+      "sst_label": 0
+    },
+    {
+      "id": "R004",
+      "tree_id": 1888,
+      "role": "same",
+      "sst_label": 0
+    },
+    {
+      "id": "R005",
+      "tree_id": 510,
+      "role": "root",
+      "sst_label": 1
+    },
+    {
+      "id": "R006",
+      "tree_id": 336,
+      "role": "opposite",
+      "sst_label": 1
+    },
+    {
+      "id": "R007",
+      "tree_id": 1573,
+      "role": "same",
+      "sst_label": 0
+    },
+    {
+      "id": "R008",
+      "tree_id": 829,
+      "role": "root",
+      "sst_label": 1
+    },
+    {
+      "id": "R009",
+      "tree_id": 971,
+      "role": "root",
+      "sst_label": 1
+    },
+    {
+      "id": "R010",
+      "tree_id": 1673,
+      "role": "opposite",
+      "sst_label": 1
+    },
+    {
+      "id": "R011",
+      "tree_id": 249,
+      "role": "same",
+      "sst_label": 1
+    },
+    {
+      "id": "R012",
+      "tree_id": 249,
+      "role": "root",
+      "sst_label": 1
+    },
+    {
+      "id": "R013",
+      "tree_id": 1278,
+      "role": "root",
+      "sst_label": 0
+    },
+    {
+      "id": "R014",
+      "tree_id": 1278,
+      "role": "same",
+      "sst_label": 0
+    },
+    {
+      "id": "R015",
+      "tree_id": 659,
+      "role": "root",
+      "sst_label": 0
+    },
+    {
+      "id": "R016",
+      "tree_id": 1888,
+      "role": "opposite",
+      "sst_label": 1
+    },
+    {
+      "id": "R017",
+      "tree_id": 1573,
+      "role": "opposite",
+      "sst_label": 1
+    },
+    {
+      "id": "R018",
+      "tree_id": 829,
+      "role": "same",
+      "sst_label": 1
+    },
+    {
+      "id": "R019",
+      "tree_id": 2079,
+      "role": "root",
+      "sst_label": 0
+    },
+    {
+      "id": "R020",
+      "tree_id": 1004,
+      "role": "opposite",
+      "sst_label": 0
+    },
+    {
+      "id": "R021",
+      "tree_id": 1038,
+      "role": "root",
+      "sst_label": 0
+    },
+    {
+      "id": "R022",
+      "tree_id": 2079,
+      "role": "opposite",
+      "sst_label": 1
+    },
+    {
+      "id": "R023",
+      "tree_id": 1673,
+      "role": "root",
+      "sst_label": 0
+    },
+    {
+      "id": "R024",
+      "tree_id": 1493,
+      "role": "same",
+      "sst_label": 0
+    },
+    {
+      "id": "R025",
+      "tree_id": 1278,
+      "role": "opposite",
+      "sst_label": 1
+    },
+    {
+      "id": "R026",
+      "tree_id": 1903,
+      "role": "root",
+      "sst_label": 0
+    },
+    {
+      "id": "R027",
+      "tree_id": 971,
+      "role": "same",
+      "sst_label": 1
+    },
+    {
+      "id": "R028",
+      "tree_id": 962,
+      "role": "root",
+      "sst_label": 1
+    },
+    {
+      "id": "R029",
+      "tree_id": 1888,
+      "role": "root",
+      "sst_label": 0
+    },
+    {
+      "id": "R030",
+      "tree_id": 661,
+      "role": "opposite",
+      "sst_label": 0
+    },
+    {
+      "id": "R031",
+      "tree_id": 1532,
+      "role": "root",
+      "sst_label": 0
+    },
+    {
+      "id": "R032",
+      "tree_id": 1038,
+      "role": "same",
+      "sst_label": 0
+    },
+    {
+      "id": "R033",
+      "tree_id": 1503,
+      "role": "root",
+      "sst_label": 0
+    },
+    {
+      "id": "R034",
+      "tree_id": 1493,
+      "role": "opposite",
+      "sst_label": 1
+    },
+    {
+      "id": "R035",
+      "tree_id": 2079,
+      "role": "same",
+      "sst_label": 0
+    },
+    {
+      "id": "R036",
+      "tree_id": 1532,
+      "role": "same",
+      "sst_label": 0
+    },
+    {
+      "id": "R037",
+      "tree_id": 659,
+      "role": "same",
+      "sst_label": 0
+    },
+    {
+      "id": "R038",
+      "tree_id": 971,
+      "role": "opposite",
+      "sst_label": 0
+    },
+    {
+      "id": "R039",
+      "tree_id": 124,
+      "role": "same",
+      "sst_label": 1
+    },
+    {
+      "id": "R040",
+      "tree_id": 1856,
+      "role": "same",
+      "sst_label": 0
+    },
+    {
+      "id": "R041",
+      "tree_id": 1673,
+      "role": "same",
+      "sst_label": 0
+    },
+    {
+      "id": "R042",
+      "tree_id": 152,
+      "role": "root",
+      "sst_label": 0
+    },
+    {
+      "id": "R043",
+      "tree_id": 650,
+      "role": "root",
+      "sst_label": 1
+    },
+    {
+      "id": "R044",
+      "tree_id": 650,
+      "role": "opposite",
+      "sst_label": 0
+    },
+    {
+      "id": "R045",
+      "tree_id": 1573,
+      "role": "root",
+      "sst_label": 0
+    },
+    {
+      "id": "R046",
+      "tree_id": 962,
+      "role": "opposite",
+      "sst_label": 0
+    },
+    {
+      "id": "R047",
+      "tree_id": 1503,
+      "role": "opposite",
+      "sst_label": 1
+    },
+    {
+      "id": "R048",
+      "tree_id": 336,
+      "role": "root",
+      "sst_label": 0
+    },
+    {
+      "id": "R049",
+      "tree_id": 1780,
+      "role": "same",
+      "sst_label": 0
+    },
+    {
+      "id": "R050",
+      "tree_id": 667,
+      "role": "root",
+      "sst_label": 1
+    },
+    {
+      "id": "R051",
+      "tree_id": 152,
+      "role": "same",
+      "sst_label": 0
+    },
+    {
+      "id": "R052",
+      "tree_id": 2115,
+      "role": "same",
+      "sst_label": 0
+    },
+    {
+      "id": "R053",
+      "tree_id": 661,
+      "role": "same",
+      "sst_label": 1
+    },
+    {
+      "id": "R054",
+      "tree_id": 2115,
+      "role": "root",
+      "sst_label": 0
+    },
+    {
+      "id": "R055",
+      "tree_id": 152,
+      "role": "opposite",
+      "sst_label": 1
+    },
+    {
+      "id": "R056",
+      "tree_id": 1977,
+      "role": "same",
+      "sst_label": 0
+    },
+    {
+      "id": "R057",
+      "tree_id": 1977,
+      "role": "opposite",
+      "sst_label": 1
+    },
+    {
+      "id": "R058",
+      "tree_id": 1110,
+      "role": "opposite",
+      "sst_label": 1
+    },
+    {
+      "id": "R059",
+      "tree_id": 1038,
+      "role": "opposite",
+      "sst_label": 1
+    },
+    {
+      "id": "R060",
+      "tree_id": 995,
+      "role": "opposite",
+      "sst_label": 0
+    },
+    {
+      "id": "R061",
+      "tree_id": 1903,
+      "role": "same",
+      "sst_label": 0
+    },
+    {
+      "id": "R062",
+      "tree_id": 2115,
+      "role": "opposite",
+      "sst_label": 1
+    },
+    {
+      "id": "R063",
+      "tree_id": 667,
+      "role": "same",
+      "sst_label": 1
+    },
+    {
+      "id": "R064",
+      "tree_id": 1856,
+      "role": "root",
+      "sst_label": 0
+    },
+    {
+      "id": "R065",
+      "tree_id": 1780,
+      "role": "root",
+      "sst_label": 0
+    },
+    {
+      "id": "R066",
+      "tree_id": 510,
+      "role": "opposite",
+      "sst_label": 0
+    },
+    {
+      "id": "R067",
+      "tree_id": 1780,
+      "role": "opposite",
+      "sst_label": 1
+    },
+    {
+      "id": "R068",
+      "tree_id": 1263,
+      "role": "root",
+      "sst_label": 0
+    },
+    {
+      "id": "R069",
+      "tree_id": 1856,
+      "role": "opposite",
+      "sst_label": 1
+    },
+    {
+      "id": "R070",
+      "tree_id": 661,
+      "role": "root",
+      "sst_label": 1
+    },
+    {
+      "id": "R071",
+      "tree_id": 1977,
+      "role": "root",
+      "sst_label": 0
+    },
+    {
+      "id": "R072",
+      "tree_id": 659,
+      "role": "opposite",
+      "sst_label": 1
+    },
+    {
+      "id": "R073",
+      "tree_id": 650,
+      "role": "same",
+      "sst_label": 1
+    },
+    {
+      "id": "R074",
+      "tree_id": 1503,
+      "role": "same",
+      "sst_label": 0
+    },
+    {
+      "id": "R075",
+      "tree_id": 249,
+      "role": "opposite",
+      "sst_label": 0
+    },
+    {
+      "id": "R076",
+      "tree_id": 1110,
+      "role": "root",
+      "sst_label": 0
+    },
+    {
+      "id": "R077",
+      "tree_id": 667,
+      "role": "opposite",
+      "sst_label": 0
+    },
+    {
+      "id": "R078",
+      "tree_id": 995,
+      "role": "same",
+      "sst_label": 1
+    },
+    {
+      "id": "R079",
+      "tree_id": 829,
+      "role": "opposite",
+      "sst_label": 0
+    },
+    {
+      "id": "R080",
+      "tree_id": 1004,
+      "role": "root",
+      "sst_label": 1
+    },
+    {
+      "id": "R081",
+      "tree_id": 336,
+      "role": "same",
+      "sst_label": 0
+    },
+    {
+      "id": "R082",
+      "tree_id": 995,
+      "role": "root",
+      "sst_label": 1
+    },
+    {
+      "id": "R083",
+      "tree_id": 1110,
+      "role": "same",
+      "sst_label": 0
+    },
+    {
+      "id": "R084",
+      "tree_id": 1263,
+      "role": "opposite",
+      "sst_label": 1
+    },
+    {
+      "id": "R085",
+      "tree_id": 1532,
+      "role": "opposite",
+      "sst_label": 1
+    },
+    {
+      "id": "R086",
+      "tree_id": 1903,
+      "role": "opposite",
+      "sst_label": 1
+    },
+    {
+      "id": "R087",
+      "tree_id": 124,
+      "role": "root",
+      "sst_label": 1
+    },
+    {
+      "id": "R088",
+      "tree_id": 510,
+      "role": "same",
+      "sst_label": 1
+    },
+    {
+      "id": "R089",
+      "tree_id": 1493,
+      "role": "root",
+      "sst_label": 0
+    },
+    {
+      "id": "R090",
+      "tree_id": 1263,
+      "role": "same",
+      "sst_label": 0
+    }
+  ]
+}
