@@ -1,27 +1,164 @@
 """Build an evidence-linked Russian report and per-method cards from verified tables."""
-import argparse,json,html
+
+import argparse
+import html
 from pathlib import Path
+
 import pandas as pd
 
-DETAILS={
-'random':('Контроль','Стратифицированный случайный отбор из полного pool.','92.43% — контроль первой части, не универсальный baseline всех групп.','Повторять вместе с улучшенными методами на новых seed; не интерпретировать как исследовательский вклад.'),
-'lexical_diversity':('Оставить','Доля уникальных слов внутри одного текста; это не разнообразие набора.','Средняя длина 6.41 слова против 9.28 у random. Выигрыш +0.23 п.п. создается главным образом seed 42; в двух других повторах хуже контроля.','Не развивать как отдельное направление: слабый сигнал и смешение с длиной, уже исследованной коллегой.'),
-'rare_words':('Оставить','Среднее 1/document-frequency по словам, top внутри классов.','Один и тот же набор во всех seed, медиана длины 2 слова; средняя accuracy ниже random на 1.19 п.п., большой разброс обучения.','Сохранить как отрицательный результат лексической редкости. Улучшение через длину/фильтрацию будет пересекаться с работой коллеги.'),
-'dedup_exact':('Оставить','Убрать точные повторения, затем случайно выбрать строки.','В pool всего 347 повторных строк (0.53%); у каждого random-поднабора лишь 2 повторных текста. Эффект +0.04 п.п. практически нулевой.','Оставить как техническую проверку, новых GPU-прогонов ради этой эвристики не нужно.'),
-'heldout_forgetting':('Повторить: приоритет 1','3-fold TF-IDF + SGD, число correct→incorrect на исключенных из обучения строках за 8 проходов.','Лучше random во всех трех seed: +0.57, +1.03, +0.57 п.п. Ненулевой счетчик лишь у 878–951 строк; 5583–5656 выбранных строк имеют нулевой score и добираются случайно.','Проверить дозировку сигнала (0, 5%, 10%, все доступные forgetting-строки) при 6534 строках; контролировать класс и длину, фиксировать общий фон, использовать новые seed. Это гипотеза о полезной небольшой добавке нестабильных примеров, а не о полностью умном top-10%.'),
-'skill_random':('Контроль','Random из eligible pool с исключением 4096 proxy-train и 512 reference строк.','93.00% — контроль только семейства навыков. Исключенные 4608 строк и другой генератор поднабора меняют baseline.','Обязателен при каждом повторе skill-методов на том же eligible pool.'),
-'negation_keyword':('Переработать как контроль','Приоритет всем строкам с not/never/no/нетипографским n\'t внутри классовых квот.','68.52% набора содержат маркер. Для label=0 доля 100%, для label=1 — 43.57%. Общая accuracy падает на 6.54 п.п.; даже срез отрицаний хуже random.','Не повторять hard top-k. Для мягкого обогащения ограничить долю маркеров отдельно в каждом классе и сохранить немаркерный фон; это контроль для embedding-метода.'),
-'negation_embedding':('Повторить: приоритет 3','Близость MiniLM-эмбеддинга к среднему reference с маркерами отрицания.','Общая accuracy -0.31 п.п., но срез отрицаний 92.68% против 91.06% у skill_random (+1.63 п.п.); всего 164 тестовых строки. Средняя длина 14.46 слова — возможное смешение с длиной.','Проверить смесь 25% целевого отбора + 75% random, quotas по class×length; обязательно random с тем же профилем длины и keyword-контроль. Положительный срез — повод для проверки, не доказанный навык.'),
-'contrast_keyword':('Оставить как контроль','Приоритет but/although/however/yet; остальное случайно.','Доля маркеров увеличена до 39.73%, но общей пользы нет: -0.19 п.п.; на срезе лишь +0.28 п.п.','Самостоятельно не расширять; использовать только контроль, если вернемся к целевому контрасту.'),
-'contrast_embedding':('Отложить','Близость к среднему reference с маркерами контраста.','Общая accuracy ниже skill_random во всех seed (-0.99 п.п. в среднем). На контрастном срезе +1.10 п.п., только 121 строка.','Не приоритет: более слабый компромисс, чем у negation_embedding. Можно оставить отрицательным результатом глобального top-k.'),
-'negation_gradient':('Переработать: приоритет 2','Скалярное произведение градиента линейной головы MiniLM с усредненным градиентом reference отрицаний, включая bias.','Проекция h·g_ref,w + g_ref,b отрицательна на всем eligible pool. Выбраны только правильно распознанные proxy отрицательные примеры и только ошибочно распознанные положительные. Это классово-асимметричный difficulty sampling.','Проверить диагностику калибровки и bias; отдельно аблировать bias и центрирование градиентов по классам. GPU запускать только после pool-only проверки: score не должен сводиться к ±loss и разрушать распределение трудности. Старую формулу не повторять без изменений.'),
-'contrast_gradient':('Переработать в общем семействе','Та же формула, reference контраста.','Проекция положительна везде; выбраны 100% proxy-ошибок среди label=0 и 0% среди label=1. -15.86 п.п. общей accuracy.','Не отдельный большой sweep. Использовать как один диагностический контраст при исправлении общей формулы.'),
-'negation_randomref_gradient':('Сохранить как абляцию','Тот же proxy и формула, reference случайный, matched по классу и длине.','Провал сохраняется без skill-reference: -12.61 п.п. Проекция положительна везде, та же асимметрия трудности.','Обязательный random-reference контроль исправленного градиентного метода; старые результаты не выбрасывать.'),
-'contrast_randomref_gradient':('Сохранить как абляцию','Случайный reference, сопоставленный contrast-reference по классу и бинам длины.','75.65% accuracy и SD 5.29 п.п.; -17.35 п.п. к skill_random. Reference-специфичность не объясняет провал.','Старый метод больше не обучать. Повторять только как контроль новой формулы.'),
-'pair_random':('Контроль','Случайный набор с тем же числом меток каждого класса, что и paired treatment.','92.97%, базовый контроль группы пар. Квоты между seed немного меняются вместе с paired-набором.','Сохранить; не подменять random из других групп.'),
-'pair_matched_random':('Контроль; не объявлять победителем','Весь набор сопоставлен paired-набору по class×word-length-bin и исключает его строки.','93.35% — наивысшее среднее в этой серии, но выигрыш +0.38 п.п. неустойчив: отрицателен в двух seed. Это другой случайный набор, а не доказательство улучшения пары.','Оставить как контроль. Отдельная программа улучшения длины дублировала бы коллегу.'),
-'pair_pairs':('Оставить пилот; вернуться при новых данных','32 непересекающиеся пары с исходными противоположными SST-2 метками и однотокенным отрицанием/отсутствием; остальное random.','64/6534 = 0.98% строк парные. В среднем -0.11 п.п. к pair_random и -0.04 п.п. к broken_pairs; знаки по seed разные. В обучении обычный CE: модель не получает явного pair-loss.','Сначала расширить независимо проверенный банк реальных пар, выделить независимый парный evaluation, зафиксировать filler и сравнить 0/16/32 пар. Без этого не тратить GPU на больше повторов того же слабого воздействия. Pair-loss — отдельное изменение обучения, не чистый эксперимент отбора.'),
-'pair_broken_pairs':('Оставить как ключевую абляцию','Один член каждой пары заменен строкой того же класса и бина длины; общий фон сохранен.','6502 общих строки с paired treatment, меняются только 32. Это самый близкий контроль взаимодополняемости; эффекта текущей дозы не обнаружено.','Сохранить; использовать в будущем парном дизайне с фиксированным фоном и более мощной парной оценкой.')}
+DETAILS = {
+    'random': (
+        'Контроль',
+        'Стратифицированный случайный отбор из полного pool.',
+        '92.43% — контроль первой части, не универсальный baseline всех групп.',
+        'Повторять вместе с улучшенными методами на новых seed; не интерпретировать как '
+        'исследовательский вклад.',
+    ),
+    'lexical_diversity': (
+        'Оставить',
+        'Доля уникальных слов внутри одного текста; это не разнообразие набора.',
+        'Средняя длина 6.41 слова против 9.28 у random. Выигрыш +0.23 п.п. создается главным '
+        'образом seed 42; в двух других повторах хуже контроля.',
+        'Не развивать как отдельное направление: слабый сигнал и смешение с длиной, уже '
+        'исследованной коллегой.',
+    ),
+    'rare_words': (
+        'Оставить',
+        'Среднее 1/document-frequency по словам, top внутри классов.',
+        'Один и тот же набор во всех seed, медиана длины 2 слова; средняя accuracy ниже random на'
+        ' 1.19 п.п., большой разброс обучения.',
+        'Сохранить как отрицательный результат лексической редкости. Улучшение через '
+        'длину/фильтрацию будет пересекаться с работой коллеги.',
+    ),
+    'dedup_exact': (
+        'Оставить',
+        'Убрать точные повторения, затем случайно выбрать строки.',
+        'В pool всего 347 повторных строк (0.53%); у каждого random-поднабора лишь 2 повторных '
+        'текста. Эффект +0.04 п.п. практически нулевой.',
+        'Оставить как техническую проверку, новых GPU-прогонов ради этой эвристики не нужно.',
+    ),
+    'heldout_forgetting': (
+        'Повторить: приоритет 1',
+        '3-fold TF-IDF + SGD, число correct→incorrect на исключенных из обучения строках за 8 '
+        'проходов.',
+        'Лучше random во всех трех seed: +0.57, +1.03, +0.57 п.п. Ненулевой счетчик лишь у '
+        '878–951 строк; 5583–5656 выбранных строк имеют нулевой score и добираются случайно.',
+        'Проверить дозировку сигнала (0, 5%, 10%, все доступные forgetting-строки) при 6534 '
+        'строках; контролировать класс и длину, фиксировать общий фон, использовать новые seed. '
+        'Это гипотеза о полезной небольшой добавке нестабильных примеров, а не о полностью умном '
+        'top-10%.',
+    ),
+    'skill_random': (
+        'Контроль',
+        'Random из eligible pool с исключением 4096 proxy-train и 512 reference строк.',
+        '93.00% — контроль только семейства навыков. Исключенные 4608 строк и другой генератор '
+        'поднабора меняют baseline.',
+        'Обязателен при каждом повторе skill-методов на том же eligible pool.',
+    ),
+    'negation_keyword': (
+        'Переработать как контроль',
+        "Приоритет всем строкам с not/never/no/нетипографским n't внутри классовых квот.",
+        '68.52% набора содержат маркер. Для label=0 доля 100%, для label=1 — 43.57%. Общая '
+        'accuracy падает на 6.54 п.п.; даже срез отрицаний хуже random.',
+        'Не повторять hard top-k. Для мягкого обогащения ограничить долю маркеров отдельно в '
+        'каждом классе и сохранить немаркерный фон; это контроль для embedding-метода.',
+    ),
+    'negation_embedding': (
+        'Повторить: приоритет 3',
+        'Близость MiniLM-эмбеддинга к среднему reference с маркерами отрицания.',
+        'Общая accuracy -0.31 п.п., но срез отрицаний 92.68% против 91.06% у skill_random (+1.63 '
+        'п.п.); всего 164 тестовых строки. Средняя длина 14.46 слова — возможное смешение с '
+        'длиной.',
+        'Проверить смесь 25% целевого отбора + 75% random, quotas по class×length; обязательно '
+        'random с тем же профилем длины и keyword-контроль. Положительный срез — повод для '
+        'проверки, не доказанный навык.',
+    ),
+    'contrast_keyword': (
+        'Оставить как контроль',
+        'Приоритет but/although/however/yet; остальное случайно.',
+        'Доля маркеров увеличена до 39.73%, но общей пользы нет: -0.19 п.п.; на срезе лишь +0.28 '
+        'п.п.',
+        'Самостоятельно не расширять; использовать только контроль, если вернемся к целевому '
+        'контрасту.',
+    ),
+    'contrast_embedding': (
+        'Отложить',
+        'Близость к среднему reference с маркерами контраста.',
+        'Общая accuracy ниже skill_random во всех seed (-0.99 п.п. в среднем). На контрастном '
+        'срезе +1.10 п.п., только 121 строка.',
+        'Не приоритет: более слабый компромисс, чем у negation_embedding. Можно оставить '
+        'отрицательным результатом глобального top-k.',
+    ),
+    'negation_gradient': (
+        'Переработать: приоритет 2',
+        'Скалярное произведение градиента линейной головы MiniLM с усредненным градиентом '
+        'reference отрицаний, включая bias.',
+        'Проекция h·g_ref,w + g_ref,b отрицательна на всем eligible pool. Выбраны только '
+        'правильно распознанные proxy отрицательные примеры и только ошибочно распознанные '
+        'положительные. Это классово-асимметричный difficulty sampling.',
+        'Проверить диагностику калибровки и bias; отдельно аблировать bias и центрирование '
+        'градиентов по классам. GPU запускать только после pool-only проверки: score не должен '
+        'сводиться к ±loss и разрушать распределение трудности. Старую формулу не повторять без '
+        'изменений.',
+    ),
+    'contrast_gradient': (
+        'Переработать в общем семействе',
+        'Та же формула, reference контраста.',
+        'Проекция положительна везде; выбраны 100% proxy-ошибок среди label=0 и 0% среди label=1.'
+        ' -15.86 п.п. общей accuracy.',
+        'Не отдельный большой sweep. Использовать как один диагностический контраст при '
+        'исправлении общей формулы.',
+    ),
+    'negation_randomref_gradient': (
+        'Сохранить как абляцию',
+        'Тот же proxy и формула, reference случайный, matched по классу и длине.',
+        'Провал сохраняется без skill-reference: -12.61 п.п. Проекция положительна везде, та же '
+        'асимметрия трудности.',
+        'Обязательный random-reference контроль исправленного градиентного метода; старые '
+        'результаты не выбрасывать.',
+    ),
+    'contrast_randomref_gradient': (
+        'Сохранить как абляцию',
+        'Случайный reference, сопоставленный contrast-reference по классу и бинам длины.',
+        '75.65% accuracy и SD 5.29 п.п.; -17.35 п.п. к skill_random. Reference-специфичность не '
+        'объясняет провал.',
+        'Старый метод больше не обучать. Повторять только как контроль новой формулы.',
+    ),
+    'pair_random': (
+        'Контроль',
+        'Случайный набор с тем же числом меток каждого класса, что и paired treatment.',
+        '92.97%, базовый контроль группы пар. Квоты между seed немного меняются вместе с '
+        'paired-набором.',
+        'Сохранить; не подменять random из других групп.',
+    ),
+    'pair_matched_random': (
+        'Контроль; не объявлять победителем',
+        'Весь набор сопоставлен paired-набору по class×word-length-bin и исключает его строки.',
+        '93.35% — наивысшее среднее в этой серии, но выигрыш +0.38 п.п. неустойчив: отрицателен в'
+        ' двух seed. Это другой случайный набор, а не доказательство улучшения пары.',
+        'Оставить как контроль. Отдельная программа улучшения длины дублировала бы коллегу.',
+    ),
+    'pair_pairs': (
+        'Оставить пилот; вернуться при новых данных',
+        '32 непересекающиеся пары с исходными противоположными SST-2 метками и однотокенным '
+        'отрицанием/отсутствием; остальное random.',
+        '64/6534 = 0.98% строк парные. В среднем -0.11 п.п. к pair_random и -0.04 п.п. к '
+        'broken_pairs; знаки по seed разные. В обучении обычный CE: модель не получает явного '
+        'pair-loss.',
+        'Сначала расширить независимо проверенный банк реальных пар, выделить независимый парный '
+        'evaluation, зафиксировать filler и сравнить 0/16/32 пар. Без этого не тратить GPU на '
+        'больше повторов того же слабого воздействия. Pair-loss — отдельное изменение обучения, '
+        'не чистый эксперимент отбора.',
+    ),
+    'pair_broken_pairs': (
+        'Оставить как ключевую абляцию',
+        'Один член каждой пары заменен строкой того же класса и бина длины; общий фон сохранен.',
+        '6502 общих строки с paired treatment, меняются только 32. Это самый близкий контроль '
+        'взаимодополняемости; эффекта текущей дозы не обнаружено.',
+        'Сохранить; использовать в будущем парном дизайне с фиксированным фоном и более мощной '
+        'парной оценкой.',
+    ),
+}
 
 INTRO='''# Разбор всех экспериментов: data-efficient ModernBERT
 
@@ -101,51 +238,107 @@ FINDINGS='''## Почему не сработали градиенты: пров
 Следующие запуски в этом пакете **не выполнены**. Новые GPU-расходы не запускались. Сначала выбрать приоритеты и зафиксировать критерии; не смешивать новые результаты со старой серией.
 '''
 
-def table(df):
-    return '| '+' | '.join(df.columns)+' |\n|'+'|'.join(['---']*len(df.columns))+'|\n'+'\n'.join('| '+' | '.join(str(x) for x in row)+' |' for row in df.itertuples(index=False,name=None))+'\n'
 
-def main():
-    p=argparse.ArgumentParser();p.add_argument('--results',type=Path,required=True);a=p.parse_args();r=a.results
-    s=pd.read_csv(r/'analysis/summary.csv');runs=pd.read_csv(r/'analysis/runs.csv');audit=pd.read_csv(r/'analysis/selection_audit.csv')
-    cards=r/'methods';cards.mkdir(exist_ok=True);sections=[];htmlparts=['<meta charset="utf-8"><title>ENN: все эксперименты</title><style>body{max-width:1200px;margin:40px auto;padding:0 24px;font:16px/1.6 system-ui;color:#213547}table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:8px;border-bottom:1px solid #ddd;text-align:left}pre{white-space:pre-wrap;font:inherit}img{max-width:100%}</style>']
-    for part in ['part1','part2']:
-        z=s[s.part==part];t=pd.DataFrame({'Метод':z.name,'Accuracy ± SD':z.apply(lambda x:f'{x.accuracy_pct:.2f} ± {x.sd_pp:.2f}',axis=1),
-           'Macro F1':z.macro_f1_pct.map(lambda x:f'{x:.2f}'),'Δ к контролю, п.п.':z.delta_pp.map(lambda x:f'{x:+.2f}'),
-           'Решение':z.name.map(lambda n:DETAILS[n][0])})
-        sections.append(f'### {part}\n\n'+table(t))
-        htmlparts+=['<h2>'+part+'</h2>',t.to_html(index=False),f'<img src="analysis/{part}_accuracy.png">']
-    for row in s.itertuples():
-        action,description,finding,nextstep=DETAILS[row.name]
-        g=runs[(runs.part==row.part)&(runs.name==row.name)].sort_values('seed')
-        t=g[['seed','accuracy','macro_f1','positive_f1','negation_accuracy','contrast_accuracy','best_val_accuracy']].copy()
-        for c in t.columns[1:]:t[c]=t[c].map(lambda x:f'{100*x:.3f}')
-        card=f'''# {row.name}
+HTML_HEAD = (
+    '<meta charset="utf-8"><title>ENN: все эксперименты</title><style>'
+    'body{max-width:1200px;margin:40px auto;padding:0 24px;font:16px/1.6 system-ui;color:#213547}'
+    'table{border-collapse:collapse;width:100%;font-size:13px}'
+    'td,th{padding:8px;border-bottom:1px solid #ddd;text-align:left}'
+    'pre{white-space:pre-wrap;font:inherit}img{max-width:100%}</style>'
+)
+
+
+def table(frame):
+    header = "| " + " | ".join(frame.columns) + " |"
+    divider = "|" + "|".join(["---"] * len(frame.columns)) + "|"
+    rows = ("| " + " | ".join(map(str, row)) + " |" for row in frame.itertuples(index=False, name=None))
+    return f"{header}\n{divider}\n" + "\n".join(rows) + "\n"
+
+
+def method_card(row, runs, audit):
+    action, description, finding, next_step = DETAILS[row.name]
+    matched_runs = runs[(runs.part == row.part) & (runs.name == row.name)].sort_values("seed")
+    columns = [
+        "seed", "accuracy", "macro_f1", "positive_f1", "negation_accuracy",
+        "contrast_accuracy", "best_val_accuracy",
+    ]
+    metrics = matched_runs[columns].copy()
+    for column in columns[1:]:
+        metrics[column] = metrics[column].map(lambda value: f"{100 * value:.3f}")
+
+    selected = audit[(audit.part == row.part) & (audit.name == row.name)]
+    subset_features = selected.drop(columns=["part", "name"]).round(5)
+    result = (
+        f"Результат: accuracy **{row.accuracy_pct:.3f}% ± {row.sd_pp:.3f} п.п. SD**, "
+        f"macro F1 {row.macro_f1_pct:.3f}%, positive F1 {row.positive_f1_pct:.3f}%. "
+        f"Контроль: `{row.baseline}`, средняя дельта {row.delta_pp:+.3f} п.п. "
+        f"Три seed, различных подвыборок: {row.distinct_subsets}."
+    )
+
+    return f"""# {row.name}
 
 Решение: **{action}**.
 
 Что сделано: {description}
 
-Результат: accuracy **{row.accuracy_pct:.3f}% ± {row.sd_pp:.3f} п.п. SD**, macro F1 {row.macro_f1_pct:.3f}%, positive F1 {row.positive_f1_pct:.3f}%. Контроль: `{row.baseline}`, средняя дельта {row.delta_pp:+.3f} п.п. Три seed, различных подвыборок: {row.distinct_subsets}.
+{result}
 
 {finding}
 
-Следующий шаг: {nextstep}
+Следующий шаг: {next_step}
 
 ## Метрики по seed
 
 Все метрики кроме seed выражены в процентах. Срезы: negation n=164, contrast n=121.
 
-{table(t)}
+{table(metrics)}
 ## Состав выбранных данных
 
-{table(audit[(audit.part==row.part)&(audit.name==row.name)].drop(columns=['part','name']).round(5))}
+{table(subset_features)}
 
 Источник: `raw/{row.part}/runs/`, manifests: `selections/{row.part}/`. Это реальные завершенные запуски; перспективные улучшения в метрики не включены. Три seed и повторное использование test ограничивают уверенность вывода; SD не является доверительным интервалом.
-'''
-        (cards/f'{row.part}_{row.name}.md').write_text(card)
-    text=INTRO+'\n\n'.join(sections)+'\n\n'+FINDINGS+'\n## Карточки каждого метода\n\n'+'\n'.join(f'- [{p.stem}](methods/{p.name})' for p in sorted(cards.glob('*.md')))+'\n'
-    (r/'REPORT.md').write_text(text)
-    # Narrative rendered as text preserves formulas and all caveats without optional markdown dependencies.
-    (r/'index.html').write_text(htmlparts[0]+'<pre>'+html.escape(INTRO)+'</pre>'+''.join(htmlparts[1:])+'<pre>'+html.escape(FINDINGS)+'</pre>')
-    print(r/'REPORT.md')
-if __name__=='__main__':main()
+"""
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--results", type=Path, required=True)
+    root = parser.parse_args().results
+
+    analysis = root / "analysis"
+    summary = pd.read_csv(analysis / "summary.csv")
+    runs = pd.read_csv(analysis / "runs.csv")
+    audit = pd.read_csv(analysis / "selection_audit.csv")
+    cards = root / "methods"
+    cards.mkdir(exist_ok=True)
+    sections, html_tables = [], []
+    for part in ("part1", "part2"):
+        methods = summary[summary.part == part]
+        display = pd.DataFrame({
+            "Метод": methods.name,
+            "Accuracy ± SD": methods.apply(lambda row: f"{row.accuracy_pct:.2f} ± {row.sd_pp:.2f}", axis=1),
+            "Macro F1": methods.macro_f1_pct.map(lambda value: f"{value:.2f}"),
+            "Δ к контролю, п.п.": methods.delta_pp.map(lambda value: f"{value:+.2f}"),
+            "Решение": methods.name.map(lambda name: DETAILS[name][0]),
+        })
+        sections.append(f"### {part}\n\n{table(display)}")
+        html_tables.extend((f"<h2>{part}</h2>", display.to_html(index=False), f'<img src="analysis/{part}_accuracy.png">'))
+
+    for row in summary.itertuples():
+        (cards / f"{row.part}_{row.name}.md").write_text(method_card(row, runs, audit), encoding="utf-8")
+
+    links = "\n".join(f"- [{path.stem}](methods/{path.name})" for path in sorted(cards.glob("*.md")))
+    report = INTRO + "\n\n".join(sections) + "\n\n" + FINDINGS + "\n## Карточки каждого метода\n\n" + links + "\n"
+    report_path = root / "REPORT.md"
+    report_path.write_text(report, encoding="utf-8")
+    # Render the prose as text to preserve mathematical notation without a Markdown dependency.
+    html_report = (
+        HTML_HEAD + f"<pre>{html.escape(INTRO)}</pre>" + "".join(html_tables)
+        + f"<pre>{html.escape(FINDINGS)}</pre>"
+    )
+    (root / "index.html").write_text(html_report, encoding="utf-8")
+    print(report_path)
+
+
+if __name__ == "__main__":
+    main()

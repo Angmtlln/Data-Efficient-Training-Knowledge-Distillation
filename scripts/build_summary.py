@@ -130,6 +130,24 @@ def root_replication_rows():
                      {'mixed_independent': 'roots'})
 
 
+def proxy_summary_rows(path):
+    """Read pandas' two-level aggregation header by name, not column position."""
+    with (ROOT / path).open(encoding='utf-8', newline='') as stream:
+        data = list(csv.reader(stream))
+    if len(data) < 3 or len(data[0]) != len(data[1]) or data[0][0] or data[1][0]:
+        raise ValueError(f'Invalid two-level CSV header in {path}')
+    keys = [f'{metric}_{statistic}' for metric, statistic in zip(data[0][1:], data[1][1:])]
+    required = {'test_acc_mean', 'test_acc_std', 'test_acc_count', 'test_f1_mean'}
+    if len(set(keys)) != len(keys) or not required.issubset(keys):
+        raise ValueError(f'Missing or duplicate aggregation columns in {path}')
+    for line_number, fields in enumerate(data[3:], start=4):
+        if not fields or not fields[0]:
+            continue
+        if len(fields) != len(data[0]):
+            raise ValueError(f'Unexpected column count in {path}:{line_number}')
+        yield {'method': fields[0], **dict(zip(keys, fields[1:]))}
+
+
 def proxy_rows():
     result = []
     for series, path in (
@@ -137,18 +155,12 @@ def proxy_rows():
         ('proxy_svp_round2', 'results/proxy_coresets/svp_round2_analysis/summary.csv'),
         ('proxy_gradient_round3', 'results/proxy_coresets/gradient_round3_analysis/summary.csv'),
     ):
-        with (ROOT / path).open(encoding='utf-8', newline='') as stream:
-            data = list(csv.reader(stream))
-        if data[1][7:10] != ['mean', 'std', 'count'] or data[0][7] != 'test_acc':
-            raise ValueError(f'Unexpected multiheader layout in {path}')
-        for item in data[3:]:
-            if not item or not item[0]:
-                continue
-            method = item[0]
+        for item in proxy_summary_rows(path):
             # Some methods used fixed proxy-selected subsets across target seeds.
             result.append(row(series=series, protocol='proxy selection', eval_split='GLUE validation',
-                              method=method, n_eval=872, n_seeds=item[9], accuracy=number(item[7]),
-                              accuracy_sd=number(item[8]), f1=number(item[10]), f1_type='binary_positive',
+                              method=item['method'], n_eval=872, n_seeds=item['test_acc_count'],
+                              accuracy=number(item['test_acc_mean']), accuracy_sd=number(item['test_acc_std']),
+                              f1=number(item['test_f1_mean']), f1_type='binary_positive',
                               source=path, limitations='Runs can share one proxy and subset; compare within this series.'))
     path = 'results/proxy_coresets/gradient_round4_analysis/summary_from_notebook.csv'
     for item in csv_rows(path):
