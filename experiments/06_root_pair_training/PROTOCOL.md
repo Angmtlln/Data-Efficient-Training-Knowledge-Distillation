@@ -2,10 +2,10 @@
 
 ## Предпосылка
 
-В основной серии отбор целых предложений дал 94.62% на GLUE validation, full — 95.57%. Отдельная серия с контрастными подфразами дала небольшой положительный сигнал на двух завершенных парных сравнениях. Эти результаты мотивируют опыт; контроль здесь обучается заново.
+В отчете Амира отбор целых предложений дал 94.62% на GLUE validation, full — 95.57%. Катя добавила контрастные подфразы к целым предложениям и получила небольшой положительный сигнал на двух завершенных парных сравнениях. Эти результаты мотивируют опыт; контроль здесь обучается заново.
 
-- Основная серия — https://github.com/Angmtlln/Data-Efficient-Training-Knowledge-Distillation/blob/e220944/REPORT.md
-- Серия с 131 подфразой — https://github.com/Angmtlln/Data-Efficient-Training-Knowledge-Distillation/blob/3d010a7/SVP_RESULTS.md
+- Amir: https://github.com/Angmtlln/Data-Efficient-Training-Knowledge-Distillation/blob/Amir_N_experiments/REPORT.md
+- Katya: https://github.com/Angmtlln/Data-Efficient-Training-Knowledge-Distillation/blob/katyaSVP/SVP_RESULTS.md
 - Исходные деревья: Socher et al., 2013, https://aclanthology.org/D13-1170/
 
 Моя гипотеза: небольшая добавка контрастных подфраз полезнее, если модель явно учится различать тональность части и целого. Функция ошибки ниже — предлагаемая адаптация для этого опыта.
