@@ -1,0 +1,85 @@
+{
+  "dynasent_archive_sha256": "33001cf394618aa38f9530c43ca87072b92f5ee609a02afa2d168d25560cedfd",
+  "yelp_test_sha256": "43f89639c05b9a91634c8c972979e074942f59df15f6369ccb81a7f402af1a25",
+  "yelp_subset_sha256": "1d9afdb1090d0b225195f08dd49095c442822482eb9a2101b4842c50f94fc66c",
+  "exact": "Full normalized DynaSent text equals a full normalized Yelp review.",
+  "shared_8gram": "At least one identical contiguous run of eight normalized words.",
+  "full_span_at_least_8_words": "All normalized words of the DynaSent sentence appear verbatim and contiguously in a Yelp review; sentences shorter than eight words are excluded from this diagnostic.",
+  "caveat": "Matching text does not establish a shared source review identity; the Yelp polarity file has no review identifiers.",
+  "rounds": {
+    "round1": {
+      "n_dynasent": 2400,
+      "all_yelp_38000": {
+        "exact": {
+          "dynasent_rows": 0,
+          "yelp_rows": 0,
+          "pairs": 0
+        },
+        "shared_8gram": {
+          "dynasent_rows": 41,
+          "yelp_rows": 57,
+          "pairs": 58
+        },
+        "full_span_at_least_8_words": {
+          "dynasent_rows": 14,
+          "yelp_rows": 19,
+          "pairs": 19
+        }
+      },
+      "fixed_yelp_2000": {
+        "exact": {
+          "dynasent_rows": 0,
+          "yelp_rows": 0,
+          "pairs": 0
+        },
+        "shared_8gram": {
+          "dynasent_rows": 4,
+          "yelp_rows": 4,
+          "pairs": 4
+        },
+        "full_span_at_least_8_words": {
+          "dynasent_rows": 2,
+          "yelp_rows": 2,
+          "pairs": 2
+        }
+      }
+    },
+    "round2": {
+      "n_dynasent": 480,
+      "all_yelp_38000": {
+        "exact": {
+          "dynasent_rows": 0,
+          "yelp_rows": 0,
+          "pairs": 0
+        },
+        "shared_8gram": {
+          "dynasent_rows": 11,
+          "yelp_rows": 21,
+          "pairs": 21
+        },
+        "full_span_at_least_8_words": {
+          "dynasent_rows": 0,
+          "yelp_rows": 0,
+          "pairs": 0
+        }
+      },
+      "fixed_yelp_2000": {
+        "exact": {
+          "dynasent_rows": 0,
+          "yelp_rows": 0,
+          "pairs": 0
+        },
+        "shared_8gram": {
+          "dynasent_rows": 0,
+          "yelp_rows": 0,
+          "pairs": 0
+        },
+        "full_span_at_least_8_words": {
+          "dynasent_rows": 0,
+          "yelp_rows": 0,
+          "pairs": 0
+        }
+      }
+    }
+  }
+}

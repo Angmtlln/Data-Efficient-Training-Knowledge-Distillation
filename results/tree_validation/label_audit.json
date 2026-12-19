@@ -1,0 +1,143 @@
+{
+  "old": {
+    "exact_normalized": {
+      "conflicting_groups": 0,
+      "rows": 0,
+      "examples": []
+    },
+    "words_without_punctuation": {
+      "conflicting_groups": 0,
+      "rows": 0,
+      "examples": []
+    }
+  },
+  "1103": {
+    "exact_normalized": {
+      "conflicting_groups": 0,
+      "rows": 0,
+      "examples": []
+    },
+    "words_without_punctuation": {
+      "conflicting_groups": 4,
+      "rows": 8,
+      "examples": [
+        [
+          {
+            "text": "refuses to let slackers be seen as just another teen movie , which means he can be forgiven for frequently pandering to fans of the gross-out comedy ",
+            "label": 0
+          },
+          {
+            "text": "refuses to let slackers be seen as just another teen movie , which means he can be forgiven for frequently pandering to fans of the gross-out comedy . ",
+            "label": 1
+          }
+        ],
+        [
+          {
+            "text": "amazingly dopey . ",
+            "label": 1
+          },
+          {
+            "text": "amazingly dopey ",
+            "label": 0
+          }
+        ],
+        [
+          {
+            "text": "standard guns versus martial arts cliche with little new added . ",
+            "label": 0
+          },
+          {
+            "text": "... standard guns versus martial arts cliche with little new added . ",
+            "label": 1
+          }
+        ],
+        [
+          {
+            "text": "it 's light on the chills and heavy on the atmospheric weirdness , ",
+            "label": 1
+          },
+          {
+            "text": "it 's light on the chills and heavy on the atmospheric weirdness ",
+            "label": 0
+          }
+        ]
+      ]
+    }
+  },
+  "1201": {
+    "exact_normalized": {
+      "conflicting_groups": 0,
+      "rows": 0,
+      "examples": []
+    },
+    "words_without_punctuation": {
+      "conflicting_groups": 3,
+      "rows": 6,
+      "examples": [
+        [
+          {
+            "text": "is entertainment opportunism at its most glaring ",
+            "label": 1
+          },
+          {
+            "text": "is entertainment opportunism at its most glaring . ",
+            "label": 0
+          }
+        ],
+        [
+          {
+            "text": "it 's light on the chills and heavy on the atmospheric weirdness , ",
+            "label": 1
+          },
+          {
+            "text": "it 's light on the chills and heavy on the atmospheric weirdness ",
+            "label": 0
+          }
+        ],
+        [
+          {
+            "text": "cause you to bite your tongue to keep from laughing at the ridiculous dialog or the oh-so convenient plot twists ",
+            "label": 0
+          },
+          {
+            "text": "cause you to bite your tongue to keep from laughing at the ridiculous dialog or the oh-so convenient plot twists . ",
+            "label": 1
+          }
+        ]
+      ]
+    }
+  },
+  "1301": {
+    "exact_normalized": {
+      "conflicting_groups": 0,
+      "rows": 0,
+      "examples": []
+    },
+    "words_without_punctuation": {
+      "conflicting_groups": 2,
+      "rows": 4,
+      "examples": [
+        [
+          {
+            "text": "'s quinn ( is ) a leather clad grunge-pirate with a hairdo like gandalf in a wind-tunnel and a simply astounding cor-blimey-luv-a-duck cockney accent . ' ",
+            "label": 1
+          },
+          {
+            "text": "'s quinn ( is ) a leather clad grunge-pirate with a hairdo like gandalf in a wind-tunnel and a simply astounding cor-blimey-luv-a-duck cockney accent . ",
+            "label": 0
+          }
+        ],
+        [
+          {
+            "text": "cause you to bite your tongue to keep from laughing at the ridiculous dialog or the oh-so convenient plot twists ",
+            "label": 0
+          },
+          {
+            "text": "cause you to bite your tongue to keep from laughing at the ridiculous dialog or the oh-so convenient plot twists . ",
+            "label": 1
+          }
+        ]
+      ]
+    }
+  }
+}

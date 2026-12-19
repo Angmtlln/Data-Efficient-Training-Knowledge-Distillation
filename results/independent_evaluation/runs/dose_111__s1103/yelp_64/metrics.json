@@ -1,0 +1,39 @@
+{
+  "regime": "dose",
+  "dose": 111,
+  "seed": 1103,
+  "selection_sha256": "bcb73b15a19c1b01cf9e63fec00e2d31f178edbfdc5417d9705e52a8f6fbc4a6",
+  "checkpoint_sha256": "72c9dc5c990b24a50ed4096ff5c84a93f79d7fdfdfe09c4de04a776bd9bb3e7c",
+  "dataset_sha256": "f1a69a4c077796410e05d592461ba0f106e64efd2f2dbd5e668f7bf8b4ee374f",
+  "prediction_sha256": "9d8f53c8eb03beab2f8c999fcdd90d76f55b085771f290e1e7d4fe2bf2619bd5",
+  "device": "mps",
+  "max_length": 64,
+  "batch_size": 64,
+  "seconds": 173.49058198928833,
+  "scores": {
+    "all": {
+      "n": 38000,
+      "correct": 33182,
+      "accuracy": 0.8732105263157894,
+      "macro_f1": 0.8731084081103397
+    },
+    "clean": {
+      "n": 37990,
+      "correct": 33174,
+      "accuracy": 0.8732297973150829,
+      "macro_f1": 0.8731283981453808
+    },
+    "no_prior_imdb_overlap": {
+      "n": 37891,
+      "correct": 33089,
+      "accuracy": 0.8732680583779789,
+      "macro_f1": 0.8731632903927049
+    },
+    "clean_no_prior_imdb_overlap": {
+      "n": 37881,
+      "correct": 33081,
+      "accuracy": 0.873287400015839,
+      "macro_f1": 0.8731833618128524
+    }
+  }
+}

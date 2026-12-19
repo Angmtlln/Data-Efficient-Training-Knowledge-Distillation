@@ -1,0 +1,17 @@
+{
+  "name": "cp_roots",
+  "selection_seed": 1401,
+  "training_seed": 1401,
+  "selection_sha256": "297cebbc23860e41d7ca3fec0b505b142730bce503038ae600c27a80fd7436bd",
+  "checkpoint_sha256": "9751a5e82f7a66c30ed47f178161258243f274a69d49e0dda5a131497d2c9e3b",
+  "data_sha256": "4469710d9b7941cf97a3103ea6b34b177a77d0526150b6818fbe58120140cd82",
+  "n": 1821,
+  "max_length": 64,
+  "device": "mps",
+  "accuracy": 0.9384953322350357,
+  "macro_f1": 0.9384641378727718,
+  "seconds": 7.1837170124053955,
+  "clean_n": 1817,
+  "clean_accuracy": 0.9383599339570721,
+  "clean_macro_f1": 0.9383315232147706
+}

@@ -1,0 +1,32 @@
+{
+  "roots_opposite_minus_same_children": {
+    "mean_pp": -22.55813953488372,
+    "percentile_95_pp": [
+      -36.51162790697675,
+      -8.604651162790699
+    ]
+  },
+  "opposite_opposite_minus_same_children": {
+    "mean_pp": -20.46511627906977,
+    "percentile_95_pp": [
+      -34.18604651162791,
+      -6.976744186046512
+    ]
+  },
+  "same_opposite_minus_same_children": {
+    "mean_pp": -20.232558139534884,
+    "percentile_95_pp": [
+      -33.72093023255814,
+      -6.046511627906977
+    ]
+  },
+  "training_opposite_minus_same_on_opposite_children": {
+    "mean_pp": 0.23255813953488372,
+    "percentile_95_pp": [
+      -4.883720930232558,
+      5.116279069767442
+    ]
+  },
+  "bootstrap_draws": 10000,
+  "note": "Exploratory; resampling parent groups and five seeds conditions on fixed data, labels and training pair selection. No correction for multiple comparisons."
+}

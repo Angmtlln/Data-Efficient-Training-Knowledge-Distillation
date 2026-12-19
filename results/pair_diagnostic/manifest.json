@@ -1,0 +1,45 @@
+{
+  "source": "stanfordnlp/sentiment-treebank fa0a89e0cabf5eac3ff4e1d27551fad4046ec012",
+  "selection_sha256": [
+    "36f8ab37178b472dc8ec6e290fce97748652dfe1b80e86253bd6887052206fad",
+    "700ef638876aed26b3eb825d1074013201b8b69efa745434328414add60857d2",
+    "f4b702b04590b0fa192914ae84bf632624c36133caec78f4dc03569d04806df0",
+    "f1de63801046bee12f84d293de17b1cb86f6e3700619cc67c46b10f3db67b241",
+    "f4d5dec9ad4e74685802bb853e2200e3952212b4a7e0deabfce842f9c946253f",
+    "716abbc974dcdf40b44c16c699c5dd49d47b9b91387c746eeadcbc21edbc5bbc",
+    "cf055fd6757fcdc2f693583810bacef75b67f8ab09bfe81a785a059e027dfb40",
+    "a9a632b2956e63ad4ff8592bec79b8b1e54195a250b97faa0ca221c991b536b0",
+    "c551e25ed4b9cf2bab3d058042ee168bb753f502e5c918582993d8a8394262cd",
+    "297cebbc23860e41d7ca3fec0b505b142730bce503038ae600c27a80fd7436bd",
+    "685391d971166ce13720ec0d1cf357dfe185f6202a34dc058039c9def9834b12",
+    "f4b8d89dddaa496a5b094b83d651b048ba4df714e4e9003d4e2b705a611daabb",
+    "548fee8598c06aeeaedb731b7666195686870263c309b118d05facae60233905",
+    "12efbf80350e668cf4a84877ab5b05dbc6c74749b4b2a14349674d62b768a5e8",
+    "ef968fe2276f3e1a0600452560c7fc5932ce31b6a193c051379d93270b84be95"
+  ],
+  "union_train_rows": 6782,
+  "internal_val_rows": 2000,
+  "splits": {
+    "dev": {
+      "source_sha256": "cbae9a9216577eefbca8edffc202469347801af6dcef7657ebd1ca4bef9593af",
+      "data_sha256": "c9086d0a4003745ae1bf0da0a68f05bff125a543c62fa4470873daf87332d325",
+      "counts": {
+        "trees": 1095,
+        "missing_child_type": 826,
+        "neutral_root": 223,
+        "retained": 46
+      }
+    },
+    "test": {
+      "source_sha256": "2b0efc6bb72fbfc89287689a551a9383d341093da555145570741adb09526c15",
+      "data_sha256": "dff411a0da9b5f788e74fe7e04b92de62604d0dd3adf562ce07352692828c2ae",
+      "counts": {
+        "trees": 2203,
+        "neutral_root": 385,
+        "missing_child_type": 1731,
+        "root_over_64_tokens": 1,
+        "retained": 86
+      }
+    }
+  }
+}

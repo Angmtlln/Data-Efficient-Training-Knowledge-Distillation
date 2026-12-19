@@ -1,0 +1,13 @@
+{
+  "runid": "dose_111__ss1301__ts1301",
+  "selection_sha256": "c11a63d4d214071e27880efa17596152fc40f4116615206623bdec5bc0579aa1",
+  "checkpoint_sha256": "41e38853549835974b889b71452af886dc260e9447f437fda4e4fb4b27f08ad1",
+  "data_sha256": "c203a5ba4cb7895009a773e9af002d3b60b7b23a517894d858c1b78e1f7b6f84",
+  "n": 2000,
+  "clean_n": 1997,
+  "accuracy": 0.812,
+  "macro_f1": 0.8113432859784911,
+  "clean_accuracy": 0.8117175763645468,
+  "clean_macro_f1": 0.8110911184104596,
+  "seconds": 11.184379816055298
+}

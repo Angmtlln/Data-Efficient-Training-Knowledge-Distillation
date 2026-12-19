@@ -1,0 +1,370 @@
+{
+  "protocol_version": 1,
+  "hypothesis": "Fixed final-epoch late SAM vs AdamW on binary official DynaSent test rounds.",
+  "seeds": [
+    1709,
+    1811,
+    1901,
+    2003,
+    2111
+  ],
+  "methods": [
+    "adamw",
+    "late_sam"
+  ],
+  "training_plan_sha256": "fa41ef30467c09d3990bd49de2cd77792e93160712a8bad12daf868a8878e1d5",
+  "source": {
+    "name": "DynaSent",
+    "version": "1.1",
+    "publication": "https://aclanthology.org/2021.acl-long.186/",
+    "license": "CC BY 4.0",
+    "upstream_commit": "707b6208978bfe7ff251a0c3263c9f0552c27b48",
+    "url": "https://raw.githubusercontent.com/cgpotts/dynasent/707b6208978bfe7ff251a0c3263c9f0552c27b48/dynasent-v1.1.zip",
+    "archive_sha256": "33001cf394618aa38f9530c43ca87072b92f5ee609a02afa2d168d25560cedfd",
+    "archive_git_blob_sha1": "f574668db50182045f95b5f8b92e1038efdc0268",
+    "member_sha256": {
+      "dynasent-v1.1/dynasent-v1.1-round01-yelp-test.jsonl": "519f507ff6a030744abb29135397f14c9139f7ce371882cc057ccf73f914e291",
+      "dynasent-v1.1/dynasent-v1.1-round02-dynabench-test.jsonl": "8924060e3abe8ac757517ff6b1c1557157ceb4fde07be902ab1b0ff54fb94832"
+    }
+  },
+  "max_length": 64,
+  "batch_size": 32,
+  "decision": "binary_logit_argmax",
+  "brier_definition": "mean((P(positive)-binary_label)^2); lower is better",
+  "clean_definition": "Exclude normalized exact match or shared 8-word sequence against union of five training selections.",
+  "reference_union_n": 6670,
+  "pad_token_id": 50283,
+  "runs": [
+    {
+      "runid": "adamw__s1709",
+      "method": "adamw",
+      "seed": 1709,
+      "identity": {
+        "seed": 1709,
+        "selection_sha256": "bdd336f174f54d3f2f11f8f317106d1b88a66b17c60c8b1a89136cdce705c270",
+        "plan_sha256": "fa41ef30467c09d3990bd49de2cd77792e93160712a8bad12daf868a8878e1d5",
+        "base_config_sha256": "5c8b870dbd75f65736602fd3cf904754a973aa9463896c274f339320f18239ea",
+        "trainer_sha256": "4d4c5f4cb2ed7b69032e2cc76577b894145304a659e70ca6f6e09ac789f13cc7",
+        "model_revision": "8949b909ec900327062f0ebf497f51aef5e6f0c8",
+        "torch": "2.15.0",
+        "transformers": "4.57.1",
+        "platform": "macOS-15.6.1-arm64-arm-64bit",
+        "device": "mps",
+        "method": "adamw",
+        "recipe": {
+          "steps": [
+            615
+          ]
+        },
+        "prefix_sha256": "75af7afa318bb7a3b6a9afc51f3746ebde31e04d1156c174b1ccccdb86cbbb21",
+        "order_sha256": "04a8e640acad021cc134809de00e6864c6a578885fb55a128037d5324712e56c"
+      },
+      "selection_sha256": "bdd336f174f54d3f2f11f8f317106d1b88a66b17c60c8b1a89136cdce705c270",
+      "weight_sha256": "9b81dd1d13e20b58960cf62ada13ae07c37d68225de5b3ef822b0b49459e8b33",
+      "config_sha256": "a96bc441906c7824870a992c19524df90024298d815ad1a373b5705a38fa7f09",
+      "training_record_sha256": "86f6efe2f1b9590db275a7453f5eadcc6c3a8669a16ec910aaf2632196c1336d",
+      "original_evaluation_sha256": "4bfe8c4d5ed87c3d7d76c82b140e3bf64da4e1d885443d22a69435dc9105b815"
+    },
+    {
+      "runid": "late_sam__s1709",
+      "method": "late_sam",
+      "seed": 1709,
+      "identity": {
+        "seed": 1709,
+        "selection_sha256": "bdd336f174f54d3f2f11f8f317106d1b88a66b17c60c8b1a89136cdce705c270",
+        "plan_sha256": "fa41ef30467c09d3990bd49de2cd77792e93160712a8bad12daf868a8878e1d5",
+        "base_config_sha256": "5c8b870dbd75f65736602fd3cf904754a973aa9463896c274f339320f18239ea",
+        "trainer_sha256": "4d4c5f4cb2ed7b69032e2cc76577b894145304a659e70ca6f6e09ac789f13cc7",
+        "model_revision": "8949b909ec900327062f0ebf497f51aef5e6f0c8",
+        "torch": "2.15.0",
+        "transformers": "4.57.1",
+        "platform": "macOS-15.6.1-arm64-arm-64bit",
+        "device": "mps",
+        "method": "late_sam",
+        "recipe": {
+          "steps": [
+            615
+          ]
+        },
+        "prefix_sha256": "75af7afa318bb7a3b6a9afc51f3746ebde31e04d1156c174b1ccccdb86cbbb21",
+        "order_sha256": "04a8e640acad021cc134809de00e6864c6a578885fb55a128037d5324712e56c"
+      },
+      "selection_sha256": "bdd336f174f54d3f2f11f8f317106d1b88a66b17c60c8b1a89136cdce705c270",
+      "weight_sha256": "4b796ab3ccb20e072a08d15d643ea3c204d9299cd9109731d1f18731aea60391",
+      "config_sha256": "a96bc441906c7824870a992c19524df90024298d815ad1a373b5705a38fa7f09",
+      "training_record_sha256": "a2514a13b75c02110f7f81067c6d0572d5da985f57c87355e8eaacba28deb77a",
+      "original_evaluation_sha256": "feeb73aa3448b4f7374cc2062e9505cd6a42f3a429cb2f0d3ca4ff81112a83c7"
+    },
+    {
+      "runid": "adamw__s1811",
+      "method": "adamw",
+      "seed": 1811,
+      "identity": {
+        "seed": 1811,
+        "selection_sha256": "b4b587df29089dc7fcfddf06ea50342d70f68723b66eeba07797af83b7e65ce8",
+        "plan_sha256": "fa41ef30467c09d3990bd49de2cd77792e93160712a8bad12daf868a8878e1d5",
+        "base_config_sha256": "5c8b870dbd75f65736602fd3cf904754a973aa9463896c274f339320f18239ea",
+        "trainer_sha256": "4d4c5f4cb2ed7b69032e2cc76577b894145304a659e70ca6f6e09ac789f13cc7",
+        "model_revision": "8949b909ec900327062f0ebf497f51aef5e6f0c8",
+        "torch": "2.15.0",
+        "transformers": "4.57.1",
+        "platform": "macOS-15.6.1-arm64-arm-64bit",
+        "device": "mps",
+        "method": "adamw",
+        "recipe": {
+          "steps": [
+            615
+          ]
+        },
+        "prefix_sha256": "fac1c49b53e86eabdcd477093d40af14ef8de5dc17c8d640857fcf68d06f435b",
+        "order_sha256": "1f7c521184c3c0731aa8bb73f6acde03f04e4d3377c91f0bdb736d3529239b7a"
+      },
+      "selection_sha256": "b4b587df29089dc7fcfddf06ea50342d70f68723b66eeba07797af83b7e65ce8",
+      "weight_sha256": "f7c679349b2bb5bd4140d8590d698ac8a5866366c6be7fcbef1c4824cdef6c3f",
+      "config_sha256": "a96bc441906c7824870a992c19524df90024298d815ad1a373b5705a38fa7f09",
+      "training_record_sha256": "ea48edff7911fcfd58071d4189c658b83869b558dfd8a22d1f1e2b76cccf9c97",
+      "original_evaluation_sha256": "9d5db1f822a6edf1319afc16e9044a885060a031d26e29c1ac0730a68ce19b64"
+    },
+    {
+      "runid": "late_sam__s1811",
+      "method": "late_sam",
+      "seed": 1811,
+      "identity": {
+        "seed": 1811,
+        "selection_sha256": "b4b587df29089dc7fcfddf06ea50342d70f68723b66eeba07797af83b7e65ce8",
+        "plan_sha256": "fa41ef30467c09d3990bd49de2cd77792e93160712a8bad12daf868a8878e1d5",
+        "base_config_sha256": "5c8b870dbd75f65736602fd3cf904754a973aa9463896c274f339320f18239ea",
+        "trainer_sha256": "4d4c5f4cb2ed7b69032e2cc76577b894145304a659e70ca6f6e09ac789f13cc7",
+        "model_revision": "8949b909ec900327062f0ebf497f51aef5e6f0c8",
+        "torch": "2.15.0",
+        "transformers": "4.57.1",
+        "platform": "macOS-15.6.1-arm64-arm-64bit",
+        "device": "mps",
+        "method": "late_sam",
+        "recipe": {
+          "steps": [
+            615
+          ]
+        },
+        "prefix_sha256": "fac1c49b53e86eabdcd477093d40af14ef8de5dc17c8d640857fcf68d06f435b",
+        "order_sha256": "1f7c521184c3c0731aa8bb73f6acde03f04e4d3377c91f0bdb736d3529239b7a"
+      },
+      "selection_sha256": "b4b587df29089dc7fcfddf06ea50342d70f68723b66eeba07797af83b7e65ce8",
+      "weight_sha256": "e34e99a9039d8971ec11d36c30be127b77cf87020354c48dda20a03e51a4ab86",
+      "config_sha256": "a96bc441906c7824870a992c19524df90024298d815ad1a373b5705a38fa7f09",
+      "training_record_sha256": "80ef9bb639ad9f2657b86770b04220b59b731a1200796af97b34e8a123350915",
+      "original_evaluation_sha256": "cd6b338972972205cf61cbb730a4412e30f7b43ba94825631a7d0225915c93f8"
+    },
+    {
+      "runid": "adamw__s1901",
+      "method": "adamw",
+      "seed": 1901,
+      "identity": {
+        "seed": 1901,
+        "selection_sha256": "00b0b6139b217195d5ac50ce0ad462b40e92972d195dcb5d815e7b1a94e78e86",
+        "plan_sha256": "fa41ef30467c09d3990bd49de2cd77792e93160712a8bad12daf868a8878e1d5",
+        "base_config_sha256": "5c8b870dbd75f65736602fd3cf904754a973aa9463896c274f339320f18239ea",
+        "trainer_sha256": "4d4c5f4cb2ed7b69032e2cc76577b894145304a659e70ca6f6e09ac789f13cc7",
+        "model_revision": "8949b909ec900327062f0ebf497f51aef5e6f0c8",
+        "torch": "2.15.0",
+        "transformers": "4.57.1",
+        "platform": "macOS-15.6.1-arm64-arm-64bit",
+        "device": "mps",
+        "method": "adamw",
+        "recipe": {
+          "steps": [
+            615
+          ]
+        },
+        "prefix_sha256": "c907f042b040c89282d67dab0780863fe1e8d5483263e5b8e7849648d53775f6",
+        "order_sha256": "74eb721a14371b878cb54454ca38f52e8aefd226fec3c3f22d0f46f568734f98"
+      },
+      "selection_sha256": "00b0b6139b217195d5ac50ce0ad462b40e92972d195dcb5d815e7b1a94e78e86",
+      "weight_sha256": "b4c325171ff1a794312e2936a5e76c6c495ad321663da4246473a7069d40d0fe",
+      "config_sha256": "a96bc441906c7824870a992c19524df90024298d815ad1a373b5705a38fa7f09",
+      "training_record_sha256": "40daa3add11712b508a86417d0d9a054eb067ff6cb411ce0b8c9469ac18dfcc2",
+      "original_evaluation_sha256": "5e4f6daf0ba2831979b400a2cb3266a0a2ed2533545348226e2e39f56fb17b11"
+    },
+    {
+      "runid": "late_sam__s1901",
+      "method": "late_sam",
+      "seed": 1901,
+      "identity": {
+        "seed": 1901,
+        "selection_sha256": "00b0b6139b217195d5ac50ce0ad462b40e92972d195dcb5d815e7b1a94e78e86",
+        "plan_sha256": "fa41ef30467c09d3990bd49de2cd77792e93160712a8bad12daf868a8878e1d5",
+        "base_config_sha256": "5c8b870dbd75f65736602fd3cf904754a973aa9463896c274f339320f18239ea",
+        "trainer_sha256": "4d4c5f4cb2ed7b69032e2cc76577b894145304a659e70ca6f6e09ac789f13cc7",
+        "model_revision": "8949b909ec900327062f0ebf497f51aef5e6f0c8",
+        "torch": "2.15.0",
+        "transformers": "4.57.1",
+        "platform": "macOS-15.6.1-arm64-arm-64bit",
+        "device": "mps",
+        "method": "late_sam",
+        "recipe": {
+          "steps": [
+            615
+          ]
+        },
+        "prefix_sha256": "c907f042b040c89282d67dab0780863fe1e8d5483263e5b8e7849648d53775f6",
+        "order_sha256": "74eb721a14371b878cb54454ca38f52e8aefd226fec3c3f22d0f46f568734f98"
+      },
+      "selection_sha256": "00b0b6139b217195d5ac50ce0ad462b40e92972d195dcb5d815e7b1a94e78e86",
+      "weight_sha256": "b199ef34b1583af61f77dd84d474c4b2255a5d6759c7a723b8047c096cc8d763",
+      "config_sha256": "a96bc441906c7824870a992c19524df90024298d815ad1a373b5705a38fa7f09",
+      "training_record_sha256": "73deb63afc525a6daac775591c7d3f95cc34c021d468230d86060ceaafebaea6",
+      "original_evaluation_sha256": "7e8aec1475cbd9f35737c2f584c87479f783d65bf51e5d23df3115139815a4e8"
+    },
+    {
+      "runid": "adamw__s2003",
+      "method": "adamw",
+      "seed": 2003,
+      "identity": {
+        "seed": 2003,
+        "selection_sha256": "3c51fa9eea24cd3d934247a4630931ed327c98bcec574b036b7c7b30c3795841",
+        "plan_sha256": "fa41ef30467c09d3990bd49de2cd77792e93160712a8bad12daf868a8878e1d5",
+        "base_config_sha256": "5c8b870dbd75f65736602fd3cf904754a973aa9463896c274f339320f18239ea",
+        "trainer_sha256": "4d4c5f4cb2ed7b69032e2cc76577b894145304a659e70ca6f6e09ac789f13cc7",
+        "model_revision": "8949b909ec900327062f0ebf497f51aef5e6f0c8",
+        "torch": "2.15.0",
+        "transformers": "4.57.1",
+        "platform": "macOS-15.6.1-arm64-arm-64bit",
+        "device": "mps",
+        "method": "adamw",
+        "recipe": {
+          "steps": [
+            615
+          ]
+        },
+        "prefix_sha256": "053513b93dab867157e520315ba7425031adfb0d538a9e200fbbc4cdea34ade8",
+        "order_sha256": "f5b984833c7d7614b0400c6c0fc3081053028777b0de32db7267a384a1202e6c"
+      },
+      "selection_sha256": "3c51fa9eea24cd3d934247a4630931ed327c98bcec574b036b7c7b30c3795841",
+      "weight_sha256": "ba09c847cd07ca5b85ccb7fcf5f49c4ebbf18174ad39890a1ee0ad7b90365903",
+      "config_sha256": "a96bc441906c7824870a992c19524df90024298d815ad1a373b5705a38fa7f09",
+      "training_record_sha256": "ec920a3bee15b8e0d081295008c89fbf9b330e66ae3e831986c32099558542b0",
+      "original_evaluation_sha256": "2d33f28d824449d72c131ffde9c9a810e79faaeabcb59745de2ad395dab11367"
+    },
+    {
+      "runid": "late_sam__s2003",
+      "method": "late_sam",
+      "seed": 2003,
+      "identity": {
+        "seed": 2003,
+        "selection_sha256": "3c51fa9eea24cd3d934247a4630931ed327c98bcec574b036b7c7b30c3795841",
+        "plan_sha256": "fa41ef30467c09d3990bd49de2cd77792e93160712a8bad12daf868a8878e1d5",
+        "base_config_sha256": "5c8b870dbd75f65736602fd3cf904754a973aa9463896c274f339320f18239ea",
+        "trainer_sha256": "4d4c5f4cb2ed7b69032e2cc76577b894145304a659e70ca6f6e09ac789f13cc7",
+        "model_revision": "8949b909ec900327062f0ebf497f51aef5e6f0c8",
+        "torch": "2.15.0",
+        "transformers": "4.57.1",
+        "platform": "macOS-15.6.1-arm64-arm-64bit",
+        "device": "mps",
+        "method": "late_sam",
+        "recipe": {
+          "steps": [
+            615
+          ]
+        },
+        "prefix_sha256": "053513b93dab867157e520315ba7425031adfb0d538a9e200fbbc4cdea34ade8",
+        "order_sha256": "f5b984833c7d7614b0400c6c0fc3081053028777b0de32db7267a384a1202e6c"
+      },
+      "selection_sha256": "3c51fa9eea24cd3d934247a4630931ed327c98bcec574b036b7c7b30c3795841",
+      "weight_sha256": "6be51b169dcaac9463adc5db306e66df95f195ee0b2de9d17334036e5152437e",
+      "config_sha256": "a96bc441906c7824870a992c19524df90024298d815ad1a373b5705a38fa7f09",
+      "training_record_sha256": "f4c3a7d8f6dc46b49c1b1767a22f2bbdce10a8d4c456f89be39e7a17decfb3d0",
+      "original_evaluation_sha256": "d4b9ad15aca7b92d55efc46fd598f26cf45d154f7b99c4d977075a14ad0a9df1"
+    },
+    {
+      "runid": "adamw__s2111",
+      "method": "adamw",
+      "seed": 2111,
+      "identity": {
+        "seed": 2111,
+        "selection_sha256": "6aef97ec1d9edd3ff241fd3d310bd608a11a897a489ee18900c439d9e190d3ca",
+        "plan_sha256": "fa41ef30467c09d3990bd49de2cd77792e93160712a8bad12daf868a8878e1d5",
+        "base_config_sha256": "5c8b870dbd75f65736602fd3cf904754a973aa9463896c274f339320f18239ea",
+        "trainer_sha256": "4d4c5f4cb2ed7b69032e2cc76577b894145304a659e70ca6f6e09ac789f13cc7",
+        "model_revision": "8949b909ec900327062f0ebf497f51aef5e6f0c8",
+        "torch": "2.15.0",
+        "transformers": "4.57.1",
+        "platform": "macOS-15.6.1-arm64-arm-64bit",
+        "device": "mps",
+        "method": "adamw",
+        "recipe": {
+          "steps": [
+            615
+          ]
+        },
+        "prefix_sha256": "f5f838bffdb3d3abb7135b50bcc9536cbac36e49fea3c97bea645eb07368778d",
+        "order_sha256": "287134c6c57eb4c33b40b150013432a3948efc85b66584d9ed738bd7b8b37fb8"
+      },
+      "selection_sha256": "6aef97ec1d9edd3ff241fd3d310bd608a11a897a489ee18900c439d9e190d3ca",
+      "weight_sha256": "a18d22a20249bb29f659602f5b7dfeb5f8b54fa88928651672740451a2ecc3ed",
+      "config_sha256": "a96bc441906c7824870a992c19524df90024298d815ad1a373b5705a38fa7f09",
+      "training_record_sha256": "e02d1254002aa12474c98ec86400af65fe93b9cc9f71cb10e80abb0107409a2a",
+      "original_evaluation_sha256": "edbeb666a6066999224675208480a66f24cca2da0adb0bd579508c4f15dde30a"
+    },
+    {
+      "runid": "late_sam__s2111",
+      "method": "late_sam",
+      "seed": 2111,
+      "identity": {
+        "seed": 2111,
+        "selection_sha256": "6aef97ec1d9edd3ff241fd3d310bd608a11a897a489ee18900c439d9e190d3ca",
+        "plan_sha256": "fa41ef30467c09d3990bd49de2cd77792e93160712a8bad12daf868a8878e1d5",
+        "base_config_sha256": "5c8b870dbd75f65736602fd3cf904754a973aa9463896c274f339320f18239ea",
+        "trainer_sha256": "4d4c5f4cb2ed7b69032e2cc76577b894145304a659e70ca6f6e09ac789f13cc7",
+        "model_revision": "8949b909ec900327062f0ebf497f51aef5e6f0c8",
+        "torch": "2.15.0",
+        "transformers": "4.57.1",
+        "platform": "macOS-15.6.1-arm64-arm-64bit",
+        "device": "mps",
+        "method": "late_sam",
+        "recipe": {
+          "steps": [
+            615
+          ]
+        },
+        "prefix_sha256": "f5f838bffdb3d3abb7135b50bcc9536cbac36e49fea3c97bea645eb07368778d",
+        "order_sha256": "287134c6c57eb4c33b40b150013432a3948efc85b66584d9ed738bd7b8b37fb8"
+      },
+      "selection_sha256": "6aef97ec1d9edd3ff241fd3d310bd608a11a897a489ee18900c439d9e190d3ca",
+      "weight_sha256": "b7d316755a12ee67e3bef68da2f716063b4c91f0d8383db13d084ba2784cd0d8",
+      "config_sha256": "a96bc441906c7824870a992c19524df90024298d815ad1a373b5705a38fa7f09",
+      "training_record_sha256": "e3316f6bdab5a8b8235a841c47ab214d22ab14b64624243a533fa181aec23a02",
+      "original_evaluation_sha256": "22677b1b0b38d51b5efda4184c983a603dbafb6385bd3eeda0dcbdf03bddd713"
+    }
+  ],
+  "datasets": {
+    "round1": {
+      "member": "dynasent-v1.1/dynasent-v1.1-round01-yelp-test.jsonl",
+      "n": 2400,
+      "n_clean": 2400,
+      "label_counts": {
+        "0": 1200,
+        "1": 1200
+      },
+      "truncated": 11,
+      "array_sha256": "fad2662d3a398b8c830d51fa343daa28b883f7d762a4fd2a2bc5ba56b3ab2a5f",
+      "exact_source_rows": [],
+      "shared_8gram_source_rows": [],
+      "excluded_source_rows": []
+    },
+    "round2": {
+      "member": "dynasent-v1.1/dynasent-v1.1-round02-dynabench-test.jsonl",
+      "n": 480,
+      "n_clean": 480,
+      "label_counts": {
+        "0": 240,
+        "1": 240
+      },
+      "truncated": 0,
+      "array_sha256": "9b49d7f0a858abcf328185a3873b2864a50598f0d3c5db69d061ddcca8151f1f",
+      "exact_source_rows": [],
+      "shared_8gram_source_rows": [],
+      "excluded_source_rows": []
+    }
+  },
+  "warning": "DynaSent tests were used previously in the project; neither a new hidden test nor evidence of causal generalization."
+}

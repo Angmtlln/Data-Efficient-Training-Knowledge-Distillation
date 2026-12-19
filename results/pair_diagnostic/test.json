@@ -1,0 +1,776 @@
+[
+  {
+    "tree_id": 14,
+    "root": "An utterly compelling ` who wrote it ' in which the reputation of the most famous author who ever lived comes into question .",
+    "root_label": 1,
+    "opposite": "the reputation of the most famous author who ever lived comes into question",
+    "opposite_label": 0,
+    "same": "compelling ` who wrote it ' in which the reputation of the most famous author who ever lived comes into question .",
+    "same_label": 1
+  },
+  {
+    "tree_id": 27,
+    "root": "However , it lacks grandeur and that epic quality often associated with Stevenson 's tale as well as with earlier Disney efforts .",
+    "root_label": 0,
+    "opposite": "grandeur and that epic quality often associated with Stevenson 's tale as well as with earlier Disney efforts",
+    "opposite_label": 1,
+    "same": ", it lacks grandeur and that epic quality often associated with Stevenson 's tale as well as with earlier Disney efforts .",
+    "same_label": 0
+  },
+  {
+    "tree_id": 94,
+    "root": "Writer - director Burger imaginatively fans the embers of a dormant national grief and curiosity that has calcified into chronic cynicism and fear .",
+    "root_label": 1,
+    "opposite": "fans the embers of a dormant national grief and curiosity that has calcified into chronic cynicism and fear .",
+    "opposite_label": 0,
+    "same": "imaginatively fans the embers of a dormant national grief and curiosity that has calcified into chronic cynicism and fear .",
+    "same_label": 1
+  },
+  {
+    "tree_id": 124,
+    "root": "In Fessenden 's horror trilogy , this theme has proved important to him and is especially so in the finale .",
+    "root_label": 1,
+    "opposite": "has proved important to him and is especially so in the finale .",
+    "opposite_label": 0,
+    "same": "has proved important to him and is especially so in the finale",
+    "same_label": 1
+  },
+  {
+    "tree_id": 152,
+    "root": "Ray Liotta and Jason Patric do some of their best work in their underwritten roles , but do n't be fooled : Nobody deserves any prizes here .",
+    "root_label": 0,
+    "opposite": "Ray Liotta and Jason Patric do some of their best work in their underwritten roles , but do n't be fooled :",
+    "opposite_label": 1,
+    "same": "do some of their best work in their underwritten roles , but do n't be fooled",
+    "same_label": 0
+  },
+  {
+    "tree_id": 249,
+    "root": "Presents an astute appraisal of Middle American musical torpor and the desperate struggle to escape it .",
+    "root_label": 1,
+    "opposite": "of Middle American musical torpor and the desperate struggle",
+    "opposite_label": 0,
+    "same": "Presents an astute appraisal of Middle American musical torpor and the desperate struggle to escape it",
+    "same_label": 1
+  },
+  {
+    "tree_id": 336,
+    "root": "But it pays a price for its intricate intellectual gamesmanship .",
+    "root_label": 0,
+    "opposite": "pays a price for its intricate intellectual gamesmanship .",
+    "opposite_label": 1,
+    "same": "it pays a price for its intricate intellectual gamesmanship .",
+    "same_label": 0
+  },
+  {
+    "tree_id": 408,
+    "root": "It represents better-than-average movie-making that does n't demand a dumb , distracted audience .",
+    "root_label": 1,
+    "opposite": "that does n't demand a dumb , distracted audience",
+    "opposite_label": 0,
+    "same": "represents better-than-average movie-making that does n't demand a dumb , distracted audience .",
+    "same_label": 1
+  },
+  {
+    "tree_id": 424,
+    "root": "It 's a sly wink to The Others without becoming a postmodern joke , made creepy by its `` men in a sardine can '' warped logic .",
+    "root_label": 1,
+    "opposite": "'s a sly wink to The Others without becoming a postmodern joke , made creepy by its `` men in a sardine can '' warped logic .",
+    "opposite_label": 0,
+    "same": "a postmodern joke , made creepy by its `` men in a sardine can '' warped",
+    "same_label": 1
+  },
+  {
+    "tree_id": 445,
+    "root": "I complain all the time about seeing the same ideas repeated in films over and over again , but The Bourne Identity proves that a fresh take is always possible .",
+    "root_label": 1,
+    "opposite": "I complain all the time about seeing the same ideas repeated in films over and over again , but",
+    "opposite_label": 0,
+    "same": "I complain all the time about seeing the same ideas repeated in films over and over again , but The Bourne Identity proves that a fresh take is always possible",
+    "same_label": 1
+  },
+  {
+    "tree_id": 471,
+    "root": "What makes the movie a comedy is the way it avoids the more serious emotions involved .",
+    "root_label": 1,
+    "opposite": "is the way it avoids the more serious emotions involved .",
+    "opposite_label": 0,
+    "same": "the way it avoids the more serious emotions involved",
+    "same_label": 1
+  },
+  {
+    "tree_id": 510,
+    "root": "This version 's no classic like its predecessor , but its pleasures are still plentiful .",
+    "root_label": 1,
+    "opposite": "This version 's no classic like its predecessor , but",
+    "opposite_label": 0,
+    "same": "This version 's no classic like its predecessor , but its pleasures are still plentiful",
+    "same_label": 1
+  },
+  {
+    "tree_id": 543,
+    "root": "A teasing drama whose relentless good-deed \\/ bad-deed reversals are just interesting enough to make a sinner like me pray for an even more interesting , less symmetrical , less obviously cross-shaped creation .",
+    "root_label": 1,
+    "opposite": "to make a sinner like me pray for an even more interesting , less symmetrical , less obviously cross-shaped creation",
+    "opposite_label": 0,
+    "same": "A teasing drama whose relentless good-deed \\/ bad-deed reversals are just interesting enough to make a sinner like me pray for an even more interesting , less symmetrical , less obviously cross-shaped creation",
+    "same_label": 1
+  },
+  {
+    "tree_id": 554,
+    "root": "A Generation X artifact , capturing a brief era of insanity in the sports arena that surely can not last .",
+    "root_label": 0,
+    "opposite": "artifact , capturing a brief era of insanity in the sports arena that surely can not last .",
+    "opposite_label": 1,
+    "same": "artifact , capturing a brief era of insanity in the sports arena that surely can not last",
+    "same_label": 0
+  },
+  {
+    "tree_id": 600,
+    "root": "There 's a disreputable air about the whole thing , and that 's what makes it irresistible .",
+    "root_label": 1,
+    "opposite": "There 's a disreputable air about the whole thing , and",
+    "opposite_label": 0,
+    "same": "There 's a disreputable air about the whole thing , and that 's what makes it irresistible",
+    "same_label": 1
+  },
+  {
+    "tree_id": 608,
+    "root": "It suggests the wide - ranging effects of media manipulation , from the kind of reporting that is done by the supposedly liberal media ... to the intimate and ultimately tragic heartache of maverick individuals like Hatfield and Hicks .",
+    "root_label": 1,
+    "opposite": "the kind of reporting that is done by the supposedly liberal media ... to the intimate and ultimately tragic heartache of maverick individuals like Hatfield and Hicks",
+    "opposite_label": 0,
+    "same": "suggests the wide - ranging effects of media manipulation , from the kind of reporting that is done by the supposedly liberal media ... to the intimate and ultimately tragic heartache of maverick individuals like Hatfield and Hicks",
+    "same_label": 1
+  },
+  {
+    "tree_id": 646,
+    "root": "This is a happy throwback to the time when cartoons were cinema 's most idiosyncratic form instead of one of its most predictable .",
+    "root_label": 1,
+    "opposite": "when cartoons were cinema 's most idiosyncratic form instead of one of its most predictable",
+    "opposite_label": 0,
+    "same": "is a happy throwback to the time when cartoons were cinema 's most idiosyncratic form instead of one of its most predictable .",
+    "same_label": 1
+  },
+  {
+    "tree_id": 649,
+    "root": "Not so much a movie as a picture book for the big screen .",
+    "root_label": 0,
+    "opposite": "so much a movie as a picture book for the big screen",
+    "opposite_label": 1,
+    "same": "so much a movie as a picture book for the big screen .",
+    "same_label": 0
+  },
+  {
+    "tree_id": 650,
+    "root": "This is n't my favorite in the series , still I enjoyed it enough to recommend .",
+    "root_label": 1,
+    "opposite": "This is n't my favorite in the series , still",
+    "opposite_label": 0,
+    "same": "This is n't my favorite in the series , still I enjoyed it enough to recommend",
+    "same_label": 1
+  },
+  {
+    "tree_id": 659,
+    "root": "It risks seeming slow and pretentious , because it thinks the gamble is worth the promise .",
+    "root_label": 0,
+    "opposite": "because it thinks the gamble is worth the promise",
+    "opposite_label": 1,
+    "same": "risks seeming slow and pretentious , because it thinks the gamble is worth the promise",
+    "same_label": 0
+  },
+  {
+    "tree_id": 661,
+    "root": "It 's an example of sophisticated , challenging filmmaking that stands , despite its noticeable lack of emotional heft , in welcome contrast to the indulgent dead - end experimentation of the director 's previous Full Frontal .",
+    "root_label": 1,
+    "opposite": "stands , despite its noticeable lack of emotional heft , in welcome contrast to the indulgent dead - end experimentation of the director 's previous Full Frontal",
+    "opposite_label": 0,
+    "same": "'s an example of sophisticated , challenging filmmaking that stands , despite its noticeable lack of emotional heft , in welcome contrast to the indulgent dead - end experimentation of the director 's previous Full Frontal .",
+    "same_label": 1
+  },
+  {
+    "tree_id": 667,
+    "root": "Sam Jones became a very lucky filmmaker the day Wilco got dropped from their record label , proving that one man 's ruin may be another 's fortune .",
+    "root_label": 1,
+    "opposite": "got dropped from their record label , proving that one man 's ruin may be another 's fortune",
+    "opposite_label": 0,
+    "same": "Wilco got dropped from their record label , proving that one man 's ruin may be another 's fortune .",
+    "same_label": 1
+  },
+  {
+    "tree_id": 688,
+    "root": "An intelligent , earnest , intimate film that drops the ball only when it pauses for blunt exposition to make sure you 're getting its metaphysical point .",
+    "root_label": 1,
+    "opposite": "that drops the ball only when it pauses for blunt exposition to make sure you",
+    "opposite_label": 0,
+    "same": "An intelligent , earnest , intimate film that drops the ball only when it pauses for blunt exposition to make sure you",
+    "same_label": 1
+  },
+  {
+    "tree_id": 755,
+    "root": "I do n't think I 've been as entranced and appalled by an Asian film since Shinya Tsukamoto 's Iron Man .",
+    "root_label": 1,
+    "opposite": "I 've been as entranced and appalled by an Asian film since Shinya Tsukamoto 's Iron Man",
+    "opposite_label": 0,
+    "same": "think I 've been as entranced and appalled by an Asian film since Shinya Tsukamoto 's Iron Man",
+    "same_label": 1
+  },
+  {
+    "tree_id": 799,
+    "root": "A provocative movie about loss , anger , greed , jealousy , sickness and love .",
+    "root_label": 1,
+    "opposite": "loss , anger , greed , jealousy , sickness and love",
+    "opposite_label": 0,
+    "same": "A provocative movie about loss , anger , greed , jealousy , sickness and love",
+    "same_label": 1
+  },
+  {
+    "tree_id": 822,
+    "root": "The film is all a little Lit Crit 101 , but it 's extremely well played and often very funny .",
+    "root_label": 1,
+    "opposite": "The film is all a little Lit Crit 101 , but",
+    "opposite_label": 0,
+    "same": "The film is all a little Lit Crit 101 , but it 's extremely well played and often very funny",
+    "same_label": 1
+  },
+  {
+    "tree_id": 829,
+    "root": "It 's a refreshing change from the self-interest and paranoia that shape most American representations of Castro .",
+    "root_label": 1,
+    "opposite": "the self-interest and paranoia that shape most American representations of Castro",
+    "opposite_label": 0,
+    "same": "'s a refreshing change from the self-interest and paranoia that shape most American representations of Castro .",
+    "same_label": 1
+  },
+  {
+    "tree_id": 855,
+    "root": "A charming , quirky and leisurely paced Scottish comedy -- except with an outrageous central gimmick that could have been a reject from Monty Python 's Meaning of Life .",
+    "root_label": 1,
+    "opposite": "except with an outrageous central gimmick that could have been a reject from Monty Python 's Meaning of Life",
+    "opposite_label": 0,
+    "same": "A charming , quirky and leisurely paced Scottish comedy -- except with an outrageous central gimmick that could have been a reject from Monty Python 's Meaning of Life",
+    "same_label": 1
+  },
+  {
+    "tree_id": 870,
+    "root": "Rain is a small treasure , enveloping the viewer in a literal and spiritual torpor that is anything but cathartic .",
+    "root_label": 1,
+    "opposite": "the viewer in a literal and spiritual torpor that is anything but cathartic",
+    "opposite_label": 0,
+    "same": "is a small treasure , enveloping the viewer in a literal and spiritual torpor that is anything but cathartic .",
+    "same_label": 1
+  },
+  {
+    "tree_id": 914,
+    "root": "Nothing Denis has made before , like Beau Travil and Nenette et Boni , could prepare us for this gory , perverted , sex-soaked riff on the cannibal genre .",
+    "root_label": 0,
+    "opposite": ", like Beau Travil and Nenette et Boni , could prepare us for this gory , perverted , sex-soaked riff on the cannibal genre",
+    "opposite_label": 1,
+    "same": "has made before , like Beau Travil and Nenette et Boni , could prepare us for this gory , perverted , sex-soaked riff on the cannibal genre .",
+    "same_label": 0
+  },
+  {
+    "tree_id": 962,
+    "root": "It is far from the worst , thanks to the topical issues it raises , the performances of Stewart and Hardy , and that essential feature -- a decent full-on space battle .",
+    "root_label": 1,
+    "opposite": "is far from the worst , thanks to the topical issues it raises , the performances of Stewart and Hardy , and that essential feature -- a decent full-on space battle",
+    "opposite_label": 0,
+    "same": "far from the worst , thanks to the topical issues it raises , the performances of Stewart and Hardy , and that essential feature -- a decent full-on space battle",
+    "same_label": 1
+  },
+  {
+    "tree_id": 966,
+    "root": "A perverse little truffle , dainty psychological terror on the outside with a creamy filling of familial jealousy and unrepentant domestic psychopathy .",
+    "root_label": 1,
+    "opposite": "the outside with a creamy filling of familial jealousy and unrepentant domestic psychopathy",
+    "opposite_label": 0,
+    "same": "A perverse little truffle , dainty psychological terror on the outside with a creamy filling of familial jealousy and unrepentant domestic psychopathy",
+    "same_label": 1
+  },
+  {
+    "tree_id": 969,
+    "root": "It takes this never-ending confusion and hatred , puts a human face on it , evokes shame among all who are party to it and even promotes understanding .",
+    "root_label": 1,
+    "opposite": "takes this never-ending confusion and hatred , puts a human face on it , evokes shame among all who are party to it and",
+    "opposite_label": 0,
+    "same": "takes this never-ending confusion and hatred , puts a human face on it , evokes shame among all who are party to it and even promotes understanding .",
+    "same_label": 1
+  },
+  {
+    "tree_id": 971,
+    "root": "There are times when A Rumor of Angels plays like an extended episode of Touched by an Angel -- a little too much dancing , a few too many weeping scenes -- but I liked its heart and its spirit .",
+    "root_label": 1,
+    "opposite": "There are times when A Rumor of Angels plays like an extended episode of Touched by an Angel -- a little too much dancing , a few too many weeping scenes -- but",
+    "opposite_label": 0,
+    "same": "There are times when A Rumor of Angels plays like an extended episode of Touched by an Angel -- a little too much dancing , a few too many weeping scenes -- but I liked its heart and its spirit",
+    "same_label": 1
+  },
+  {
+    "tree_id": 995,
+    "root": "So many documentaries like this presuppose religious bigotry or zealous nuttiness of its antagonists , but Family Fundamentals displays a rare gift for unflinching impartiality .",
+    "root_label": 1,
+    "opposite": "So many documentaries like this presuppose religious bigotry or zealous nuttiness of its antagonists",
+    "opposite_label": 0,
+    "same": "So many documentaries like this presuppose religious bigotry or zealous nuttiness of its antagonists , but Family Fundamentals displays a rare gift for unflinching impartiality",
+    "same_label": 1
+  },
+  {
+    "tree_id": 999,
+    "root": "If it seems like a minor miracle that its septuagenarian star is young enough to be the nonagenarian filmmaker 's son , more incredible still are the clear-eyed boldness and quiet irony with which actor and director take on life 's urgent questions .",
+    "root_label": 1,
+    "opposite": "it seems like a minor miracle that its septuagenarian star is young enough to be the nonagenarian filmmaker 's son , more incredible",
+    "opposite_label": 0,
+    "same": "If it seems like a minor miracle that its septuagenarian star is young enough to be the nonagenarian filmmaker 's son , more incredible",
+    "same_label": 1
+  },
+  {
+    "tree_id": 1004,
+    "root": "Unlike the nauseating fictions peddled by such ` Have-yourself-a-happy-little-Holocaust ' movies as Life Is Beautiful and Jakob the Liar , The Grey Zone is honest enough to deny the possibility of hope in Auschwitz .",
+    "root_label": 1,
+    "opposite": "the nauseating fictions peddled by such ` Have-yourself-a-happy-little-Holocaust ' movies as Life Is Beautiful and Jakob the Liar",
+    "opposite_label": 0,
+    "same": "Unlike the nauseating fictions peddled by such ` Have-yourself-a-happy-little-Holocaust ' movies as Life Is Beautiful and Jakob the Liar",
+    "same_label": 1
+  },
+  {
+    "tree_id": 1013,
+    "root": "It 's Ricci 's best work yet , this girl-woman who sincerely believes she can thwart the world 's misery with blind good will .",
+    "root_label": 1,
+    "opposite": "work yet , this girl-woman who sincerely believes she can thwart the world 's misery with blind good will .",
+    "opposite_label": 0,
+    "same": "'s Ricci 's best work yet , this girl-woman who sincerely believes she can thwart the world 's misery with blind good will .",
+    "same_label": 1
+  },
+  {
+    "tree_id": 1038,
+    "root": "This time out , Sade is an unsettlingly familiar figure -- in turns loyal and deceitful , responsible and reckless , idealistically selfless and coldly self-interested .",
+    "root_label": 0,
+    "opposite": "Sade is an unsettlingly familiar figure -- in turns loyal and deceitful , responsible and reckless , idealistically selfless and coldly self-interested .",
+    "opposite_label": 1,
+    "same": "an unsettlingly familiar figure -- in turns loyal and deceitful , responsible and reckless , idealistically selfless and coldly self-interested",
+    "same_label": 0
+  },
+  {
+    "tree_id": 1046,
+    "root": "A cockamamie tone poem pitched precipitously between swoony lyricism and violent catastrophe ... the most aggressively nerve-wracking and screamingly neurotic romantic comedy in cinema history .",
+    "root_label": 1,
+    "opposite": "pitched precipitously between swoony lyricism and violent catastrophe ... the most aggressively nerve-wracking and screamingly neurotic romantic comedy in cinema history .",
+    "opposite_label": 0,
+    "same": "swoony lyricism and violent catastrophe ... the most aggressively nerve-wracking and screamingly neurotic romantic comedy in cinema history",
+    "same_label": 1
+  },
+  {
+    "tree_id": 1086,
+    "root": "The subject of swinging still seems ripe for a documentary -- just not this one .",
+    "root_label": 0,
+    "opposite": "for a documentary -- just not this one",
+    "opposite_label": 1,
+    "same": "seems ripe for a documentary -- just not this one .",
+    "same_label": 0
+  },
+  {
+    "tree_id": 1110,
+    "root": "Stars Matthew Perry and Elizabeth Hurley illicit more than a chuckle , and more jokes land than crash , but ultimately Serving Sara does n't distinguish itself from the herd .",
+    "root_label": 0,
+    "opposite": "Stars Matthew Perry and Elizabeth Hurley illicit more than a chuckle , and more jokes land than crash , but",
+    "opposite_label": 1,
+    "same": "Stars Matthew Perry and Elizabeth Hurley illicit more than a chuckle , and more jokes land than crash , but ultimately Serving Sara does n't distinguish itself from the herd",
+    "same_label": 0
+  },
+  {
+    "tree_id": 1134,
+    "root": "I 'm not suggesting that you actually see it , unless you 're the kind of person who has seen every Wim Wenders film of the '70s .",
+    "root_label": 0,
+    "opposite": "actually see it , unless you 're the kind of person who has seen every Wim Wenders film of the '70s",
+    "opposite_label": 1,
+    "same": "'m not suggesting that you actually see it , unless you 're the kind of person who has seen every Wim Wenders film of the '70s",
+    "same_label": 0
+  },
+  {
+    "tree_id": 1161,
+    "root": "He has not learnt that storytelling is what the movies are about .",
+    "root_label": 0,
+    "opposite": "that storytelling is what the movies are about",
+    "opposite_label": 1,
+    "same": "has not learnt that storytelling is what the movies are about .",
+    "same_label": 0
+  },
+  {
+    "tree_id": 1205,
+    "root": "It would n't be my preferred way of spending 100 minutes or $ 7.00 .",
+    "root_label": 0,
+    "opposite": "my preferred way of spending 100 minutes or $ 7.00",
+    "opposite_label": 1,
+    "same": "would n't be my preferred way of spending 100 minutes or $ 7.00 .",
+    "same_label": 0
+  },
+  {
+    "tree_id": 1208,
+    "root": "Obvious politics and rudimentary animation reduce the chances that the appeal of Hey Arnold ! The Movie will reach far beyond its core demographic",
+    "root_label": 0,
+    "opposite": "that the appeal of Hey Arnold ! The Movie will reach far beyond its core demographic",
+    "opposite_label": 1,
+    "same": "reduce the chances that the appeal of Hey Arnold ! The Movie will reach far beyond its core demographic",
+    "same_label": 0
+  },
+  {
+    "tree_id": 1231,
+    "root": "Plays less like a coming - of - age romance than an infomercial .",
+    "root_label": 0,
+    "opposite": "like a coming - of - age romance",
+    "opposite_label": 1,
+    "same": "less like a coming - of - age romance than an infomercial .",
+    "same_label": 0
+  },
+  {
+    "tree_id": 1263,
+    "root": "With a story as bizarre and mysterious as this , you do n't want to be worrying about whether the ineffectual Broomfield is going to have the courage to knock on that door .",
+    "root_label": 0,
+    "opposite": "do n't want to be worrying about whether the ineffectual Broomfield is going to have the courage to knock on that door .",
+    "opposite_label": 1,
+    "same": ", you do n't want to be worrying about whether the ineffectual Broomfield is going to have the courage to knock on that door .",
+    "same_label": 0
+  },
+  {
+    "tree_id": 1265,
+    "root": "The movie feels like it 's going to be great , and it carries on feeling that way for a long time , but takeoff just never happens .",
+    "root_label": 0,
+    "opposite": "The movie feels like it 's going to be great , and it carries on feeling that way for a long time ,",
+    "opposite_label": 1,
+    "same": "The movie feels like it 's going to be great , and it carries on feeling that way for a long time , but takeoff just never happens",
+    "same_label": 0
+  },
+  {
+    "tree_id": 1273,
+    "root": "There 's no denying the elaborateness of the artist 's conceptions , nor his ability to depict them with outrageous elan , but really the whole series is so much pretentious nonsense , lavishly praised by those who equate obscurity with profundity .",
+    "root_label": 0,
+    "opposite": "There 's no denying the elaborateness of the artist 's conceptions , nor his ability to depict them with outrageous elan ,",
+    "opposite_label": 1,
+    "same": "There 's no denying the elaborateness of the artist 's conceptions , nor his ability to depict them with outrageous elan , but really the whole series is so much pretentious nonsense , lavishly praised by those who equate obscurity with profundity",
+    "same_label": 0
+  },
+  {
+    "tree_id": 1278,
+    "root": "A strong first quarter , slightly less so second quarter , and average second half .",
+    "root_label": 0,
+    "opposite": "A strong first quarter , slightly less so second quarter , and average second half",
+    "opposite_label": 1,
+    "same": "slightly less so second quarter , and average second half",
+    "same_label": 0
+  },
+  {
+    "tree_id": 1284,
+    "root": "Director Byler may yet have a great movie in him , but Charlotte Sometimes is only half of one .",
+    "root_label": 0,
+    "opposite": "Director Byler may yet have a great movie in him ,",
+    "opposite_label": 1,
+    "same": "Director Byler may yet have a great movie in him , but Charlotte Sometimes is only half of one",
+    "same_label": 0
+  },
+  {
+    "tree_id": 1335,
+    "root": "Lacks heart , depth and , most of all , purpose .",
+    "root_label": 0,
+    "opposite": "heart , depth and , most of all , purpose",
+    "opposite_label": 1,
+    "same": "Lacks heart , depth and , most of all , purpose",
+    "same_label": 0
+  },
+  {
+    "tree_id": 1342,
+    "root": "Sets up a nice concept for its fiftysomething leading ladies , but fails loudly in execution .",
+    "root_label": 0,
+    "opposite": "Sets up a nice concept for its fiftysomething leading ladies",
+    "opposite_label": 1,
+    "same": "Sets up a nice concept for its fiftysomething leading ladies , but fails loudly in execution",
+    "same_label": 0
+  },
+  {
+    "tree_id": 1400,
+    "root": "Whatever Eyre 's failings as a dramatist , he deserves credit for bringing audiences into this hard and bitter place .",
+    "root_label": 1,
+    "opposite": "deserves credit for bringing audiences into this hard and bitter place .",
+    "opposite_label": 0,
+    "same": "he deserves credit for bringing audiences into this hard and bitter place .",
+    "same_label": 1
+  },
+  {
+    "tree_id": 1493,
+    "root": "Proof that a thriller can be sleekly shot , expertly cast , paced with crisp professionalism ... and still be a letdown if its twists and turns hold no more surprise than yesterday 's weather report .",
+    "root_label": 0,
+    "opposite": "Proof that a thriller can be sleekly shot , expertly cast , paced with crisp professionalism ... and still",
+    "opposite_label": 1,
+    "same": "Proof that a thriller can be sleekly shot , expertly cast , paced with crisp professionalism ... and still be a letdown if its twists and turns hold no more surprise than yesterday 's weather report",
+    "same_label": 0
+  },
+  {
+    "tree_id": 1503,
+    "root": "We never really feel involved with the story , as all of its ideas remain just that : abstract ideas .",
+    "root_label": 0,
+    "opposite": "feel involved with the story , as all of its ideas remain just that : abstract ideas",
+    "opposite_label": 1,
+    "same": "never really feel involved with the story , as all of its ideas remain just that : abstract ideas .",
+    "same_label": 0
+  },
+  {
+    "tree_id": 1532,
+    "root": "Falters when it takes itself too seriously and when it depends too heavily on its otherwise talented cast to clown in situations that are n't funny .",
+    "root_label": 0,
+    "opposite": "Falters when it takes itself too seriously and when it depends too heavily on its otherwise talented cast to clown",
+    "opposite_label": 1,
+    "same": "Falters when it takes itself too seriously and when it depends too heavily on its otherwise talented cast to clown in situations that are n't funny",
+    "same_label": 0
+  },
+  {
+    "tree_id": 1547,
+    "root": "All that Powerpuff Girls charm is present in the movie , but it 's spread too thin .",
+    "root_label": 0,
+    "opposite": "All that Powerpuff Girls charm is present in the movie , but",
+    "opposite_label": 1,
+    "same": "All that Powerpuff Girls charm is present in the movie , but it 's spread too thin",
+    "same_label": 0
+  },
+  {
+    "tree_id": 1573,
+    "root": "This goofy gangster yarn never really elevates itself from being yet another earnestly generic crime-busting comic vehicle -- a well-intentioned remake that shows some spunk and promise but fails to register as anything distinctive or daring",
+    "root_label": 0,
+    "opposite": "really elevates itself from being yet another earnestly generic crime-busting comic vehicle -- a well-intentioned remake that shows some spunk and promise but fails to register as anything distinctive or daring",
+    "opposite_label": 1,
+    "same": "another earnestly generic crime-busting comic vehicle -- a well-intentioned remake that shows some spunk and promise but fails to register as anything distinctive or daring",
+    "same_label": 0
+  },
+  {
+    "tree_id": 1597,
+    "root": "Will probably stay in the shadow of its two older , more accessible Qatsi siblings .",
+    "root_label": 0,
+    "opposite": "its two older , more accessible Qatsi siblings",
+    "opposite_label": 1,
+    "same": "stay in the shadow of its two older , more accessible Qatsi siblings",
+    "same_label": 0
+  },
+  {
+    "tree_id": 1603,
+    "root": "It virtually defines a comedy that 's strongly mediocre , with funny bits surfacing every once in a while .",
+    "root_label": 0,
+    "opposite": "defines a comedy that 's strongly mediocre , with funny bits surfacing every once in a while",
+    "opposite_label": 1,
+    "same": "'s strongly mediocre , with funny bits surfacing every once in a while",
+    "same_label": 0
+  },
+  {
+    "tree_id": 1673,
+    "root": "Though Avary has done his best to make something out of Ellis ' nothing novel , in the end , his Rules is barely worth following .",
+    "root_label": 0,
+    "opposite": "Avary has done his best to make something out of Ellis ' nothing novel , in the end",
+    "opposite_label": 1,
+    "same": "Though Avary has done his best to make something out of Ellis ' nothing novel , in the end",
+    "same_label": 0
+  },
+  {
+    "tree_id": 1677,
+    "root": "At first , the sight of a blind man directing a film is hilarious , but as the film goes on , the joke wears thin .",
+    "root_label": 0,
+    "opposite": "At first , the sight of a blind man directing a film is hilarious , but",
+    "opposite_label": 1,
+    "same": "At first , the sight of a blind man directing a film is hilarious , but as the film goes on , the joke wears thin",
+    "same_label": 0
+  },
+  {
+    "tree_id": 1690,
+    "root": "Credit must be given to Harland Williams , Michael Rosenbaum and Barry Watson , who inject far more good - natured spirit and talent into this project than it deserves",
+    "root_label": 1,
+    "opposite": "who inject far more good - natured spirit and talent into this project than it deserves",
+    "opposite_label": 0,
+    "same": "inject far more good - natured spirit and talent into this project than it deserves",
+    "same_label": 1
+  },
+  {
+    "tree_id": 1719,
+    "root": "Quick : who wants to see a comedy about shoddy airport security ?",
+    "root_label": 0,
+    "opposite": "to see a comedy about shoddy airport security",
+    "opposite_label": 1,
+    "same": ": who wants to see a comedy about shoddy airport security ?",
+    "same_label": 0
+  },
+  {
+    "tree_id": 1728,
+    "root": "I did n't believe for a moment in these villains or their plot .",
+    "root_label": 0,
+    "opposite": "did n't believe for a moment in these villains or their plot .",
+    "opposite_label": 1,
+    "same": "did n't believe for a moment in these villains or their plot",
+    "same_label": 0
+  },
+  {
+    "tree_id": 1731,
+    "root": "So lazy and slipshod it confuses the mere flashing of kinky soft-core imagery with naughty fun .",
+    "root_label": 0,
+    "opposite": "confuses the mere flashing of kinky soft-core imagery with naughty fun .",
+    "opposite_label": 1,
+    "same": "it confuses the mere flashing of kinky soft-core imagery with naughty fun .",
+    "same_label": 0
+  },
+  {
+    "tree_id": 1741,
+    "root": "The acting is stiff , the story lacks all trace of wit , the sets look like they were borrowed from Gilligan 's Island -- and the CGI Scooby might well be the worst special - effects creation of the year .",
+    "root_label": 0,
+    "opposite": "The acting is stiff , the story lacks all trace of wit , the sets look like they were borrowed from Gilligan 's Island",
+    "opposite_label": 1,
+    "same": "The acting is stiff , the story lacks all trace of wit , the sets look like they were borrowed from Gilligan 's Island -- and the CGI Scooby might well be the worst special - effects creation of the year",
+    "same_label": 0
+  },
+  {
+    "tree_id": 1780,
+    "root": "When she speaks , her creepy Egyptian demigod voice is as computer processed and overproduced as it was in her music .",
+    "root_label": 0,
+    "opposite": "is as computer processed and overproduced as it was in her music",
+    "opposite_label": 1,
+    "same": ", her creepy Egyptian demigod voice is as computer processed and overproduced as it was in her music .",
+    "same_label": 0
+  },
+  {
+    "tree_id": 1782,
+    "root": "We miss the quirky amazement that used to come along for an integral part of the ride .",
+    "root_label": 0,
+    "opposite": "the quirky amazement that used to come along for an integral part of the ride",
+    "opposite_label": 1,
+    "same": "miss the quirky amazement that used to come along for an integral part of the ride .",
+    "same_label": 0
+  },
+  {
+    "tree_id": 1855,
+    "root": "Jolie 's performance vanishes somewhere between her hair and her lips .",
+    "root_label": 0,
+    "opposite": "vanishes somewhere between her hair and her lips .",
+    "opposite_label": 1,
+    "same": "vanishes somewhere between her hair and her lips",
+    "same_label": 0
+  },
+  {
+    "tree_id": 1856,
+    "root": "As with too many studio pics , plot mechanics get in the way of what should be the lighter-than-air adventure .",
+    "root_label": 0,
+    "opposite": "get in the way of what should be the lighter-than-air adventure",
+    "opposite_label": 1,
+    "same": ", plot mechanics get in the way of what should be the lighter-than-air adventure .",
+    "same_label": 0
+  },
+  {
+    "tree_id": 1888,
+    "root": "Blessed with immense physical prowess he may well be , but Ahola is simply not an actor .",
+    "root_label": 0,
+    "opposite": "Blessed with immense physical prowess he may well be ,",
+    "opposite_label": 1,
+    "same": "Blessed with immense physical prowess he may well be , but Ahola is simply not an actor",
+    "same_label": 0
+  },
+  {
+    "tree_id": 1898,
+    "root": "Two fairly dull -- contrasting and interlocking stories about miserable Scandinavian settlers in 18th-century Canada , and yuppie sailboaters in the here and now .",
+    "root_label": 0,
+    "opposite": "contrasting and interlocking stories about miserable Scandinavian settlers in 18th-century Canada , and yuppie sailboaters in the here and now",
+    "opposite_label": 1,
+    "same": "Two fairly dull -- contrasting and interlocking stories about miserable Scandinavian settlers in 18th-century Canada , and yuppie sailboaters in the here and now",
+    "same_label": 0
+  },
+  {
+    "tree_id": 1903,
+    "root": "Succumbs to the same kind of maudlin , sentimental mysticism that mars the Touched by an Angel school of non-God spiritual-uplift movies .",
+    "root_label": 0,
+    "opposite": "of maudlin , sentimental mysticism that mars the Touched by an Angel school of non-God spiritual-uplift movies",
+    "opposite_label": 1,
+    "same": "Succumbs to the same kind of maudlin , sentimental mysticism that mars the Touched by an Angel school of non-God spiritual-uplift movies",
+    "same_label": 0
+  },
+  {
+    "tree_id": 1926,
+    "root": "Kwan makes the mix-and - match metaphors intriguing , while lulling us into torpor with his cultivated allergy to action .",
+    "root_label": 0,
+    "opposite": "makes the mix-and - match metaphors intriguing , while lulling us into torpor with his cultivated allergy to action",
+    "opposite_label": 1,
+    "same": "makes the mix-and - match metaphors intriguing , while lulling us into torpor with his cultivated allergy",
+    "same_label": 0
+  },
+  {
+    "tree_id": 1943,
+    "root": "Based on a David Leavitt story , the film shares that writer 's usual blend of observant cleverness , too-facile coincidence and slightly noxious preciousness .",
+    "root_label": 0,
+    "opposite": "shares that writer 's usual blend of observant cleverness , too-facile coincidence and slightly noxious preciousness",
+    "opposite_label": 1,
+    "same": ", the film shares that writer 's usual blend of observant cleverness , too-facile coincidence and slightly noxious preciousness .",
+    "same_label": 0
+  },
+  {
+    "tree_id": 1977,
+    "root": "As it abruptly crosscuts among the five friends , it fails to lend the characters ' individual stories enough dramatic resonance to make us care about them .",
+    "root_label": 0,
+    "opposite": "lend the characters ' individual stories enough dramatic resonance to make us care about them",
+    "opposite_label": 1,
+    "same": ", it fails to lend the characters ' individual stories enough dramatic resonance to make us care about them .",
+    "same_label": 0
+  },
+  {
+    "tree_id": 1997,
+    "root": "You would be better off investing in the worthy EMI recording that serves as the soundtrack , or the home video of the 1992 Malfitano-Domingo production .",
+    "root_label": 0,
+    "opposite": "investing in the worthy EMI recording that serves as the soundtrack , or the home video of the 1992 Malfitano-Domingo production",
+    "opposite_label": 1,
+    "same": "would be better off investing in the worthy EMI recording that serves as the soundtrack , or the home video of the 1992 Malfitano-Domingo production .",
+    "same_label": 0
+  },
+  {
+    "tree_id": 2016,
+    "root": "Going to the website may be just as fun -LRB- and scary -RRB- as going to the film .",
+    "root_label": 0,
+    "opposite": "may be just as fun -LRB- and scary -RRB- as going to the film",
+    "opposite_label": 1,
+    "same": "may be just as fun -LRB- and scary -RRB- as going to the film .",
+    "same_label": 0
+  },
+  {
+    "tree_id": 2024,
+    "root": "No , it 's not nearly as good as any of its influences .",
+    "root_label": 0,
+    "opposite": "nearly as good as any of its influences",
+    "opposite_label": 1,
+    "same": ", it 's not nearly as good as any of its influences .",
+    "same_label": 0
+  },
+  {
+    "tree_id": 2031,
+    "root": "What could have been a neat little story about believing in yourself is swamped by heavy - handed melodrama .",
+    "root_label": 0,
+    "opposite": "have been a neat little story about believing in yourself",
+    "opposite_label": 1,
+    "same": "What could have been a neat little story about believing in yourself",
+    "same_label": 0
+  },
+  {
+    "tree_id": 2079,
+    "root": "Showtime is one of the hapless victims of the arrogant `` if we put together a wry white man and a chatty black man and give them guns , the movie will be funny '' syndrome .",
+    "root_label": 0,
+    "opposite": "if we put together a wry white man and a chatty black man and give them guns , the movie will be funny",
+    "opposite_label": 1,
+    "same": "is one of the hapless victims of the arrogant `` if we put together a wry white man and a chatty black man and give them guns , the movie will be funny '' syndrome .",
+    "same_label": 0
+  },
+  {
+    "tree_id": 2095,
+    "root": "I weep for the future when a good portion of the respected critical community in this country consider Blue Crush to be an intelligent film about young women .",
+    "root_label": 0,
+    "opposite": "for the future when a good portion of the respected critical community in this country consider Blue Crush to be an intelligent film about young women",
+    "opposite_label": 1,
+    "same": "weep for the future when a good portion of the respected critical community in this country consider Blue Crush to be an intelligent film about young women .",
+    "same_label": 0
+  },
+  {
+    "tree_id": 2115,
+    "root": "Flotsam in the sea of moviemaking , not big enough for us to worry about it causing significant harm and not smelly enough to bother despising .",
+    "root_label": 0,
+    "opposite": "big enough for us to worry about it causing significant harm and not smelly enough to bother despising",
+    "opposite_label": 1,
+    "same": "Flotsam in the sea of moviemaking , not big enough for us to worry about it causing significant harm and not smelly enough to bother despising",
+    "same_label": 0
+  }
+]

@@ -1,0 +1,74 @@
+{
+  "origin": "generated_with_archived_selector",
+  "source_commit": "9d77d3a12ea87749b4425f22a7159e496cb91498",
+  "source_experiment": "experiments/06_root_pair_training",
+  "source_input_sha256": {
+    "sst_train.parquet": "4e55a3cf2c4de55a121b51af013250841c92f0abf1aae93e289b09df01814144",
+    "sonya_eligible.csv": "f0c46dadaed522e532c315a9974f31b750616b56a483424d2d4dffe9e3c15393",
+    "sonya_review.json": "506cf78b9e137503730be7a78ccc2a185fa8a3b399ffbdab5320670aa2415bbc"
+  },
+  "pool_sha256": "c0649daca41978a971b794e5a190068945eda3706c44338fc98c1aa0eaecaea3",
+  "review_sha256": "9e32f4c2f63d5e22ed8a85a62dcd9e051d69e0f7f7887b7ae78c7cdb897d7a79",
+  "verified_historical_seeds": [
+    1103,
+    1201,
+    1301
+  ],
+  "generated_runs": [
+    {
+      "seed": 1709,
+      "class_counts": {
+        "0": 3131,
+        "1": 3403
+      },
+      "selection_sha256": {
+        "roots": "bc18318bfeca7d93354b0bbd308c4a102acb99cacca31490595c784a2ba347c1",
+        "mixed_independent": "156f0eb2eed4fea6fb9b81b4b72308079b114d8f6fc7c14454abe346e336b8c6"
+      }
+    },
+    {
+      "seed": 1811,
+      "class_counts": {
+        "0": 3122,
+        "1": 3412
+      },
+      "selection_sha256": {
+        "roots": "428f16256f25701fe13ed98b41a7566e1f44822b101dd9fb1ed3583357c35b0b",
+        "mixed_independent": "3a70448a78bec5b5fec0d23f64b04dd6bd7f14e76c00c1bb92f79d2e9c72a6b4"
+      }
+    },
+    {
+      "seed": 1901,
+      "class_counts": {
+        "0": 3136,
+        "1": 3398
+      },
+      "selection_sha256": {
+        "roots": "27c76b88e88eaf38a9d499d9e56ad9c29c99b2fd0bdd84e3249472f2c1ca1618",
+        "mixed_independent": "8af6adc7097d077d9c2bcbe5e9eee4c9cd3cd218ce8796de5491b44ac32493f9"
+      }
+    },
+    {
+      "seed": 2003,
+      "class_counts": {
+        "0": 3136,
+        "1": 3398
+      },
+      "selection_sha256": {
+        "roots": "f97733fed1e8b5ae20a844be38be8f084ae32929c56eb47b3b9488fbad918ecd",
+        "mixed_independent": "5ad0cc6d7d11e02e22dae1030fa782f6b0145a77cedd25d003f81677d70896aa"
+      }
+    },
+    {
+      "seed": 2111,
+      "class_counts": {
+        "0": 3125,
+        "1": 3409
+      },
+      "selection_sha256": {
+        "roots": "6345e9dc27eb4cf62c1242ebf5fafe73f363f44380552a19227c20ee248aa551",
+        "mixed_independent": "5b47f64a9cbd7dab0a69b66c6e4c5061fadd41622827c272c3819ed8faecb1c1"
+      }
+    }
+  ]
+}

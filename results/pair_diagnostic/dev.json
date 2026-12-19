@@ -1,0 +1,416 @@
+[
+  {
+    "tree_id": 2,
+    "root": "And if you 're not nearly moved to tears by a couple of scenes , you 've got ice water in your veins .",
+    "root_label": 1,
+    "opposite": "you 're not nearly moved to tears by a couple of scenes",
+    "opposite_label": 0,
+    "same": "if you 're not nearly moved to tears by a couple of scenes , you 've got ice water in your veins .",
+    "same_label": 1
+  },
+  {
+    "tree_id": 9,
+    "root": "Nothing 's at stake , just a twisty double-cross you can smell a mile away -- still , the derivative Nine Queens is lots of fun .",
+    "root_label": 1,
+    "opposite": "Nothing 's at stake , just a twisty double-cross you can smell a mile away --",
+    "opposite_label": 0,
+    "same": "Nothing 's at stake , just a twisty double-cross you can smell a mile away -- still , the derivative Nine Queens is lots of fun",
+    "same_label": 1
+  },
+  {
+    "tree_id": 11,
+    "root": "You 'll gasp appalled and laugh outraged and possibly , watching the spectacle of a promising young lad treading desperately in a nasty sea , shed an errant tear .",
+    "root_label": 1,
+    "opposite": "watching the spectacle of a promising young lad treading desperately in a nasty sea , shed an errant tear",
+    "opposite_label": 0,
+    "same": "You 'll gasp appalled and laugh outraged and possibly , watching the spectacle of a promising young lad treading desperately in a nasty sea , shed an errant tear",
+    "same_label": 1
+  },
+  {
+    "tree_id": 109,
+    "root": "A movie that successfully crushes a best selling novel into a timeframe that mandates that you avoid the Godzilla sized soda .",
+    "root_label": 1,
+    "opposite": "that successfully crushes a best selling novel into a timeframe that mandates that you avoid the Godzilla",
+    "opposite_label": 0,
+    "same": "successfully crushes a best selling novel into a timeframe that mandates that you avoid the Godzilla",
+    "same_label": 1
+  },
+  {
+    "tree_id": 126,
+    "root": "We root for Clara and Paul , even like them , though perhaps it 's an emotion closer to pity .",
+    "root_label": 1,
+    "opposite": "them , though perhaps it 's an emotion closer to pity",
+    "opposite_label": 0,
+    "same": "like them , though perhaps it 's an emotion closer to pity",
+    "same_label": 1
+  },
+  {
+    "tree_id": 129,
+    "root": "the film tunes into a grief that could lead a man across centuries .",
+    "root_label": 1,
+    "opposite": "a grief that could lead a man across centuries",
+    "opposite_label": 0,
+    "same": "tunes into a grief that could lead a man across centuries .",
+    "same_label": 1
+  },
+  {
+    "tree_id": 140,
+    "root": "... Mafia , rap stars and hood rats butt their ugly heads in a regurgitation of cinematic violence that gives brutal birth to an unlikely , but likable , hero . '",
+    "root_label": 1,
+    "opposite": "rap stars and hood rats butt their ugly heads in a regurgitation of cinematic violence that gives brutal birth to an unlikely , but likable , hero . '",
+    "opposite_label": 0,
+    "same": "Mafia , rap stars and hood rats butt their ugly heads in a regurgitation of cinematic violence that gives brutal birth to an unlikely , but likable , hero . '",
+    "same_label": 1
+  },
+  {
+    "tree_id": 147,
+    "root": "The continued good chemistry between Carmen and Juni is what keeps this slightly disappointing sequel going , with enough amusing banter -- blessedly curse-free -- to keep both kids and parents entertained .",
+    "root_label": 1,
+    "opposite": "is what keeps this slightly disappointing sequel going , with enough amusing banter -- blessedly curse-free -- to keep both kids and parents entertained .",
+    "opposite_label": 0,
+    "same": "is what keeps this slightly disappointing sequel going , with enough amusing banter -- blessedly curse-free -- to keep both kids and parents entertained",
+    "same_label": 1
+  },
+  {
+    "tree_id": 153,
+    "root": "Sade is an engaging look at the controversial eponymous and fiercely atheistic hero .",
+    "root_label": 1,
+    "opposite": "at the controversial eponymous and fiercely atheistic hero",
+    "opposite_label": 0,
+    "same": "is an engaging look at the controversial eponymous and fiercely atheistic hero .",
+    "same_label": 1
+  },
+  {
+    "tree_id": 256,
+    "root": "A subject like this should inspire reaction in its audience ; The Pianist does not .",
+    "root_label": 0,
+    "opposite": "A subject like this should inspire reaction in its audience ;",
+    "opposite_label": 1,
+    "same": "A subject like this should inspire reaction in its audience ; The Pianist does not",
+    "same_label": 0
+  },
+  {
+    "tree_id": 280,
+    "root": "Fresnadillo 's dark and jolting images have a way of plying into your subconscious like the nightmare you had a week ago that wo n't go away .",
+    "root_label": 1,
+    "opposite": "have a way of plying into your subconscious like the nightmare you had a week ago that wo n't go away",
+    "opposite_label": 0,
+    "same": "plying into your subconscious like the nightmare you had a week ago that wo n't go away",
+    "same_label": 1
+  },
+  {
+    "tree_id": 297,
+    "root": "The emotions are raw and will strike a nerve with anyone who 's ever had family trauma .",
+    "root_label": 1,
+    "opposite": "are raw and will strike a nerve with anyone who 's ever had family trauma .",
+    "opposite_label": 0,
+    "same": "will strike a nerve with anyone who 's ever had family trauma",
+    "same_label": 1
+  },
+  {
+    "tree_id": 333,
+    "root": "if you are an actor who can relate to the search for inner peace by dramatically depicting the lives of others onstage , then Esther 's story is a compelling quest for truth .",
+    "root_label": 1,
+    "opposite": "who can relate to the search for inner peace by dramatically depicting the lives of others onstage",
+    "opposite_label": 0,
+    "same": "are an actor who can relate to the search for inner peace by dramatically depicting the lives of others onstage",
+    "same_label": 1
+  },
+  {
+    "tree_id": 387,
+    "root": "It will grip even viewers who are n't interested in rap , as it cuts to the heart of American society in an unnerving way .",
+    "root_label": 1,
+    "opposite": "who are n't interested in rap , as it cuts to the heart of American society in an unnerving way",
+    "opposite_label": 0,
+    "same": "will grip even viewers who are n't interested in rap , as it cuts to the heart of American society in an unnerving way .",
+    "same_label": 1
+  },
+  {
+    "tree_id": 402,
+    "root": "Every dance becomes about seduction , where backstabbing and betrayals are celebrated , and sex is currency .",
+    "root_label": 0,
+    "opposite": "Every dance becomes about seduction , where backstabbing and betrayals are celebrated ,",
+    "opposite_label": 1,
+    "same": "becomes about seduction , where backstabbing and betrayals are celebrated",
+    "same_label": 0
+  },
+  {
+    "tree_id": 403,
+    "root": "Harris commands the screen , using his frailty to suggest the ravages of a life of corruption and ruthlessness .",
+    "root_label": 1,
+    "opposite": "to suggest the ravages of a life of corruption and ruthlessness",
+    "opposite_label": 0,
+    "same": "commands the screen , using his frailty to suggest the ravages of a life of corruption and ruthlessness .",
+    "same_label": 1
+  },
+  {
+    "tree_id": 451,
+    "root": "Drops you into a dizzying , volatile , pressure-cooker of a situation that quickly snowballs out of control , while focusing on the what much more than the why .",
+    "root_label": 1,
+    "opposite": "of a situation that quickly snowballs out of control , while focusing on the what much more than the why",
+    "opposite_label": 0,
+    "same": "a dizzying , volatile , pressure-cooker of a situation that quickly snowballs out of control , while focusing on the what much more than the why",
+    "same_label": 1
+  },
+  {
+    "tree_id": 468,
+    "root": "It 's somewhat clumsy and too lethargically paced -- but its story about a mysterious creature with psychic abilities offers a solid build - up , a terrific climax , and some nice chills along the way .",
+    "root_label": 0,
+    "opposite": "its story about a mysterious creature with psychic abilities offers a solid build - up , a terrific climax , and some nice chills along the way",
+    "opposite_label": 1,
+    "same": "It 's somewhat clumsy and too lethargically paced -- but its story about a mysterious creature with psychic abilities offers a solid build - up , a terrific climax , and some nice chills along the way",
+    "same_label": 0
+  },
+  {
+    "tree_id": 512,
+    "root": "It 's so good that its relentless , polished wit can withstand not only inept school productions , but even Oliver Parker 's movie adaptation .",
+    "root_label": 1,
+    "opposite": "can withstand not only inept school productions , but even Oliver Parker 's movie adaptation",
+    "opposite_label": 0,
+    "same": "'s so good that its relentless , polished wit can withstand not only inept school productions , but even Oliver Parker 's movie adaptation .",
+    "same_label": 1
+  },
+  {
+    "tree_id": 537,
+    "root": "This is wild surreal stuff , but brilliant and the camera just kind of sits there and lets you look at this and its like you 're going from one room to the next and none of them have any relation to the other .",
+    "root_label": 1,
+    "opposite": "just kind of sits there and lets you look at this and its like you 're going from one room to the next and none of them have any relation to the other",
+    "opposite_label": 0,
+    "same": "This is wild surreal stuff , but brilliant and the camera just kind of sits there and lets you look at this and its like you 're going from one room to the next and none of them have any relation to the other",
+    "same_label": 1
+  },
+  {
+    "tree_id": 538,
+    "root": "It 's a demented kitsch mess -LRB- although the smeary digital video does match the muddled narrative -RRB- , but it 's savvy about celebrity and has more guts and energy than much of what will open this year .",
+    "root_label": 1,
+    "opposite": "It 's a demented kitsch mess -LRB- although the smeary digital video does match the muddled narrative -RRB- , but",
+    "opposite_label": 0,
+    "same": "It 's a demented kitsch mess -LRB- although the smeary digital video does match the muddled narrative -RRB- , but it 's savvy about celebrity and has more guts and energy than much of what will open this year",
+    "same_label": 1
+  },
+  {
+    "tree_id": 554,
+    "root": "It 's inoffensive , cheerful , built to inspire the young people , set to an unending soundtrack of beach party pop numbers and aside from its remarkable camerawork and awesome scenery , it 's about as exciting as a sunburn .",
+    "root_label": 0,
+    "opposite": "It 's inoffensive , cheerful , built to inspire the young people , set to an unending soundtrack of beach party pop numbers and aside from its remarkable camerawork and awesome scenery ,",
+    "opposite_label": 1,
+    "same": "It 's inoffensive , cheerful , built to inspire the young people , set to an unending soundtrack of beach party pop numbers and aside from its remarkable camerawork and awesome scenery , it 's about as exciting as a sunburn",
+    "same_label": 0
+  },
+  {
+    "tree_id": 626,
+    "root": "A working class `` us vs. them '' opera that leaves no heartstring untugged and no liberal cause unplundered .",
+    "root_label": 1,
+    "opposite": "that leaves no heartstring untugged and no liberal cause unplundered",
+    "opposite_label": 0,
+    "same": "A working class `` us vs. them '' opera that leaves no heartstring untugged and no liberal cause unplundered",
+    "same_label": 1
+  },
+  {
+    "tree_id": 629,
+    "root": "It takes a strange kind of laziness to waste the talents of Robert Forster , Anne Meara , Eugene Levy , and Reginald VelJohnson all in the same movie .",
+    "root_label": 0,
+    "opposite": "the talents of Robert Forster , Anne Meara , Eugene Levy , and Reginald VelJohnson",
+    "opposite_label": 1,
+    "same": "takes a strange kind of laziness to waste the talents of Robert Forster , Anne Meara , Eugene Levy , and Reginald VelJohnson all in the same movie .",
+    "same_label": 0
+  },
+  {
+    "tree_id": 637,
+    "root": "Try as I may , I ca n't think of a single good reason to see this movie , even though everyone in my group extemporaneously shouted , ` Thank you ! ' when Leguizamo finally plugged an irritating character late in the movie .",
+    "root_label": 0,
+    "opposite": "everyone in my group extemporaneously shouted , ` Thank you ! ' when Leguizamo finally plugged an irritating character late in the movie",
+    "opposite_label": 1,
+    "same": "Try as I may , I ca n't think of a single good reason to see this movie , even though everyone in my group extemporaneously shouted , ` Thank you ! ' when Leguizamo finally plugged an irritating character late in the movie",
+    "same_label": 0
+  },
+  {
+    "tree_id": 646,
+    "root": "The experience of going to a film festival is a rewarding one ; the experiencing of sampling one through this movie is not .",
+    "root_label": 0,
+    "opposite": "The experience of going to a film festival is a rewarding one ;",
+    "opposite_label": 1,
+    "same": "The experience of going to a film festival is a rewarding one ; the experiencing of sampling one through this movie is not",
+    "same_label": 0
+  },
+  {
+    "tree_id": 675,
+    "root": "Care deftly captures the wonder and menace of growing up , but he never really embraces the joy of Fuhrman 's destructive escapism or the grace-in-rebellion found by his characters .",
+    "root_label": 0,
+    "opposite": "really embraces the joy of Fuhrman 's destructive escapism or the grace-in-rebellion found by his characters",
+    "opposite_label": 1,
+    "same": "Care deftly captures the wonder and menace of growing up , but he never really embraces the joy of Fuhrman 's destructive escapism or the grace-in-rebellion found by his characters",
+    "same_label": 0
+  },
+  {
+    "tree_id": 677,
+    "root": "Does little more than play an innocuous game of fill-in - the-blanks with a tragic past .",
+    "root_label": 0,
+    "opposite": "more than play an innocuous game of fill-in - the-blanks with a tragic past .",
+    "opposite_label": 1,
+    "same": "little more than play an innocuous game of fill-in - the-blanks with a tragic past .",
+    "same_label": 0
+  },
+  {
+    "tree_id": 741,
+    "root": "For close to two hours the audience is forced to endure three terminally depressed , mostly inarticulate , hyper dysfunctional families for the price of one .",
+    "root_label": 0,
+    "opposite": "endure three terminally depressed , mostly inarticulate , hyper dysfunctional families for the price of one",
+    "opposite_label": 1,
+    "same": "the audience is forced to endure three terminally depressed , mostly inarticulate , hyper dysfunctional families for the price of one .",
+    "same_label": 0
+  },
+  {
+    "tree_id": 747,
+    "root": "... nothing scary here except for some awful acting and lame special effects .",
+    "root_label": 0,
+    "opposite": "scary here except for some awful acting and lame special effects .",
+    "opposite_label": 1,
+    "same": "nothing scary here except for some awful acting and lame special effects .",
+    "same_label": 0
+  },
+  {
+    "tree_id": 772,
+    "root": "Harrison 's Flowers puts its heart in the right place , but its brains are in no particular place at all .",
+    "root_label": 1,
+    "opposite": "Harrison 's Flowers puts its heart in the right place , but its brains are in no particular place at all",
+    "opposite_label": 0,
+    "same": "Harrison 's Flowers puts its heart in the right place , but",
+    "same_label": 1
+  },
+  {
+    "tree_id": 831,
+    "root": "This is an egotistical endeavor from the daughter of horror director Dario Argento -LRB- a producer here -RRB- , but her raw performance and utter fearlessness make it strangely magnetic .",
+    "root_label": 1,
+    "opposite": "This is an egotistical endeavor from the daughter of horror director Dario Argento -LRB- a producer here -RRB- ,",
+    "opposite_label": 0,
+    "same": "This is an egotistical endeavor from the daughter of horror director Dario Argento -LRB- a producer here -RRB- , but her raw performance and utter fearlessness make it strangely magnetic",
+    "same_label": 1
+  },
+  {
+    "tree_id": 835,
+    "root": "Characters still need to function according to some set of believable and comprehensible impulses , no matter how many drugs they do or how much artistic license Avary employs .",
+    "root_label": 0,
+    "opposite": "set of believable and comprehensible impulses , no matter how many drugs they do or how much artistic license Avary employs",
+    "opposite_label": 1,
+    "same": "still need to function according to some set of believable and comprehensible impulses , no matter how many drugs they do or how much artistic license Avary employs .",
+    "same_label": 0
+  },
+  {
+    "tree_id": 848,
+    "root": "His last movie was poetically romantic and full of indelible images , but his latest has nothing going for it .",
+    "root_label": 0,
+    "opposite": "His last movie was poetically romantic and full of indelible images ,",
+    "opposite_label": 1,
+    "same": "His last movie was poetically romantic and full of indelible images , but his latest has nothing going for it",
+    "same_label": 0
+  },
+  {
+    "tree_id": 857,
+    "root": "It can not be enjoyed , even on the level that one enjoys a bad slasher flick , primarily because it is dull .",
+    "root_label": 0,
+    "opposite": "enjoyed , even on the level that one enjoys a bad slasher flick , primarily because it is dull",
+    "opposite_label": 1,
+    "same": "can not be enjoyed , even on the level that one enjoys a bad slasher flick , primarily because it is dull .",
+    "same_label": 0
+  },
+  {
+    "tree_id": 877,
+    "root": "Burns never really harnesses to full effect the energetic cast .",
+    "root_label": 0,
+    "opposite": "really harnesses to full effect the energetic cast .",
+    "opposite_label": 1,
+    "same": "never really harnesses to full effect the energetic cast .",
+    "same_label": 0
+  },
+  {
+    "tree_id": 881,
+    "root": "The so-inept - it 's - surreal dubbing -LRB- featuring the voices of Glenn Close , Regis Philbin and Breckin Meyer -RRB- brings back memories of cheesy old Godzilla flicks .",
+    "root_label": 0,
+    "opposite": "surreal dubbing -LRB- featuring the voices of Glenn Close , Regis Philbin and Breckin Meyer -RRB-",
+    "opposite_label": 1,
+    "same": "so-inept - it 's - surreal dubbing -LRB- featuring the voices of Glenn Close , Regis Philbin and Breckin Meyer -RRB-",
+    "same_label": 0
+  },
+  {
+    "tree_id": 967,
+    "root": "Late Marriage 's stiffness is unlikely to demonstrate the emotional clout to sweep U.S. viewers off their feet .",
+    "root_label": 0,
+    "opposite": "to demonstrate the emotional clout to sweep U.S. viewers off their feet",
+    "opposite_label": 1,
+    "same": "is unlikely to demonstrate the emotional clout to sweep U.S. viewers off their feet .",
+    "same_label": 0
+  },
+  {
+    "tree_id": 968,
+    "root": "This time Mr. Burns is trying something in the Martin Scorsese street-realist mode , but his self-regarding sentimentality trips him up again .",
+    "root_label": 0,
+    "opposite": "This time Mr. Burns is trying something in the Martin Scorsese street-realist mode",
+    "opposite_label": 1,
+    "same": "This time Mr. Burns is trying something in the Martin Scorsese street-realist mode , but his self-regarding sentimentality trips him up again",
+    "same_label": 0
+  },
+  {
+    "tree_id": 985,
+    "root": "To say this was done better in Wilder 's Some Like It Hot is like saying the sun rises in the east .",
+    "root_label": 0,
+    "opposite": "Some Like It Hot is like saying the sun rises in the east",
+    "opposite_label": 1,
+    "same": "was done better in Wilder 's Some Like It Hot is like saying the sun rises in the east .",
+    "same_label": 0
+  },
+  {
+    "tree_id": 994,
+    "root": "The character of ZigZag is not sufficiently developed to support a film constructed around him .",
+    "root_label": 0,
+    "opposite": "sufficiently developed to support a film constructed around him",
+    "opposite_label": 1,
+    "same": "is not sufficiently developed to support a film constructed around him .",
+    "same_label": 0
+  },
+  {
+    "tree_id": 1009,
+    "root": "Something akin to a Japanese Alice Through the Looking Glass , except that it seems to take itself far more seriously .",
+    "root_label": 1,
+    "opposite": "except that it seems to take itself far more seriously .",
+    "opposite_label": 0,
+    "same": ", except that it seems to take itself far more seriously .",
+    "same_label": 1
+  },
+  {
+    "tree_id": 1050,
+    "root": "It offers little beyond the momentary joys of pretty and weightless intellectual entertainment .",
+    "root_label": 0,
+    "opposite": "beyond the momentary joys of pretty and weightless intellectual entertainment",
+    "opposite_label": 1,
+    "same": "offers little beyond the momentary joys of pretty and weightless intellectual entertainment .",
+    "same_label": 0
+  },
+  {
+    "tree_id": 1054,
+    "root": "Irwin is a man with enough charisma and audacity to carry a dozen films , but this particular result is ultimately held back from being something greater .",
+    "root_label": 0,
+    "opposite": "Irwin is a man with enough charisma and audacity to carry a dozen films ,",
+    "opposite_label": 1,
+    "same": "Irwin is a man with enough charisma and audacity to carry a dozen films , but this particular result is ultimately held back from being something greater",
+    "same_label": 0
+  },
+  {
+    "tree_id": 1068,
+    "root": "It 's played in the most straight-faced fashion , with little humor to lighten things up .",
+    "root_label": 0,
+    "opposite": "'s played in the most straight-faced fashion , with little humor to lighten things up",
+    "opposite_label": 1,
+    "same": "'s played in the most straight-faced fashion , with little humor to lighten things up .",
+    "same_label": 0
+  },
+  {
+    "tree_id": 1091,
+    "root": "It 's just disappointingly superficial -- a movie that has all the elements necessary to be a fascinating , involving character study , but never does more than scratch the surface .",
+    "root_label": 0,
+    "opposite": "has all the elements necessary to be a fascinating , involving character study , but never does more than",
+    "opposite_label": 1,
+    "same": "It 's just disappointingly superficial -- a movie that has all the elements necessary to be a fascinating , involving character study , but never does more than scratch the surface",
+    "same_label": 0
+  }
+]

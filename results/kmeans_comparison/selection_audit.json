@@ -1,0 +1,87 @@
+{
+  "n_candidates": 28534,
+  "n_roots": 5698,
+  "held_trees": 341,
+  "validation": 2000,
+  "strata": {
+    "(0, 0, 0)": {
+      "candidates": 4230,
+      "quota": 969
+    },
+    "(0, 0, 1)": {
+      "candidates": 3691,
+      "quota": 845
+    },
+    "(0, 1, 2)": {
+      "candidates": 1648,
+      "quota": 377
+    },
+    "(0, 0, 2)": {
+      "candidates": 2942,
+      "quota": 674
+    },
+    "(1, 0, 0)": {
+      "candidates": 4812,
+      "quota": 1102
+    },
+    "(1, 0, 1)": {
+      "candidates": 3875,
+      "quota": 887
+    },
+    "(1, 0, 2)": {
+      "candidates": 3286,
+      "quota": 752
+    },
+    "(1, 1, 0)": {
+      "candidates": 425,
+      "quota": 97
+    },
+    "(1, 1, 2)": {
+      "candidates": 1786,
+      "quota": 409
+    },
+    "(1, 1, 1)": {
+      "candidates": 782,
+      "quota": 179
+    },
+    "(0, 1, 1)": {
+      "candidates": 688,
+      "quota": 158
+    },
+    "(0, 1, 0)": {
+      "candidates": 369,
+      "quota": 85
+    }
+  },
+  "model": "sentence-transformers/paraphrase-MiniLM-L3-v2",
+  "revision": "4ca70771034acceecb2e72475f72050fcdde4ddc",
+  "device": "mps",
+  "selection_hashes": {
+    "1103": {
+      "long_random": "fd3f376561a0487bbe3c1959069f8b959650766784651bb36d100d53cb364a85",
+      "cluster_random": "82dc00b43207a0c643079675a544521a90dbd28a07c59bac69875c39769bf2f0",
+      "cluster_center": "aba3103aa76aedb620bbe77c0c6d725bb187940e4d2e0ccd0529c4f14980bbb9"
+    },
+    "1201": {
+      "long_random": "7b3134b0a9844d1194350b38b6995c2cfd6102bf2022e98b706fdb2e3f8f34db",
+      "cluster_random": "6f9e2341fb0de93245860af31df5c30366a1232d19fc8fcaeb11c9931f637d09",
+      "cluster_center": "3fc080337eff884f63e90506d29825adaa15786fa5c3a8dcc51d3e30c5a3026f"
+    },
+    "1301": {
+      "long_random": "ccb494ca8f867f6e7360f4d83c277f2c756ccc57ecbbf2237929905b40290335",
+      "cluster_random": "83fefdf5a0aa6b7616c4123d8d1ef76b0f2de250d6c74c9379d6a29cf3f04627",
+      "cluster_center": "e2ff24c3efd9df0db0a94d8e498f3224c61944653433fe7998f83d9392999c9f"
+    },
+    "1401": {
+      "long_random": "e51404789144deed5847d00cc4f3d94b99a1e3daceaad46f6f2c52577e45104c",
+      "cluster_random": "2f58d9a9cf393126f894f1f0efbe8876df85553457aec0c065f626f2551ec935",
+      "cluster_center": "c59d84ed32d46dacfb9d000eb89b68a84e4bc8d0192a873cd6e87646dd392187"
+    },
+    "1501": {
+      "long_random": "604cccf6d7d2e0b9bf8837bced7d68599cc782d477609c864b9366aba0cca2e5",
+      "cluster_random": "a757f7ce7661e3826a8e23459a58f4f7cfe05115d8aa33191549d6ca29b9c5a0",
+      "cluster_center": "7ed4aeb8c29b571e7178ef64ab617b622ff76d759244a2c2b6fb4c0d4e149b43"
+    }
+  },
+  "seconds": 11.93130111694336
+}

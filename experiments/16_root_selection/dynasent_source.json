@@ -1,0 +1,14 @@
+{
+  "name": "DynaSent",
+  "version": "1.1",
+  "publication": "https://aclanthology.org/2021.acl-long.186/",
+  "license": "CC BY 4.0",
+  "upstream_commit": "707b6208978bfe7ff251a0c3263c9f0552c27b48",
+  "url": "https://raw.githubusercontent.com/cgpotts/dynasent/707b6208978bfe7ff251a0c3263c9f0552c27b48/dynasent-v1.1.zip",
+  "archive_sha256": "33001cf394618aa38f9530c43ca87072b92f5ee609a02afa2d168d25560cedfd",
+  "archive_git_blob_sha1": "f574668db50182045f95b5f8b92e1038efdc0268",
+  "member_sha256": {
+    "dynasent-v1.1/dynasent-v1.1-round01-yelp-test.jsonl": "519f507ff6a030744abb29135397f14c9139f7ce371882cc057ccf73f914e291",
+    "dynasent-v1.1/dynasent-v1.1-round02-dynabench-test.jsonl": "8924060e3abe8ac757517ff6b1c1557157ceb4fde07be902ab1b0ff54fb94832"
+  }
+}

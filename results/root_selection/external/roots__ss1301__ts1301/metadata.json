@@ -1,0 +1,36 @@
+{
+  "runid": "roots__ss1301__ts1301",
+  "seed": 1301,
+  "method": "roots",
+  "plan_sha256": "288253f612fad564067a8f44c6c775bd391b7617cbc65b04c1aa254ab275eb84",
+  "selection_sha256": "47a6193c68618b3ee6bed8b93be7a3c8ca97f74a57f415448651c759083a2c66",
+  "validation_selection_sha256": "e079d31b870f5c44f5df5614c66f7a12f020a90b878cd0c5fe443608cef6fcbc",
+  "checkpoint_sha256": "84dfa8f7bbe7aeea4017a9132f53d6239a804633e0d82acf3ca8885e5c5133b0",
+  "checkpoint_config_sha256": "0e94421bd71fdd460fbed2abdd381f778a118a3861c01a756c5875eb8fe6b72c",
+  "metrics_sha256": "bb36865bd8cb165c15afd0a73c018608cf411263d9cfdf2e6c52b57bd561b47e",
+  "glue_predictions_sha256": "c0def0b1a2b6b2f7e1ae4e8c1f2c5a1d398ec2949f6114887295a45e5e817552",
+  "sst_source_sha256": "6a80dc9b9a0db2d3b37f2f809304febad31c90ab67a5b4157b7d9f881c53ef5b",
+  "sst_data_sha256": "4469710d9b7941cf97a3103ea6b34b177a77d0526150b6818fbe58120140cd82",
+  "sst_input_sha256": "b41d785ff7ecf6e2f128be9e19643e71d3c6c252504f024fd3d5c414e729d95c",
+  "max_length": 64,
+  "batch_size": 64,
+  "threshold": 0.5,
+  "prediction_sha256": "35f026ffa187e27f2c048f7d1d6bb2728a23de221d55f45b9e7ae0824a71654b",
+  "device": "mps",
+  "torch": "2.15.0",
+  "seconds": 3.5405633749905974,
+  "scores": {
+    "sst": {
+      "n": 1821,
+      "correct": 1718,
+      "accuracy": 0.943437671609006,
+      "macro_f1": 0.9434278449629238
+    },
+    "sst_clean": {
+      "n": 1818,
+      "correct": 1715,
+      "accuracy": 0.9433443344334433,
+      "macro_f1": 0.9433352649870862
+    }
+  }
+}

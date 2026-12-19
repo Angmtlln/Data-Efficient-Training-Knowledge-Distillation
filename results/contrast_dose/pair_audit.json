@@ -1,0 +1,61 @@
+{
+  "first_62": {
+    "n": 62,
+    "parent_class_counts": {
+      "0": 31,
+      "1": 31
+    },
+    "parent_mean_words": 23.93548387096774,
+    "child_mean_words": 14.870967741935484,
+    "parent_with_negation_marker": 42,
+    "child_with_negation_marker": 15,
+    "same_words_ignoring_punctuation": 0
+  },
+  "additional_49": {
+    "n": 49,
+    "parent_class_counts": {
+      "0": 23,
+      "1": 26
+    },
+    "parent_mean_words": 27.591836734693878,
+    "child_mean_words": 16.367346938775512,
+    "parent_with_negation_marker": 24,
+    "child_with_negation_marker": 15,
+    "same_words_ignoring_punctuation": 0
+  },
+  "all_111": {
+    "n": 111,
+    "parent_class_counts": {
+      "0": 54,
+      "1": 57
+    },
+    "parent_mean_words": 25.54954954954955,
+    "child_mean_words": 15.531531531531531,
+    "parent_with_negation_marker": 66,
+    "child_with_negation_marker": 30,
+    "same_words_ignoring_punctuation": 0
+  },
+  "selection_conflicting_word_groups": {
+    "0__s1103": 0,
+    "62__s1103": 0,
+    "111__s1103": 0,
+    "0__s1201": 0,
+    "62__s1201": 0,
+    "111__s1201": 0,
+    "0__s1301": 0,
+    "62__s1301": 0,
+    "111__s1301": 0,
+    "0__s1401": 0,
+    "62__s1401": 0,
+    "111__s1401": 0,
+    "0__s1501": 0,
+    "62__s1501": 0,
+    "111__s1501": 0
+  },
+  "root_overlap_across_seeds": {
+    "mean": 6412.5,
+    "min": 6411,
+    "max": 6415,
+    "all_five": 6062
+  }
+}

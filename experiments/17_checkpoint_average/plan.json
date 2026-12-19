@@ -1,0 +1,10 @@
+{
+  "seeds": [1103, 1201, 1301],
+  "budget": 6534,
+  "reference": {"correct": [826, 827, 825], "n": 872},
+  "runs": {
+    "roots": {"selection": "roots", "epochs": 3, "batch_size": 32, "learning_rate": 5e-5, "weight_decay": 0.01, "steps": [410, 615]},
+    "mixed_independent": {"selection": "mixed_independent", "epochs": 3, "batch_size": 32, "learning_rate": 5e-5, "weight_decay": 0.01, "steps": [410, 615]},
+    "mixed_modernbert": {"selection": "mixed_independent", "epochs": 2, "batch_size": 64, "learning_rate": 8e-5, "weight_decay": 1e-5, "steps": [206]}
+  }
+}

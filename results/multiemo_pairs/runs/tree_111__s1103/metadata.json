@@ -1,0 +1,15 @@
+{
+  "regime": "tree",
+  "dose": 111,
+  "seed": 1103,
+  "checkpoint_sha256": "388df2664213408d97afcbd7d08e79e3c0aa649faa82975fdba98cb5ac9e6c4c",
+  "selection_sha256": "bcb73b15a19c1b01cf9e63fec00e2d31f178edbfdc5417d9705e52a8f6fbc4a6",
+  "prediction_sha256": "4c51b517d99635c5fcfd504c2ae0c283447da0ee7435179f1c2995e4c41b17fa",
+  "datasets": {
+    "opposite_64": "a5459e7dfea7b1b59cda70ebed151efef261ec89c562f8a6bb43a923c12167ec",
+    "opposite_512": "c705e4a5c870b80d62546a5a55c76cece49edbfad46bcb904d0fa5ce182dfde3",
+    "same_64": "e4610dcfc30205c4926ee3fcbc9a8bd80e911a311b0dface5e75aea03df38f64",
+    "same_512": "0ee0632e1b6a8ba7999bfafc4344871789935b7a89de2cc1701b7f5064d36605"
+  },
+  "device": "mps"
+}

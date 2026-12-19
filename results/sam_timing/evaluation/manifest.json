@@ -1,0 +1,44 @@
+{
+  "glue_data_sha256": "c2e72ac53c21130e2791d7703fa43ac06052fb8ebd01452e9a1870100ed00221",
+  "sst_data_sha256": "4469710d9b7941cf97a3103ea6b34b177a77d0526150b6818fbe58120140cd82",
+  "sst_source_sha256": "6a80dc9b9a0db2d3b37f2f809304febad31c90ab67a5b4157b7d9f881c53ef5b",
+  "input_sha256": {
+    "glue": "f1a34bc0e8a028354fee615a305aafdf1be3e3256559d3d6148661f432e26148",
+    "sst": "e8f74bcc0857b46da8edb0e133665b157984b4f115132bcda4282aba8635b922"
+  },
+  "n_eval": {
+    "glue": 872,
+    "sst": 1821
+  },
+  "truncated": {
+    "glue": 0,
+    "sst": 1
+  },
+  "sst_overlap": {
+    "exact_ids": [
+      1450
+    ],
+    "shared_8gram_ids": [
+      664,
+      1022,
+      1504
+    ],
+    "removed_ids": [
+      664,
+      1022,
+      1450,
+      1504
+    ]
+  },
+  "training_reference_rows": 6670,
+  "max_length": 64,
+  "batch_size": 32,
+  "decision": "binary_logit_argmax",
+  "pad_token_id": 50283,
+  "plan_sha256": "51a91099d5242bdd79eb83b47db95dc6e03e9ae07537676cd5d4dbbeca4a1135",
+  "selection_provenance_sha256": "44de641c34c51e52f9489f7ff83e8a7ccdc6ebfde54b9ba0b8b8715b37629c7e",
+  "row_sha256": {
+    "glue": "b71ca8ad9ad7aeecaa34314c2af40ba8c76d0290f9b9744388c9753912afefb6",
+    "sst": "67d5eebdc9d0d74d7b18ade81726f790eee724d2c7944276c239cfb44187bb12"
+  }
+}

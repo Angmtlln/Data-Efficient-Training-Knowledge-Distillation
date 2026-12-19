@@ -1,0 +1,32 @@
+{
+  "plan_sha256": "51a91099d5242bdd79eb83b47db95dc6e03e9ae07537676cd5d4dbbeca4a1135",
+  "trainer_sha256": "1b92fb31f4c9b6070306302bbb941e40696c0920314107b6464c837eef773a2b",
+  "base_config_sha256": "5c8b870dbd75f65736602fd3cf904754a973aa9463896c274f339320f18239ea",
+  "model_revision": "8949b909ec900327062f0ebf497f51aef5e6f0c8",
+  "torch": "2.15.0",
+  "transformers": "4.57.1",
+  "platform": "macOS-15.6.1-arm64-arm-64bit",
+  "method": "sam_epochs_2_3",
+  "seed": 3079,
+  "device": "mps",
+  "recipe": {
+    "steps": [
+      615
+    ]
+  },
+  "selection_sha256": "c7f1793cf1b65b768fd75ba2aebfa62ad16a0f9abde3836e0e2ad6d426b1e97c",
+  "order_sha256": "2d259ec06ecd4cfe88a11ebfe106d70e3e42d09566752aae3ecb7d9b570e8c03",
+  "baseline_receipt_sha256": "7361a6be3ed028221d294de1930ab2aff62e683de91e5938459511b825b03654",
+  "schema": 1,
+  "baseline_commit": "c81f25b93dc3514e35951fbf630ecc599246a30b",
+  "baseline_seal_sha256": "d52eeba52f50b1a40953e90ee4545c6a21ab7d55babbafba87f94d886b5ab412",
+  "baseline_evaluation_manifest_sha256": "8e72494cf1e4e77282e77f237b22b32367afcab1f752863b883512e3c253c60f",
+  "trainer_source_sha256": "4d4c5f4cb2ed7b69032e2cc76577b894145304a659e70ca6f6e09ac789f13cc7",
+  "weight_sha256": "10e432400bbb531d61cfccb6219492272ca476ebe7ca3d35ce9986bc86574cee",
+  "receipt_sha256": "b802c56606c521f0b437e193efb422aa9b1e2c5c45648e66bfbe10d6be8ab5e9",
+  "config_sha256": "a96bc441906c7824870a992c19524df90024298d815ad1a373b5705a38fa7f09",
+  "trainer_state_sha256": "cdcf359e9ab526ff09aa6065d0962e81cdef4b4645934780aa791e6c2cc5c4e5",
+  "manifest_sha256": "73ff193a9d8940155fb70833e1ad6f656a8b0cdfd95b19d1199ffab9f3d23b50",
+  "evaluation_sha256": "2988830f907a2ada938e91a7490d50c180489a88ca9c3e5059161b511c0888d4",
+  "predictions_sha256": "ba400da2051dc71f42fa70631bb03a0a28995ba6c7aba5cf770a81eda98ea3dc"
+}

@@ -1,0 +1,13 @@
+{
+  "runid": "cp_same__ss1401__ts1401",
+  "selection_sha256": "f4b8d89dddaa496a5b094b83d651b048ba4df714e4e9003d4e2b705a611daabb",
+  "checkpoint_sha256": "2d584511c7904bb4033a105bcc3550e704f03c9e57a3b868858c59bed865c308",
+  "data_sha256": "dff411a0da9b5f788e74fe7e04b92de62604d0dd3adf562ce07352692828c2ae",
+  "n": 86,
+  "root_accuracy": 0.8837209302325582,
+  "opposite_accuracy": 0.6162790697674418,
+  "same_accuracy": 0.813953488372093,
+  "opposite_pair_both_correct": 0.5116279069767442,
+  "same_pair_both_correct": 0.7790697674418605,
+  "seconds": 1.6303770542144775
+}

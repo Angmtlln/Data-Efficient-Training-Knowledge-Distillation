@@ -1,0 +1,69 @@
+{
+  "regime": "tree",
+  "dose": 111,
+  "seed": 1103,
+  "selection_sha256": "bcb73b15a19c1b01cf9e63fec00e2d31f178edbfdc5417d9705e52a8f6fbc4a6",
+  "checkpoint_sha256": "388df2664213408d97afcbd7d08e79e3c0aa649faa82975fdba98cb5ac9e6c4c",
+  "dataset_sha256": "bcb54367002f457f5b96916d52b15022e6a40f3fa7bb133002642ac407518586",
+  "prediction_sha256": "051f26d57df71af22544b1b47684cb43c83411d5bfdb968ef98ce0f5970f9070",
+  "device": "mps",
+  "max_length": 64,
+  "batch_size": 64,
+  "seconds": 4.640755891799927,
+  "scores": {
+    "all": {
+      "n": 488,
+      "original_accuracy": 0.8545081967213115,
+      "revised_accuracy": 0.8012295081967213,
+      "original_macro_f1": 0.8543314204031869,
+      "revised_macro_f1": 0.799816461772032,
+      "both_correct": 0.6577868852459017,
+      "flip_rate": 0.6598360655737705
+    },
+    "clean": {
+      "n": 485,
+      "original_accuracy": 0.8556701030927835,
+      "revised_accuracy": 0.8,
+      "original_macro_f1": 0.8554925596758266,
+      "revised_macro_f1": 0.7984888268276071,
+      "both_correct": 0.6577319587628866,
+      "flip_rate": 0.6597938144329897
+    },
+    "visible": {
+      "n": 438,
+      "original_accuracy": 0.8949771689497716,
+      "revised_accuracy": 0.8356164383561644,
+      "original_macro_f1": 0.894922396528705,
+      "revised_macro_f1": 0.8346199026682328,
+      "both_correct": 0.7328767123287672,
+      "flip_rate": 0.7351598173515982
+    },
+    "clean_visible": {
+      "n": 435,
+      "original_accuracy": 0.896551724137931,
+      "revised_accuracy": 0.8344827586206897,
+      "original_macro_f1": 0.8964970257766027,
+      "revised_macro_f1": 0.833404255319149,
+      "both_correct": 0.7333333333333333,
+      "flip_rate": 0.735632183908046
+    },
+    "no_prior_imdb_overlap": {
+      "n": 466,
+      "original_accuracy": 0.8497854077253219,
+      "revised_accuracy": 0.7982832618025751,
+      "original_macro_f1": 0.8497411235789435,
+      "revised_macro_f1": 0.7961201198964869,
+      "both_correct": 0.6502145922746781,
+      "flip_rate": 0.6523605150214592
+    },
+    "clean_no_prior_imdb_overlap": {
+      "n": 465,
+      "original_accuracy": 0.8516129032258064,
+      "revised_accuracy": 0.7978494623655914,
+      "original_macro_f1": 0.851568969425567,
+      "revised_macro_f1": 0.7955795420532774,
+      "both_correct": 0.6516129032258065,
+      "flip_rate": 0.6537634408602151
+    }
+  }
+}

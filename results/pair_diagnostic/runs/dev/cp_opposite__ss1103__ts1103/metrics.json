@@ -1,0 +1,13 @@
+{
+  "runid": "cp_opposite__ss1103__ts1103",
+  "selection_sha256": "700ef638876aed26b3eb825d1074013201b8b69efa745434328414add60857d2",
+  "checkpoint_sha256": "ce6f1573be8cf9f2166840f657061b2381dc431549abf900f65ac97ca61cad61",
+  "data_sha256": "c9086d0a4003745ae1bf0da0a68f05bff125a543c62fa4470873daf87332d325",
+  "n": 46,
+  "root_accuracy": 0.782608695652174,
+  "opposite_accuracy": 0.6739130434782609,
+  "same_accuracy": 0.7608695652173914,
+  "opposite_pair_both_correct": 0.4782608695652174,
+  "same_pair_both_correct": 0.7391304347826086,
+  "seconds": 0.9095580577850342
+}

@@ -1,0 +1,42 @@
+{
+  "method": "adamw",
+  "seed": 3191,
+  "training_method": "adamw",
+  "plan_sha256": "7f4a674c8eb13eb42b90ab43e4551a53316ee148cae020778d08a44273b6ce47",
+  "selection_sha256": "b9873de4eaa4273c3aa0ae8649a1e4b82dbfbd635c03c07030b0309db45bfb5d",
+  "training_record_sha256": "ad9fee3cd17d9d3f7809445cfb497b55dd488ef129bec5329844a4e8910b5344",
+  "training_weight_sha256": {
+    "615": "b4ad456b605a1d13feae15639a4b126bc6fa88257a8925da9d30566ca12b9e79"
+  },
+  "weight_sha256": "b4ad456b605a1d13feae15639a4b126bc6fa88257a8925da9d30566ca12b9e79",
+  "model_config_sha256": "a96bc441906c7824870a992c19524df90024298d815ad1a373b5705a38fa7f09",
+  "data_manifest_sha256": "8e72494cf1e4e77282e77f237b22b32367afcab1f752863b883512e3c253c60f",
+  "checkpoint_steps": [
+    615
+  ],
+  "checkpoint_coefficients": [
+    1.0
+  ],
+  "predictions_sha256": "320708dab25964d9b1f1e3791420868c75e3303e7cf09b5295d168d9b6a9e25f",
+  "device": "mps",
+  "scores": {
+    "glue": {
+      "n": 872,
+      "correct": 821,
+      "accuracy": 0.9415137614678899,
+      "macro_f1": 0.941491524085805
+    },
+    "sst": {
+      "n": 1821,
+      "correct": 1705,
+      "accuracy": 0.9362987369577156,
+      "macro_f1": 0.9362778103574351
+    },
+    "sst_clean": {
+      "n": 1817,
+      "correct": 1701,
+      "accuracy": 0.9361585030269676,
+      "macro_f1": 0.9361399145833635
+    }
+  }
+}

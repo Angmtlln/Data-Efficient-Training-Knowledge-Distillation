@@ -1,0 +1,104 @@
+{
+  "roots": {
+    "root_negative": {
+      "n": 52,
+      "accuracy": {
+        "root": 0.8269230769230769,
+        "opposite": 0.6115384615384616,
+        "same": 0.8
+      }
+    },
+    "root_positive": {
+      "n": 34,
+      "accuracy": {
+        "root": 0.9411764705882353,
+        "opposite": 0.5352941176470588,
+        "same": 0.8176470588235294
+      }
+    },
+    "opposite_has_negation": {
+      "n": 11,
+      "accuracy": {
+        "root": 0.8909090909090909,
+        "opposite": 0.43636363636363634,
+        "same": 0.8545454545454546
+      }
+    },
+    "opposite_no_negation": {
+      "n": 75,
+      "accuracy": {
+        "root": 0.8693333333333333,
+        "opposite": 0.6026666666666667,
+        "same": 0.8
+      }
+    }
+  },
+  "opposite": {
+    "root_negative": {
+      "n": 52,
+      "accuracy": {
+        "root": 0.8384615384615385,
+        "opposite": 0.65,
+        "same": 0.8115384615384615
+      }
+    },
+    "root_positive": {
+      "n": 34,
+      "accuracy": {
+        "root": 0.9117647058823529,
+        "opposite": 0.5352941176470588,
+        "same": 0.8058823529411764
+      }
+    },
+    "opposite_has_negation": {
+      "n": 11,
+      "accuracy": {
+        "root": 0.9454545454545454,
+        "opposite": 0.36363636363636365,
+        "same": 0.8909090909090909
+      }
+    },
+    "opposite_no_negation": {
+      "n": 75,
+      "accuracy": {
+        "root": 0.856,
+        "opposite": 0.64,
+        "same": 0.7973333333333333
+      }
+    }
+  },
+  "same": {
+    "root_negative": {
+      "n": 52,
+      "accuracy": {
+        "root": 0.823076923076923,
+        "opposite": 0.6115384615384615,
+        "same": 0.8076923076923077
+      }
+    },
+    "root_positive": {
+      "n": 34,
+      "accuracy": {
+        "root": 0.9411764705882353,
+        "opposite": 0.5882352941176471,
+        "same": 0.7999999999999999
+      }
+    },
+    "opposite_has_negation": {
+      "n": 11,
+      "accuracy": {
+        "root": 0.8545454545454546,
+        "opposite": 0.38181818181818183,
+        "same": 0.8909090909090909
+      }
+    },
+    "opposite_no_negation": {
+      "n": 75,
+      "accuracy": {
+        "root": 0.872,
+        "opposite": 0.6346666666666667,
+        "same": 0.792
+      }
+    }
+  }
+}

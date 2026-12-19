@@ -1,0 +1,36 @@
+{
+  "runid": "long_random__ss1301__ts1301",
+  "selection_sha256": "ccb494ca8f867f6e7360f4d83c277f2c756ccc57ecbbf2237929905b40290335",
+  "weight_sha256": "0b3c34be168bec9baf6ea84bdf3860b620c1e71107e5378ae8c0a633907447dc",
+  "prediction_sha256": "07d3ce69560d32491e1267bf24b84c359e0b99f3ac0b48b6de3d4785a8ed319f",
+  "datasets": {
+    "sst": "e8c4cdcb99308ed637f043fbaded892715210078f13412201663843a766c6608",
+    "yelp64": "0abfd01f69e4fd47dde8280da50f31b59208e2c28db69753cfaed48189499118",
+    "yelp512": "46ac4527787a76b95abbd301e78b572ee3733bc3a0550566c8504c83efbea646"
+  },
+  "truncated": {
+    "sst": 1,
+    "yelp64": 1544,
+    "yelp512": 95
+  },
+  "scores": {
+    "sst": {
+      "n": 1821,
+      "correct": 1708,
+      "accuracy": 0.9379461834157057,
+      "macro_f1": 0.937906560951138
+    },
+    "yelp64": {
+      "n": 2000,
+      "correct": 1757,
+      "accuracy": 0.8785,
+      "macro_f1": 0.8784489181578559
+    },
+    "yelp512": {
+      "n": 2000,
+      "correct": 1885,
+      "accuracy": 0.9425,
+      "macro_f1": 0.9424967654430562
+    }
+  }
+}
